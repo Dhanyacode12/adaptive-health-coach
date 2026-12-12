@@ -1,0 +1,21 @@
+# Data: large files stay local, never on GitHub
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Secrets: API keys go in .env, never in code
+.env
+kaggle.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Mac and editors
+.DS_Store
+.vscode/
+.idea/
