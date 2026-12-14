@@ -79,7 +79,7 @@ We work in **weekly sprints** with a rotating product manager.
 |---|---|
 | **Timeline and milestones** | [docs/timeline.md](docs/timeline.md) |
 | **Sprint backlog** | [docs/backlog.md](docs/backlog.md) |
-| **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner with `scripts/setup_board.sh` (To do / Doing / Done) |
+| **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
 | **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
 | **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
