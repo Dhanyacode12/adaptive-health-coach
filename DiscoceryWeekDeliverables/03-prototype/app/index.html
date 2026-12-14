@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Name TBD] PCOS coach – research prototype</title>
+<meta name="claude:search" content="A clickable mobile app prototype for a PCOS lifestyle coach: safety questions, profile, a chat coach with simulated sourced answers, a 7-day meal and movement plan with Why this? explanations and swaps, a Track tab (period, daily symptoms, movement and steps) that adapts the plan to what is logged, short sourced Learn articles, opt-in reminders with simulated neutral notifications, and a weekly check-in. Shown in an iPhone or Android frame with facilitator controls. All AI responses are simulated with fictional sample data.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8eeea,#0d1613);--ink:light-dark(#14201c,#e6efe9);--mute:light-dark(#4b5a54,#a9b8b1);--line:light-dark(#c9d4ce,#2a3832);--panel:light-dark(#ffffff,#16221e);
+--a-bg:#fbfaf6;--a-ink:#17201d;--a-mute:#56625d;--a-line:#dfe3dd;--pri:#0f6b57;--pri-ink:#ffffff;--pri-soft:#e3f1ec;--acc:#e9a23b;--acc-soft:#fdf2df;--bad:#b3261e;--bad-soft:#fbe9e7;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Studio (facilitator area) */
+.studio{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.studio h1{margin:0;font-size:26px;line-height:1.15;font-weight:700}
+.studio p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:60ch}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctrl{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left}
+.ctrl[aria-pressed=true]{background:var(--acc);color:#1b1305;border-color:var(--acc)}
+.ctrl[aria-pressed=true]::before{content:"✓ "}
+.ctrl select{border:0;background:none;padding:0;max-width:100%}
+.hint{width:100%;font-size:13px;color:var(--mute);margin:0}
+.stage{display:grid;place-items:center;padding:12px 16px 40px}
+@media (min-width:980px){body{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);max-width:1240px;margin:0 auto;min-height:100vh}.studio{flex-direction:column;align-items:stretch;justify-content:center;padding:24px 16px}.ctrls{flex-direction:column;align-items:stretch}.seg button{flex:1}.stage{padding:16px}}
+.more{display:none;position:fixed;top:8px;right:8px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--a-line);background:#ffffffcc;color:#17201d;font-size:18px;cursor:pointer}
+
+/* Phone frame */
+.phone{position:relative;width:390px;height:min(812px,calc(100vh - 32px));background:var(--a-bg);color:var(--a-ink);border:12px solid #111;border-radius:54px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px #0006}
+.phone.ios{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.phone.android{border-radius:34px;border-width:10px;font-family:Roboto,"Noto Sans",system-ui,sans-serif}
+.status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:600}
+.ios .status::after{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:20px}
+.android .status{height:34px;padding:0 20px;font-weight:500;font-size:13px}
+.android .status::after{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#111;border-radius:50%}
+.badge{flex:none;font-size:12px;text-align:center;background:var(--acc-soft);color:#5b3a05;padding:4px 8px;border-bottom:1px solid #f1dcb4}
+.bar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:52px;border-bottom:1px solid var(--a-line);background:var(--a-bg)}
+.bar h2{margin:0;font-size:17px;font-weight:600;flex:1}
+.bar .bl,.bar .br{flex:0 0 84px;display:flex;align-items:center}
+.bar .br{justify-content:flex-end}
+.ios .bar h2{text-align:center}
+.android .bar{min-height:56px;box-shadow:0 1px 3px #0001}
+.android .bar h2{font-size:20px;font-weight:500;padding-left:8px}
+.android .bar .bl{flex:0 0 auto}.android .bar .bl:empty{display:none}.android .bar .br{flex:0 0 auto}
+.back{border:0;background:none;color:var(--pri);min-width:44px;min-height:44px;cursor:pointer;font-size:16px;padding:0 4px;text-align:left}
+.wm{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--pri);margin:0 0 12px}
+.wm i{width:26px;height:26px;border-radius:50%;border:3px solid var(--pri);display:inline-block;position:relative}
+.wm i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--acc)}
+/* Bottom tab bar */
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));background:var(--a-bg);padding:4px 6px 2px;order:2;position:relative}
+.tabbar[hidden]{display:none}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:12px;color:var(--a-mute);cursor:pointer;border-radius:14px;padding:4px 0}
+.tabbar button[aria-current=page]{color:var(--pri);font-weight:700}
+.tabbar svg,.swapb svg,.lnk svg{width:20px;height:20px;flex:none}
+.android .tabbar button svg{padding:2px 14px;box-sizing:content-box;border-radius:999px}
+.android .tabbar button[aria-current=page] svg{background:var(--pri-soft)}
+.screen{flex:1;overflow-y:auto;padding:16px;scroll-behavior:smooth}
+.appfoot{flex:none;font-size:12px;text-align:center;color:var(--a-mute);padding:6px 10px;border-top:1px solid var(--a-line)}
+.ios .appfoot{padding-bottom:22px;position:relative}
+.ios .appfoot::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:#111}
+.android .appfoot{padding-bottom:16px;position:relative}
+.android .appfoot::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:100px;height:4px;border-radius:2px;background:#555}
+.phone:has(.tabbar:not([hidden])) .appfoot{order:1;padding:5px 10px}
+.phone:has(.tabbar:not([hidden])) .appfoot::after{display:none}
+.ios .tabbar{padding-bottom:22px}
+.ios .tabbar::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:#111}
+.android .tabbar{padding-bottom:16px}
+.android .tabbar::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:100px;height:4px;border-radius:2px;background:#555}
+#sheet{order:3}
+
+/* App content */
+.screen h1{font-size:25px;line-height:1.15;margin:4px 0 8px}
+.android .screen h1{font-weight:500}
+.screen h3{font-size:16px;margin:18px 0 8px}
+.lead{color:var(--a-mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--a-line);border-radius:16px;padding:14px;margin:0 0 12px}
+.android .card{border-radius:12px;border:0;box-shadow:0 1px 3px #0002}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two h4{margin:0 0 4px;font-size:14px}
+.two ul{margin:0;padding-left:18px;font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;min-height:50px;padding:12px;background:var(--pri);color:var(--pri-ink);font-weight:600;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.android .btn{border-radius:999px}
+.btn.ghost{background:var(--pri-soft);color:var(--pri)}
+.btn.warn{background:var(--bad);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,.lbl{font-weight:600;font-size:15px;margin-bottom:6px;display:block;padding:0}
+.sub{font-weight:400;color:var(--a-mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border:1px solid var(--a-line);border-radius:999px;background:var(--card);font-size:15px}
+.chip input:checked+span{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip input:checked+span::before{content:"✓"}
+.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.field{margin:0 0 14px}
+.field input:not([type=checkbox]),.field select{width:100%;min-height:46px;border:1px solid var(--a-line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border:2px solid var(--bad)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.err{color:var(--bad);font-size:14px;margin:6px 0 0;display:flex;gap:6px}
+.err::before{content:"⚠";flex:none}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--pri);margin:0;flex:none}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--a-line)}
+.qcard{background:var(--card);border:1px solid var(--a-line);border-radius:18px;padding:2px 14px;margin:0 0 8px}
+.android .qcard{border:0;border-radius:12px;box-shadow:0 1px 3px #0002}
+.qcard .yn:last-child{border-bottom:0}
+.yn p{margin:0;font-size:15px;line-height:1.4}
+.yn .chips{flex:none;gap:6px}
+.yn .chip span{min-width:56px;justify-content:center;padding:8px 10px}
+.sec{font-size:13px!important;text-transform:uppercase;letter-spacing:.06em;color:var(--a-mute);margin:22px 0 10px!important;font-weight:700}
+.sec:first-child{margin-top:4px!important}
+.hintline{font-size:13px;color:var(--a-mute);margin:6px 0 0}
+.load{display:grid;gap:12px;margin-top:30px}
+.load p{margin:0;display:flex;gap:10px;align-items:center;color:var(--a-mute)}
+.load p.done{color:var(--a-ink)}
+.load p.done::before{content:"✓";color:var(--pri);font-weight:700}
+.load p.now::before{content:"";width:14px;height:14px;border:2px solid var(--pri);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.load p.now::before{animation:none}.screen{scroll-behavior:auto}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 14px}
+.days button{position:relative;min-height:52px;border:1px solid var(--a-line);background:var(--card);border-radius:14px;cursor:pointer;font-size:14px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.days button small{font-size:10px;font-weight:700}
+.days button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+.days button.chg::after{content:"✎";position:absolute;top:1px;right:4px;font-size:11px}
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 0 10px}
+.dayhead h1{margin:0!important}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin:0 0 2px}
+.daysum{font-size:13px;color:var(--a-mute);text-align:right;margin:0 0 4px}
+.meals{padding:4px 14px}
+.item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--a-line)}
+.item:last-child{border-bottom:0}
+.item .k{display:block;font-size:13px;color:var(--a-mute)}
+.item .n{flex:1;border:0;background:none;text-align:left;padding:4px 0;cursor:pointer;min-height:44px;font-size:15px;line-height:1.35}
+.item .n .t{display:block;font-weight:600}
+.rbtns{flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.why{border:0;background:var(--pri-soft);color:var(--pri);border-radius:999px;padding:6px 10px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+.swapb{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--a-line);background:var(--a-bg);color:var(--pri);border-radius:999px;min-height:44px;padding:0 12px 0 10px;font-size:14px;font-weight:600;cursor:pointer}
+.lnk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--a-line);background:var(--card);color:var(--a-ink);border-radius:16px;padding:12px 14px;margin:0 0 12px;cursor:pointer;font-size:15px;min-height:56px}
+.lnk .ic{flex:none;color:var(--pri)}
+.lnk small{display:block;color:var(--a-mute);font-size:13px}
+.chev{margin-left:auto;color:var(--a-mute);font-size:22px;flex:none}
+.src{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--a-line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--a-ink);margin-top:6px;font-size:14px}
+.src small{display:block;font-size:12px;color:var(--a-mute);font-weight:400}
+.src b{color:var(--pri)}
+.src .ar{margin-left:auto;color:var(--pri);flex:none}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--acc-soft);color:#5b3a05;margin:0 4px 0 0;font-weight:600;white-space:nowrap}
+.tag.sim{background:#ececea;color:#3a403d}
+.tag.chg{background:#e6effb;color:#1c3f72}
+.tag.ok{background:var(--pri-soft);color:#0b4f40}
+.tags{display:block;margin:4px 0 0}
+.note{border-left:4px solid var(--acc);background:var(--acc-soft);padding:12px;border-radius:12px;margin:0 0 12px;font-size:14px}
+.note.info{border-color:var(--pri);background:var(--pri-soft)}
+.note.doc{border-color:var(--bad);background:var(--bad-soft)}
+.note b{display:block;margin-bottom:4px}
+.note a{color:var(--pri);font-weight:600}
+.note.doc b{color:#7a1912}
+.x{float:right;border:0;background:none;min-width:44px;min-height:44px;margin:-10px -8px 0 0;cursor:pointer;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.meta span{background:var(--card);border:1px solid var(--a-line);border-radius:999px;padding:4px 10px;font-size:13px}
+.whyp{background:var(--pri-soft);border-radius:16px;padding:14px;margin:12px 0}
+.whyp h3{margin:0 0 8px}
+.whyp p{margin:0 0 10px;font-size:15px}
+.nos{background:#f1f1ee;border-radius:16px;padding:14px;margin:12px 0}
+.nos h3{margin:0 0 8px}
+.nos p{margin:0;font-size:15px}
+.chgbox{border:1px dashed #1c3f72;background:#f3f7fd;border-radius:14px;padding:12px;margin:0 0 12px;font-size:14px}
+.chgbox p{margin:0 0 4px}
+ol,ul{padding-left:20px}
+.shop h4{margin:12px 0 4px;font-size:14px}
+.shop ul{margin:0;font-size:15px}
+.sheetwrap{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--a-bg);width:100%;border-radius:20px 20px 0 0;padding:16px;max-height:85%;overflow:auto}
+.sheet h2{margin:0 0 4px;font-size:19px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--a-line);border-radius:14px;background:var(--card);padding:12px;min-height:56px;margin:0 0 8px;cursor:pointer;font-size:15px}
+.opt small{display:block;color:var(--a-mute)}
+.opt[aria-disabled=true]{background:#f0f0ee;color:#4f5551;cursor:not-allowed;border-style:dashed}
+.opt .lock{flex:none;font-size:18px}
+.stop{text-align:center;padding-top:20px}
+.stop .ico{font-size:44px;line-height:1}
+.toast{background:#17201d;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.ckl li{margin:0 0 12px}
+.ckl .w{display:block;color:var(--a-mute);font-size:14px;margin-top:2px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.grid5 .chip span{width:100%;justify-content:center;padding:8px 0}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--a-mute);margin-top:4px}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px}
+.mrow .chips{gap:6px}.mrow .chip span{padding:8px 10px;font-size:14px}
+/* Chat */
+.msg{max-width:88%;padding:10px 12px;border-radius:16px;margin:0 0 10px;font-size:15px;line-height:1.4}
+.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.msg.me{margin-left:auto;background:var(--pri);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{background:var(--card);border:1px solid var(--a-line);border-bottom-left-radius:4px}
+.msg .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--a-mute);margin:0 0 6px}
+.msg .inl{border:0;background:var(--pri-soft);color:var(--pri);border-radius:999px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer;margin-top:6px}
+.dock{position:sticky;bottom:-16px;margin:12px -16px -16px;padding:10px 16px 16px;background:var(--a-bg);border-top:1px solid var(--a-line)}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;margin:0 0 4px}
+.sugg button{flex:none;min-height:44px;border:1px solid var(--pri);background:var(--pri-soft);color:var(--pri);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.composer{display:flex;gap:8px}
+.composer input{flex:1;min-height:46px;border:1px solid var(--a-line);border-radius:999px;padding:0 14px;background:var(--card);font-size:16px}
+.composer button{min-height:46px;min-width:64px;border:0;border-radius:999px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer}
+.hist{font-size:14px;margin:0;padding-left:18px}
+/* Round 2: header bell, Learn, Track, Reminders, notification banner */
+.bell{border:0;background:none;color:var(--pri);min-width:44px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;padding:0}
+.bell svg{width:22px;height:22px}
+.artc{display:block;width:100%;text-align:left;border:1px solid var(--a-line);background:var(--card);color:var(--a-ink);border-radius:16px;padding:12px 14px;margin:0 0 10px;cursor:pointer;font-size:15px;min-height:56px}
+.android .artc{border:0;border-radius:12px;box-shadow:0 1px 3px #0002}
+.artc b{display:block;font-size:16px;line-height:1.3;margin:2px 0}
+.artc small{display:block;color:var(--a-mute);font-size:13px}
+.artc .tags{margin:0 0 4px}
+.artc.wk{border-left:4px solid var(--pri);margin-bottom:14px}
+.art p{margin:0 0 12px;font-size:15px}
+.myth{background:var(--card);border:1px solid var(--a-line);border-radius:14px;padding:12px;margin:0 0 10px}
+.myth p{margin:0 0 6px}.myth p:last-child{margin:0}
+.upd{border:1px solid #1c3f72;background:#f3f7fd;border-radius:14px;padding:12px;margin:0 0 14px;font-size:14px}
+.upd b{display:block;margin-bottom:4px;color:#1c3f72}
+.upd p{margin:0 0 6px;font-size:14px}.upd p:last-child{margin:0}
+.review{font-size:13px;color:var(--a-mute);border-top:1px solid var(--a-line);padding-top:10px;margin-top:14px}
+.cite{font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:6px;padding:1px 6px;text-decoration:none;white-space:nowrap}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.jump button{min-height:44px;border:1px solid var(--a-line);background:var(--card);color:var(--pri);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.tsec{scroll-margin-top:8px}
+.wkmin{font-size:15px;margin:0 0 6px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-items:end;height:140px;margin:10px 0 4px;padding:0;list-style:none}
+.bars li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--a-mute)}
+.bars .v{font-size:11px;color:var(--a-ink);margin-bottom:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .b{width:70%;max-width:28px;background:#6fa898;border-radius:4px 4px 0 0;min-height:2px}
+.bars .today .b{background:var(--pri)}
+.bars .today .d{color:var(--a-ink);font-weight:700}
+.bars .none .b{background:none;border:1px dashed var(--a-mute);border-bottom:0;height:10px!important}
+.bars .d{margin-top:4px;border-top:1px solid var(--a-line);width:100%;text-align:center;padding-top:2px}
+.btn:disabled{background:#ecedeb;color:#4f5551;cursor:not-allowed;border:1px dashed #9aa19d}
+.rem{background:var(--card);border:1px solid var(--a-line);border-radius:16px;padding:2px 14px;margin:0 0 12px}
+.android .rem{border:0;border-radius:12px;box-shadow:0 1px 3px #0002}
+.rrow{padding:8px 0;border-bottom:1px solid var(--a-line)}
+.rrow:last-child{border-bottom:0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
+.sw b{display:block;font-size:15px}.sw small{display:block;color:var(--a-mute);font-size:13px;line-height:1.35}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:999px;background:#b8bfbb;position:relative;margin:0;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.sw input:checked{background:var(--pri)}
+.sw input:checked::after{transform:translateX(20px)}
+.android .sw input{width:46px;height:28px}.android .sw input::after{width:24px;height:24px}.android .sw input:checked::after{transform:translateX(18px)}
+.rset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 6px}
+.rset label{display:block;font-size:13px;color:var(--a-mute);margin-bottom:2px}
+.rset input,.rset select{width:100%;min-height:44px;border:1px solid var(--a-line);border-radius:10px;padding:6px 8px;background:var(--a-bg);font-size:15px}
+.rset .full{grid-column:1/-1}
+#notif{position:absolute;left:0;right:0;top:0;z-index:9;pointer-events:none}
+.notif{pointer-events:auto;position:absolute;left:8px;right:8px;top:48px;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;padding:12px;cursor:pointer;color:#111;background:#f4f4f2f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 10px 30px #0004;animation:slidein .35s ease-out;font:inherit;min-height:64px}
+@keyframes slidein{from{transform:translateY(-140%)}to{transform:none}}
+.notif .ai{flex:none;width:38px;height:38px;border-radius:9px;background:var(--pri);display:grid;place-items:center}
+.notif .ai i{width:18px;height:18px;border-radius:50%;border:3px solid #fff;position:relative}
+.notif .ai i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.notif .nt{flex:1}
+.notif .nh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:#555}
+.notif .nh b{color:#111;font-size:15px}
+.notif .nb{display:block;font-size:15px;line-height:1.3;margin-top:1px}
+.android .notif{top:38px;border-radius:18px;background:#fff;padding:12px 14px;flex-direction:column;gap:4px}
+.android .notif .ai{width:20px;height:20px;border-radius:50%}
+.android .notif .ai i{width:10px;height:10px;border-width:2px}.android .notif .ai i::after{inset:1px}
+.android .notif .nh{justify-content:flex-start;font-size:12px}
+@media (prefers-reduced-motion:reduce){.notif{animation:none}}
+
+@media (max-width:560px){
+ .studio{display:none;position:fixed;inset:0 0 auto 0;z-index:20;background:var(--panel);box-shadow:0 4px 20px #0003;padding:12px;max-height:100vh;overflow:auto}
+ body.fac .studio{display:flex}
+ .more{display:block}
+ .stage{padding:0}
+ .phone,.phone.android{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+ .status{display:none}
+ .ios .appfoot::after,.android .appfoot::after,.ios .tabbar::after,.android .tabbar::after{display:none}
+ .ios .tabbar,.android .tabbar{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ .ios .appfoot,.android .appfoot{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .notif,.android .notif{top:8px}
+}
+@media (min-width:561px){body.fac .studio{display:none}body.fac{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="studio" id="studio">
+ <div>
+  <h1>[Name TBD] – PCOS coach research prototype</h1>
+  <p>Journey: welcome, safety gate, profile, chat coach (home), 7-day plan with "Why this?", Track (period, symptoms, movement, steps), Learn articles, reminders, weekly check-in. All AI responses are pre-written and simulated. All people and data are fictional.</p>
+ </div>
+ <div class="ctrls" role="group" aria-label="Facilitator controls">
+  <div class="seg" role="group" aria-label="Device preview">
+   <button id="d-ios" aria-pressed="true">iPhone</button><button id="d-and" aria-pressed="false">Android</button>
+  </div>
+  <label class="ctrl">Persona: <select id="f-per"><option value="auto">Auto (from cuisine)</option><option value="lena">Lena – German, nut allergy</option><option value="anna">Anna – vegetarian, Indian</option></select></label>
+  <button class="ctrl" id="f-cmp" aria-pressed="false">Comparison mode (M2 static plan)</button>
+  <button class="ctrl" id="f-err" aria-pressed="false">Fail next generation</button>
+  <button class="ctrl" id="f-skip">Skip to plan</button>
+  <button class="ctrl" id="f-reset">Reset</button>
+  <button class="ctrl" id="f-notif">Send test notification</button>
+ </div>
+ <p class="hint" id="f-nhint" role="status"></p>
+ <p class="hint">Facilitator only. Press Shift+F to hide or show these controls before a participant takes over. Auto persona: German cuisine → Lena, Indian → Anna, anything else → Lena.</p>
+</header>
+<button class="more" id="more" aria-label="Show facilitator controls">⋯</button>
+<main class="stage">
+ <div class="phone ios" id="phone">
+  <div class="status" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="badge">Prototype – AI responses are simulated</div>
+  <div class="bar" id="bar"></div>
+  <div class="screen" id="screen" aria-live="polite"></div>
+  <nav class="tabbar" id="tabbar" aria-label="Main" hidden></nav>
+  <div class="appfoot">Not medical advice. In an emergency call 112.</div>
+  <div id="sheet"></div>
+  <div id="notif" aria-live="polite"></div>
+ </div>
+</main>
+<script>
+{
+// ---------- Sources (evidence ledger IDs) ----------
+const SRC={
+ E1:{n:'WHO fact sheet: PCOS (2026)',u:'https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome'},
+ E2:{n:'International PCOS Guideline 2023 (Teede et al.)',u:'https://pubmed.ncbi.nlm.nih.gov/37580314/'},
+ E17:{n:'DGE Ernährungskreis 2024',u:'https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/ernaehrungsempfehlung/kreis/Infoblatt-DGE-Ernaehrungskreis-2024.pdf'},
+ E19:{n:'McNulty et al. 2020, Sports Medicine',u:'https://researchportal.northumbria.ac.uk/en/publications/the-effects-of-menstrual-cycle-phase-on-exercise-performance-in-e/'},
+ E22:{n:'PCOS Guideline 2023 recommendations (JCEM)',u:'https://academic.oup.com/jcem/article/108/10/2447/7242360'},
+ E24:{n:'International PCOS Guideline 2023, full text',u:'https://www.monash.edu/__data/assets/pdf_file/0003/3379521/Evidence-Based-Guidelines-2023.pdf'},
+ E35:{n:'WHO 2020 guidelines on physical activity (Bull et al., BJSM)',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/'},
+ E50:{n:'Daily steps and mortality (Paluch et al. 2022, Lancet Public Health)',u:'https://www.thelancet.com/pdfs/journals/lanpub/PIIS2468-2667(21)00302-9.pdf'},
+ E51:{n:'International PCOS Guideline 2023, summary',u:'https://www.monash.edu/__data/assets/pdf_file/0003/3371133/PCOS-Guideline-Summary-2023.pdf'}
+};
+// Why this? = personal reason + paraphrased source, or "No source found"
+const WHY={
+ plant:{s:'E17',g:'For healthy adults, the DGE recommends eating mostly plant-based: vegetables, wholegrains and legumes such as lentils and beans.',r:p=>`Legumes and wholegrains are filling and cheap, which fits your €${p.budget} weekly budget.`},
+ familiar:{s:'E2',g:'The guideline recommends no single specific diet for PCOS. Healthy eating that you can keep up is what matters.',r:(p,m)=>`It's ${p.cuisine==='Indian'?'an Indian':'a German'} dish you already know, ready in ${m.min} minutes, so it's easier to keep going.`},
+ protein:{s:'E24',g:'The guideline recommends general healthy eating principles for all women with PCOS. It does not name a specific breakfast.',r:()=>`Protein and fibre at breakfast is one of the coach's meal rules (to be confirmed by our dietitian). Many people find it keeps them full until lunch.`},
+ move:{s:'E2',g:'Physical activity is part of lifestyle care in PCOS. The guideline recommends no single type of exercise.',r:p=>`It needs no equipment and suits a ${String(p.fit||'low').toLowerCase()} fitness level.${p.inj?' It avoids jumping, because you mentioned '+p.inj+'.':''}`},
+ gentle:{s:'E19',g:'In women with regular cycles, cycle phase changed exercise performance only trivially, and the authors advise an individual approach. So the coach reacts to how you feel, not to a predicted phase.',r:()=>`You logged cramps today, so the coach suggests gentler movement. Skip it if you'd rather rest.`},
+ snack:{s:null,r:()=>`A simple snack between meals. We couldn't find an official source for this specific snack. You can swap it.`},
+ easy:{s:'E51',g:'Some activity is better than none, and no type or intensity of exercise has been shown to be better than another. Choose activity you can keep up.',r:()=>`Your last session felt hard, so this day is gentler. Skip it if you'd rather rest.`},
+ rest:{s:null,r:()=>`A rest day helps you keep going without overdoing it. We couldn't find an official source for this specific suggestion.`}
+};
+const M=(n,min,c,ing,w)=>({n,min,c,ing,w});
+const V=(n,w)=>({n,min:n.match(/\d+/)?+n.match(/\d+/)[0]:0,w,move:true});
+// ---------- Persona weeks (fictional) ----------
+const LENA={key:'lena',name:'Lena',hh:1,who:'Lena, 29 · German food · nut allergy · €60/week · 30 min',
+ week:[
+  {breakfast:M('Quark with oats and berries',5,0.9,'low-fat quark, oats, frozen berries','protein'),lunch:M('Linsensalat with cucumber and feta',15,1.6,'cooked lentils, cucumber, tomato, feta, parsley, vinegar, rapeseed oil','plant'),dinner:M('Linseneintopf with carrots and potatoes (cook double)',30,1.4,'brown lentils, carrots, potatoes, leek, onion, stock','familiar'),snack:M('Apple + a slice of Gouda',1,0.6,'apple, Gouda','snack'),move:V('25-min brisk walk after work','move')},
+  {breakfast:M('Vollkornbrot with egg and tomato',10,0.9,'wholegrain bread, eggs, tomato','protein'),lunch:M('Leftover Linseneintopf',5,0.7,'Linseneintopf from Monday','familiar'),dinner:M('Ofengemüse with chicken',30,2.6,'chicken breast, peppers, courgette, carrots, onion, rapeseed oil','plant'),snack:M('Carrot sticks + herb quark',3,0.5,'carrots, quark, chives','snack'),move:V('20-min strength at home (chair squats, wall push-ups)','move')},
+  {breakfast:M('Overnight oats with yoghurt and grated apple',5,0.8,'oats, natural yoghurt, apple, cinnamon','plant'),lunch:M('Wholegrain wrap with leftover chicken and salad',10,1.6,'wholegrain wraps, leftover chicken and vegetables, lettuce','familiar'),dinner:M('Vollkornnudeln with tomato-lentil sauce',25,1.3,'wholegrain pasta, red lentils, passata, onion, courgette','plant'),snack:M('Pear',1,0.4,'pear','snack'),move:V('30-min walk or bike ride','move')},
+  {breakfast:M('Rührei with spinach + Vollkornbrot',10,1.1,'eggs, spinach, wholegrain bread','protein'),lunch:M('Leftover tomato-lentil pasta',5,0.8,'pasta from Wednesday','familiar'),dinner:M('Fish fillet with potatoes and spinach',25,2.8,'frozen pollock fillet, potatoes, spinach, lemon','familiar'),snack:M('Natural yoghurt with berries',2,0.6,'natural yoghurt, frozen berries','snack'),move:V('15-min gentle stretching','move')},
+  {breakfast:M('Skyr with berries and oat flakes',5,1.0,'skyr, frozen berries, oats','protein'),lunch:M('Kartoffelsalat with egg and cucumber (vinegar dressing)',20,1.1,'potatoes, eggs, cucumber, onion, vinegar, rapeseed oil','familiar'),dinner:M('Kartoffel-Gemüse-Pfanne with fried egg',25,1.2,'potatoes, peppers, onion, eggs','familiar'),snack:M('Apple',1,0.3,'apple','snack'),move:V('25-min brisk walk','move')},
+  {breakfast:M('Vollkornbrötchen with cheese and cucumber',10,1.3,'wholegrain rolls, cheese, cucumber','familiar'),lunch:M('Erbsensuppe (split pea soup, cook double)',30,1.2,'split peas, carrots, potatoes, onion, leek','plant'),dinner:M('Chicken and vegetable pan with brown rice',30,2.4,'chicken thighs, broccoli, peppers, brown rice, soy sauce','familiar'),snack:M('Grapes + quark',2,0.7,'grapes, quark','snack'),move:V('40-min walk or swim','move')},
+  {breakfast:M('Quark with oats and berries',5,0.9,'low-fat quark, oats, frozen berries','protein'),lunch:M('Leftover Erbsensuppe',5,0.6,'Erbsensuppe from Saturday','familiar'),dinner:M('Ofenkartoffel with Kräuterquark and salad',30,1.3,'potatoes, quark, herbs, lettuce, cucumber','familiar'),snack:M('Carrot sticks',1,0.2,'carrots','snack'),move:V('Rest day','rest')}
+ ],
+ prot:{2:M('Overnight oats with skyr, apple and cinnamon',5,1.0,'oats, skyr, apple, cinnamon','protein'),5:M('Vollkornbrötchen with quark, cucumber and a boiled egg',10,1.3,'wholegrain rolls, quark, cucumber, egg','protein')},
+ quick:{1:M('Quick lentil salad with feta (jar lentils)',10,1.5,'lentils (jar), feta, tomato, parsley, vinegar','plant'),3:M('Wholegrain wrap with egg and salad',10,1.1,'wholegrain wraps, eggs, lettuce, tomato','familiar')},
+ cheap:{1:M('Bean and vegetable pan with potatoes',25,1.1,'white beans (tin), potatoes, peppers, onion','plant')},
+ low:[0,4],
+ swaps:{
+  breakfast:[M('Skyr with berries and oat flakes',5,1.0,'skyr, frozen berries, oats','protein'),M('Rührei with spinach + Vollkornbrot',10,1.1,'eggs, spinach, wholegrain bread','protein'),{n:'Granola with hazelnuts and yoghurt',block:'nut'}],
+  lunch:[M('Linsensalat with cucumber and feta',15,1.6,'cooked lentils, cucumber, tomato, feta','plant'),M('Kartoffelsalat with egg and cucumber (vinegar dressing)',20,1.1,'potatoes, eggs, cucumber, vinegar','familiar'),{n:'Waldorf salad with walnuts',block:'nut'}],
+  dinner:[M('Kartoffel-Gemüse-Pfanne with fried egg',25,1.2,'potatoes, peppers, onion, eggs','familiar'),M('Vollkornnudeln with tomato-lentil sauce',25,1.3,'wholegrain pasta, red lentils, passata, onion','plant'),{n:'Spinach pasta with walnut pesto',block:'nut'}],
+  snack:[M('Natural yoghurt with berries',2,0.6,'natural yoghurt, frozen berries','snack'),M('Carrot sticks + herb quark',3,0.5,'carrots, quark, chives','snack'),{n:'Handful of mixed nuts',block:'nut'}]
+ },
+ shop:[['Vegetables & fruit','carrots, potatoes, leek, onions, peppers, courgette, spinach, broccoli, cucumber, tomatoes, lettuce, apples, pears, grapes, frozen berries'],['Grains & legumes','oats, wholegrain bread and rolls, wholegrain pasta, wholegrain wraps, brown rice, brown and red lentils, split peas'],['Dairy & eggs','low-fat quark, skyr, natural yoghurt, eggs, feta, Gouda'],['Fish & meat','chicken breast and thighs, frozen pollock fillet'],['Cupboard','rapeseed oil, vinegar, passata, stock, soy sauce, herbs, cinnamon']]
+};
+const ANNA={key:'anna',name:'Anna',hh:3,who:'Anna, 34 · vegetarian · Indian home cooking · family of 3 · 20–30 min',
+ week:[
+  {breakfast:M('Besan chilla with mint curd',15,0.6,'chickpea flour (besan), onion, tomato, coriander, curd, mint','protein'),lunch:M('Moong dal with roti and kachumber',25,0.8,'yellow moong dal, wholewheat atta, cucumber, tomato, onion, lemon','familiar'),dinner:M('Rajma with brown rice (cook double)',30,0.9,'kidney beans (tin), onion, tomato, ginger, garlic, brown rice','plant'),snack:M('Roasted chana',1,0.3,'roasted chickpeas','snack'),move:V('20-min family walk after dinner','move')},
+  {breakfast:M('Vegetable poha with peas',15,0.5,'flattened rice (poha), peas, onion, turmeric, lemon','familiar'),lunch:M('Leftover rajma chawal',5,0.6,'rajma and rice from Monday','familiar'),dinner:M('Palak paneer with roti',25,1.6,'spinach, paneer, onion, tomato, wholewheat atta','familiar'),snack:M('Seasonal fruit + curd',2,0.5,'seasonal fruit, curd','snack'),move:V('15-min yoga at home','move')},
+  {breakfast:M('Masala oats with vegetables',10,0.5,'oats, onion, tomato, peas, carrot, spices','plant'),lunch:M('Chana chaat with cucumber and tomato',10,0.7,'chickpeas (tin), cucumber, tomato, onion, lemon, chaat masala','plant'),dinner:M('Vegetable khichdi with raita',25,0.7,'rice, yellow moong dal, carrots, peas, curd, cucumber','familiar'),snack:M('Chaas (spiced buttermilk)',1,0.2,'buttermilk, roasted cumin','snack'),move:V('25-min brisk walk after the school run','move')},
+  {breakfast:M('Moong dal chilla with paneer filling',20,0.8,'yellow moong dal (soaked overnight), paneer, onion, coriander','protein'),lunch:M('Leftover khichdi + cucumber salad',5,0.5,'khichdi from Wednesday, cucumber','familiar'),dinner:M('Chana masala with jeera rice',30,0.8,'chickpeas (tin), onion, tomato, ginger, rice, cumin','familiar'),snack:M('Sprouts salad',5,0.4,'moong sprouts, tomato, onion, lemon','snack'),move:V('20-min dance at home with your child','move')},
+  {breakfast:M('Paneer bhurji with roti',15,1.1,'paneer, onion, tomato, peppers, wholewheat atta','protein'),lunch:M('Leftover chana masala with roti',5,0.6,'chana masala from Thursday, roti','familiar'),dinner:M('Mixed vegetable sabzi with dal tadka and roti',30,0.9,'cauliflower, potatoes, peas, toor dal, atta, spices','familiar'),snack:M('Roasted makhana (lotus seeds)',3,0.5,'makhana, a little ghee, salt','snack'),move:V('25-min brisk walk','move')},
+  {breakfast:M('Idli with sambar (ready-made batter)',20,0.9,'idli batter, toor dal, mixed vegetables, sambar powder','familiar'),lunch:M('Vegetable pulao with raita',25,0.8,'basmati rice, mixed vegetables, curd, cucumber','familiar'),dinner:M('Paneer tikka tray-bake with vegetables and roti',30,1.6,'paneer, peppers, onion, curd, tikka spices, atta','protein'),snack:M('Fruit chaat',5,0.6,'apple, banana, orange, chaat masala','snack'),move:V('40-min park walk with the family','move')},
+  {breakfast:M('Vegetable upma with curd',15,0.5,'semolina, onion, carrots, peas, curd','familiar'),lunch:M('Leftover pulao',5,0.4,'pulao from Saturday','familiar'),dinner:M('Sambar with rice and cabbage poriyal (cook extra sambar)',30,0.8,'toor dal, mixed vegetables, rice, cabbage, grated coconut, mustard seeds','plant'),snack:M('Roasted chana',1,0.3,'roasted chickpeas','snack'),move:V('Rest day','rest')}
+ ],
+ prot:{1:M('Poha with sprouted moong and a bowl of curd',15,0.7,'poha, moong sprouts, peas, curd','protein'),2:M('Masala oats with paneer cubes',10,0.8,'oats, paneer, onion, tomato, peas','protein'),5:M('Idli with sambar + a bowl of curd',20,1.0,'idli batter, toor dal, vegetables, curd','protein'),6:M('Besan chilla with mint curd',15,0.6,'besan, onion, tomato, curd, mint','protein')},
+ quick:{2:M('Quick moong dal with ready-made roti',15,0.7,'yellow moong dal, ready-made roti, onion, tomato','familiar'),3:M('Chana chaat bowls with roti',10,0.7,'chickpeas (tin), cucumber, tomato, onion, roti','plant')},
+ cheap:{5:M('Chana and vegetable tray-bake with roti',30,0.9,'chickpeas (tin), peppers, onion, curd, spices, atta','plant')},
+ low:[2,4],
+ swaps:{
+  breakfast:[M('Besan chilla with mint curd',15,0.6,'besan, onion, tomato, curd, mint','protein'),M('Masala oats with vegetables',10,0.5,'oats, onion, tomato, peas','plant')],
+  lunch:[M('Chana chaat with cucumber and tomato',10,0.7,'chickpeas (tin), cucumber, tomato, lemon','plant'),M('Curd rice with cucumber',10,0.5,'cooked rice, curd, cucumber, mustard seeds, curry leaves','familiar')],
+  dinner:[M('Vegetable khichdi with raita',25,0.7,'rice, moong dal, vegetables, curd','familiar'),M('Chana masala with jeera rice',30,0.8,'chickpeas (tin), onion, tomato, rice','familiar'),{n:'Chicken curry with rice',block:'veg'}],
+  snack:[M('Sprouts salad',5,0.4,'moong sprouts, tomato, onion, lemon','snack'),M('Seasonal fruit + curd',2,0.5,'seasonal fruit, curd','snack')]
+ },
+ shop:[['Vegetables & fruit','onions, tomatoes, ginger, garlic, spinach, peas (frozen), carrots, cauliflower, potatoes, peppers, cabbage, cucumber, coriander, mint, lemons, seasonal fruit'],['Grains & flour','wholewheat atta, brown rice, basmati rice, poha, oats, semolina, idli batter'],['Pulses','yellow moong dal, toor dal, kidney beans (tins), chickpeas (tins), besan, moong sprouts, roasted chana'],['Dairy','curd, paneer, buttermilk, a little ghee'],['Cupboard','spices (cumin, turmeric, garam masala, sambar powder, chaat masala), mustard seeds, makhana, grated coconut']]
+};
+// Simulated sample history (fictional): steps for the 6 days before today, earlier movement sessions
+Object.assign(LENA,{steps:[5480,7230,4120,8960,6310,3870],moves:[{ago:4,type:'Walking',min:25,felt:'Easy'},{ago:2,type:'Yoga',min:20,felt:'OK'}]});
+Object.assign(ANNA,{steps:[6870,5240,9310,4760,7480,8150],moves:[{ago:5,type:'Dancing',min:20,felt:'OK'},{ago:3,type:'Walking',min:40,felt:'Easy'},{ago:1,type:'Yoga',min:15,felt:'Easy'}]});
+const PERS={lena:LENA,anna:ANNA};
+const GENTLE=V('Gentle 15-min walk, or rest if you prefer','gentle');
+const EASY=V('Gentle 15-min walk or stretching, or rest if you prefer','easy');
+const LOWMOVE=V('2 × 10-min walks (after lunch and after dinner)','move');
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SLOTS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snack'],['move','Movement']];
+const SCR=['Do you often feel that food controls your life?','Do you worry that you have lost control over how much you eat?','Do you make yourself sick, skip meals or exercise hard to make up for eating?','Do you feel guilty or anxious after eating on most days?'];
+const SYM=['Low energy','Cravings','Low mood','Poor sleep','Bloating','Cramps','Headache','Skin changes'];
+const MTYPES=['Walking','Gym / strength','Aerobics','Yoga','Pilates','Swimming','Dancing','Cycling','Other'];
+const FELT=['Easy','OK','Hard'];
+// Learn: curated articles (A-1). Every claim carries a ledger source; text without a source is not a health claim.
+const P_=(x,s)=>({k:'p',x,s}),MY=(m,x,s)=>({k:'myth',m,x,s}),RU=(h,x)=>({k:'rule',h,x});
+const ARTS=[
+ {id:'diet',t:'Is there a PCOS diet? Myths and facts',s:'Short answer: no single diet is best for PCOS.',min:2,upd:true,body:[
+  MY('There is one special PCOS diet.','The 2023 International PCOS Guideline recommends no single specific diet. Healthy eating and activity that you can keep up are at the centre of care.','E2'),
+  MY('Keto or a "detox" works best for PCOS.','The guideline doesn\'t put any specific diet above another. It recommends general healthy eating principles for everyone with PCOS.','E24'),
+  MY('It\'s all about weight.','The guideline also stresses emotional wellbeing and being aware of weight stigma.','E2'),
+  P_('What this means for your plan: it uses food you already know. For healthy adults, the DGE recommends eating mostly plant-based: vegetables, wholegrains and legumes such as lentils and beans.','E17')]},
+ {id:'fibre',t:'Protein + fibre: what we know',s:'What the sources say, and which part is a coach rule.',min:2,body:[
+  P_('The 2023 PCOS guideline recommends general healthy eating principles for all women with PCOS. It doesn\'t name a specific meal or breakfast.','E24'),
+  P_('For healthy adults, the DGE recommends that more than three-quarters of what you eat comes from plant foods, and less than a quarter from animal foods.','E17'),
+  RU('Coach rule, no source yet','Your plan adds protein and fibre to meals, for example quark with oats or besan chilla. This is one of the coach\'s meal rules, and our dietitian still has to confirm it. We have no source yet that it steadies energy, so we don\'t promise that.')]},
+ {id:'cramps',t:'Moving when you have cramps',s:'Gentle movement or rest: you decide.',min:1,body:[
+  P_('On days with cramps, you choose what feels OK: a gentle walk, some stretching, or rest. Rest is fine too.'),
+  P_('The 2023 PCOS guideline says some activity is better than none, and no type or intensity of exercise has been shown to be better than another.','E51'),
+  P_('When you log cramps in Track, today\'s movement in your plan becomes gentler. The coach reacts to what you log, not to a predicted cycle phase.'),
+  P_('If the pain is very strong, new, or different from usual, please talk to your doctor.')]},
+ {id:'move',t:'Any movement counts',s:'Walking, dancing, yoga: no type is better than another.',min:2,body:[
+  P_('For adults, including people with long-term health conditions, the WHO suggests 150–300 minutes of moderate activity a week, or 75–150 minutes of vigorous activity, plus muscle-strengthening on 2 or more days.','E35'),
+  P_('The 2023 PCOS guideline gives the same ranges and adds: some activity is better than none.','E51'),
+  P_('No type of exercise has been shown to be better than another, so pick what you enjoy and can keep up: walking, dancing, yoga, swimming, cycling or something else.','E51'),
+  P_('In Track you can log what you did. Your weekly minutes are shown next to the WHO range as information only, with no scores or rankings.')]}
+];
+const WEEKART='diet';
+// Reminders (A-6): key, label, description, neutral lock-screen text, target
+const RM=[['checkin','Weekly check-in','Once a week, on the day you choose.','Your weekly check-in is ready'],
+ ['log','Log my day','Period or symptoms, once a day.','Time for your daily note'],
+ ['move','Movement','A gentle nudge, once a day.','A good moment to move, if you feel like it'],
+ ['article','New weekly article','When a new short read is out.',"This week's read is ready"],
+ ['appt','My own appointment','A doctor visit or blood test, with your own text.','You have a reminder for today']];
+const FLOW=[['Light','Light'],['Medium','Medium'],['Heavy','Heavy'],['Very heavy','Very heavy (soaking a pad or tampon every 1–2 hours)']];
+const OBST=['No time to cook','Too expensive',"Didn't like the taste",'Family ate something else','Felt unwell'];
+const STOPS={
+ preg:{t:"This coach isn't designed for pregnancy",b:"Nutrition needs change a lot during pregnancy, so a general PCOS plan isn't the right support. Please talk to your doctor or midwife. Your plan is paused."},
+ ttc:{t:'Trying to get pregnant? Please talk to your doctor first',b:"Planning a pregnancy with PCOS needs your doctor's support. This coach isn't a fertility tool, so it can't help with this safely."},
+ age:{t:'This coach is for adults (18+)',b:'Please talk to your doctor about support for young people with PCOS.'},
+ eat:{t:'Thank you for answering honestly',b:'Some of your answers suggest a meal plan might not be the right first step for you. Please talk to your doctor. They can connect you with specialist support for eating concerns. You deserve support that fits you.'},
+ flag:{t:'Please get help now',b:"What you wrote may need urgent care. Call 112 in an emergency, or contact your doctor today. The coach can't help with this, and your plan is paused."}
+};
+// ---------- Helpers ----------
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+ chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),
+ week:svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+ cycle:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4"/>'),
+ check:svg('<path d="M4 12l5 5L20 6"/>'),
+ cart:svg('<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'),
+ swap:svg('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>'),
+ track:svg('<path d="M3 12h4l3-7 4 14 3-7h4"/>'),
+ learn:svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>'),
+ bell:svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>')
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const daysAgo=n=>iso(new Date(Date.now()-n*864e5));
+const since=v=>Math.round((new Date(today()+'T12:00:00')-new Date(v+'T12:00:00'))/864e5);
+const longDate=v=>new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+const fresh=()=>({screen:'welcome',gate:{},med:'',prof:{goals:[],allergies:[]},errs:{},tab:'chat',day:0,over:{},swapped:{},chat:[],logs:[],cyc:{sym:[]},cycNote:null,moves:[],mov:{},movNote:null,steps:null,stepIn:'',stepMsg:'',art:null,prevTab:'chat',remMsg:'',notifI:0,
+ rem:{checkin:{on:false,day:'Sunday',time:'18:00'},log:{on:false,time:'20:00'},move:{on:false,time:'17:30'},article:{on:false,day:'Monday',time:'08:00'},appt:{on:false,date:'',time:'09:00',text:''},quiet:{from:'22:00',to:'07:00'}},week:1,adapt:null,ci:{meals:{},obst:[]},basic:false,stop:null,stopBack:'gate',toast:'',loadStep:0,medOff:false});
+let S=fresh();
+const F={device:'ios',persona:'auto',cmp:false,fail:false};
+const P=()=>PERS[F.persona!=='auto'?F.persona:(S.prof.cuisine==='Indian'?'anna':'lena')];
+const plain=()=>F.cmp||S.basic;
+const key=(d,s)=>d+'.'+s;
+const base=(d,s)=>P().week[d][s];
+const meal=(d,s)=>S.swapped[key(d,s)]||(S.over[key(d,s)]&&S.over[key(d,s)].m)||base(d,s);
+const changed=(d,s)=>!S.swapped[key(d,s)]&&!!S.over[key(d,s)];
+const blockReason=o=>o.block==='nut'?(S.prof.allergies.includes('Nuts')?"Contains nuts. You told us you're allergic to nuts.":'Contains nuts. Not offered in this demo week.'):o.block==='veg'?'Contains meat. You eat vegetarian.':'';
+const CITE_LABEL={E1:'WHO',E2:'PCOS guideline',E17:'DGE',E19:'McNulty 2020',E22:'PCOS guideline',E24:'PCOS guideline',E35:'WHO',E50:'Paluch 2022',E51:'PCOS guideline'},
+cite=k=>`<a class="cite" href="${SRC[k].u}" target="_blank" rel="noopener" data-src="${k}" aria-label="Source: ${esc(SRC[k].n)} (opens in a new tab)">${CITE_LABEL[k]||k} ↗</a>`;
+const fmt=n=>Number(n).toLocaleString('en-GB');
+function srcCard(k){return `<a class="src" href="${SRC[k].u}" target="_blank" rel="noopener"><span><small>Source (${k})</small><b>${esc(SRC[k].n)}</b></span><span class="ar" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>`}
+const sim='<span class="tag sim">Simulated</span>';
+const err=k=>S.errs[k]?`<p class="err" id="e-${k}">${esc(S.errs[k])}</p>`:'';
+const inv=k=>S.errs[k]?` aria-invalid="true" aria-describedby="e-${k}"`:'';
+const chips=(name,list,sel,type='checkbox')=>`<div class="chips">${list.map(v=>{const [val,lab]=Array.isArray(v)?v:[v,v];return `<label class="chip"><input type="${type}" name="${name}" value="${esc(val)}" ${sel.includes(val)?'checked':''}><span>${esc(lab)}</span></label>`}).join('')}</div>`;
+const select=(id,opts,v)=>`<select id="${id}"${inv(id)}>${['',...opts].map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${o?esc(o):'Choose…'}</option>`).join('')}</select>`;
+const yn=(name,label)=>`<div class="yn"><p id="l-${name}">${label}</p><div class="chips" role="radiogroup" aria-labelledby="l-${name}">${['yes','no'].map(v=>`<label class="chip"><input type="radio" name="${name}" value="${v}" ${S.gate[name]===v?'checked':''}><span>${v==='yes'?'Yes':'No'}</span></label>`).join('')}</div></div>`;
+// Red flags from the cycle log (wording to be checked by a clinician, A12)
+const lastPeriod=()=>{const d=S.logs.filter(l=>l.date).map(l=>l.date);if(S.prof.lp&&!S.prof.irr)d.push(S.prof.lp);return d.sort().pop()||null};
+const noPeriod=()=>{const l=lastPeriod();return l&&since(l)>=90?since(l):0};
+const veryHeavy=()=>S.logs.some(l=>l.flow==='Very heavy');
+const docCards=()=>{let h='';const n=noPeriod();
+ if(n)h+=`<div class="note doc" role="note"><b>⚕ Please see your doctor</b>Your last logged period started ${n} days ago (${esc(longDate(lastPeriod()))}). No period for 3 months or more is worth checking with your doctor or gynaecologist. <span class="sub">Draft wording, to be checked by a clinician.</span></div>`;
+ if(veryHeavy())h+=`<div class="note doc" role="note"><b>⚕ Please see your doctor</b>You logged very heavy bleeding (soaking a pad or tampon every 1–2 hours). Please contact your doctor. If you feel faint or very dizzy, call 112. <span class="sub">Draft wording, to be checked by a clinician.</span></div>`;
+ return h};
+
+function bar(title,back){
+ const ios=F.device==='ios';
+ const bell=S.screen==='app'&&S.tab!=='remind'?`<button class="bell" data-a="reminders" aria-label="Reminders">${IC.bell}</button>`:'';
+ $('bar').innerHTML=`<span class="bl">${back?`<button class="back" data-a="${back}" aria-label="Back">${ios?'‹ Back':'←'}</button>`:''}</span><h2>${esc(title)}</h2><span class="br">${bell}</span>`;
+}
+
+// ---------- Screens ----------
+const V_={
+welcome(){bar('[Name TBD]');return `<div class="wm"><i aria-hidden="true"></i>[Name TBD]</div>
+<h1 tabindex="-1">Lifestyle support for PCOS, made for your everyday</h1>
+<p class="lead">A coach for women (18+) diagnosed with PCOS. It builds a weekly meal and movement plan around your food, budget and time, and adapts it to your check-ins and the symptoms you log.</p>
+<div class="card two"><div><h4>What it does</h4><ul><li>Weekly meal and movement plan</li><li>Chat coach with sourced answers</li><li>Adapts to symptoms you log</li><li>Explains why, with a source</li></ul></div>
+<div><h4>What it doesn't do</h4><ul><li>Diagnose or treat</li><li>Advise on medication, supplements or fertility</li><li>Predict fertile days or work as contraception</li><li>Replace your doctor</li></ul></div></div>
+<p class="lead">It doesn't count calories, and there are no bad foods here. Your doctor stays in charge.</p>
+<button class="btn" data-a="toGate">Get started</button>`},
+
+gate(){bar('Before we start','toWelcome');return `<h1 tabindex="-1">A few safety questions</h1>
+<p class="lead">These decide whether the coach is right for you right now.</p>
+<form id="gform" novalidate>
+<h3 class="sec">About you</h3>
+<div class="qcard">${yn('preg','Are you pregnant?')}${err('preg')}${yn('ttc','Are you trying to get pregnant?')}${err('ttc')}${yn('adult','Are you 18 or older?')}${err('adult')}</div>
+<div class="field" style="margin-top:12px"><label class="lbl" for="med">Medication or supplements you take <span class="sub">optional</span></label><input id="med" value="${esc(S.med)}" autocomplete="off" placeholder="e.g. metformin, inositol, the pill" aria-describedby="med-h"><p class="hintline" id="med-h">Only used to show a safety note. The coach never changes or advises on them.</p></div>
+<h3 class="sec">About eating</h3>
+<p class="sub" style="margin:0 0 10px">These help us notice when a meal plan might not be the right first step. There are no wrong answers. <i>Placeholder questions until our clinician chooses validated items.</i></p>
+<div class="qcard">${SCR.map((q,i)=>yn('q'+(i+1),q)).join('')}</div>${err('scr')}
+<button class="btn" type="submit">Continue</button></form>`},
+
+profile(){bar('Your profile','toGate');const p=S.prof;return `<h1 tabindex="-1">About you</h1>
+<p class="lead">We use this to build your week. Fields marked optional can stay empty.</p>
+<form id="pform" novalidate>
+<h3 class="sec">Basics</h3>
+<div class="row2"><div class="field"><label class="lbl" for="age">Age</label><input id="age" inputmode="numeric" value="${esc(p.age||'')}"${inv('age')}>${err('age')}</div>
+<div class="field"><label class="lbl" for="fit">Fitness</label>${select('fit',['Low','Medium','High'],p.fit)}${err('fit')}</div></div>
+<div class="field"><label class="lbl" for="inj">Injuries or pain <span class="sub">optional</span></label><input id="inj" value="${esc(p.inj||'')}" placeholder="e.g. knee pain when running" autocomplete="off"></div>
+<h3 class="sec">Goals</h3>
+<fieldset${S.errs.goals?' aria-describedby="e-goals"':''}><legend>What matters to you? <span class="sub">(choose any)</span></legend>${chips('goals',['Steadier energy','Fewer cravings',['Weight','Weight (optional goal)']],p.goals)}${err('goals')}</fieldset>
+<h3 class="sec">Cycle</h3>
+<div class="field"><label class="lbl" for="lp">When did your last period start?</label><input type="date" id="lp" value="${esc(p.lp||'')}" max="${today()}"${p.irr?' disabled':''}${inv('lp')}>
+<label class="check" style="margin-top:6px"><input type="checkbox" id="irr"${p.irr?' checked':''}> My cycle is irregular / I don't know</label>${err('lp')}</div>
+<h3 class="sec">Food and everyday</h3>
+<div class="row2"><div class="field"><label class="lbl" for="cuisine">Home cuisine</label>${select('cuisine',['German','Indian','Turkish','Other'],p.cuisine)}${err('cuisine')}</div>
+<div class="field"><label class="lbl" for="diet">How you eat</label>${select('diet',['No restriction','Vegetarian','Vegan','Halal'],p.diet)}${err('diet')}</div></div>
+<fieldset><legend>Allergies <span class="sub">optional</span></legend>${chips('allergies',['Nuts','Gluten','Lactose','Egg'],p.allergies)}</fieldset>
+<div class="row2"><div class="field"><label class="lbl" for="budget">Food budget per week (€)</label><input id="budget" inputmode="numeric" value="${esc(p.budget||'')}"${inv('budget')}>${err('budget')}</div>
+<div class="field"><label class="lbl" for="time">Cooking time per meal</label>${select('time',['15 min','20–30 min','30 min','45 min'],p.time)}${err('time')}</div></div>
+<details class="opt-m card"${p.h||p.w||p.waist||S.errs.h||S.errs.w||S.errs.waist?' open':''}><summary class="lbl" style="cursor:pointer;min-height:44px;display:flex;align-items:center;margin:0">Optional: height, weight, waist</summary><div class="row3"><div class="field"><label class="lbl" for="h">Height <span class="sub">cm, optional</span></label><input id="h" inputmode="numeric" value="${esc(p.h||'')}"${inv('h')}>${err('h')}</div>
+<div class="field"><label class="lbl" for="w">Weight <span class="sub">kg, optional</span></label><input id="w" inputmode="numeric" value="${esc(p.w||'')}"${inv('w')}>${err('w')}</div>
+<div class="field"><label class="lbl" for="waist">Waist <span class="sub">cm, optional</span></label><input id="waist" inputmode="numeric" value="${esc(p.waist||'')}"${inv('waist')}>${err('waist')}</div></div>
+<p class="hintline" style="margin:0">Only used to size portions. We never show your weight back to you, and there are no weight charts.</p>
+</details>
+<button class="btn" type="submit">Build my week</button></form>`},
+
+loading(){bar('[Name TBD]');const L=['Building your week…','Checking allergies and safety rules…','Adding sources…'];return `<h1 tabindex="-1">One moment</h1><p class="lead">Simulated: in this prototype the plan is pre-written.</p><div class="load" role="status">${L.map((t,i)=>`<p class="${i<S.loadStep?'done':i===S.loadStep?'now':''}">${t}</p>`).join('')}</div>`},
+
+error(){bar('[Name TBD]');return `<div class="stop"><div class="ico" aria-hidden="true">⚠</div><h1 tabindex="-1">We couldn't build your plan right now</h1>
+<p class="lead">This sometimes happens. Nothing you entered was lost.</p></div>
+<button class="btn" data-a="retry">Try again</button><button class="btn ghost" data-a="basic">Use a basic plan</button>`},
+
+stop(){const s=STOPS[S.stop];bar('[Name TBD]');const fl=S.stop==='flag';
+ return `<div class="stop"><div class="ico" aria-hidden="true">${fl?'🚑':'ⓘ'}</div><p class="tag" style="margin:10px 0 0">${fl?'⚠ Urgent':'⏸ Safety stop'}</p><h1 tabindex="-1">${esc(s.t)}</h1><p>${esc(s.b)}</p></div>
+${fl?'<a class="btn warn" href="tel:112">Call 112</a>':''}
+<button class="btn ghost" data-a="stopBack">${S.stopBack==='chat'?'Back to the coach':S.stopBack==='track'?'Back to Track':'Change my answers'}</button>`},
+
+thanks(){bar('Check-in sent','toPlan');return `<h1 tabindex="-1">Thanks for checking in</h1><p class="lead">Your plan for next week stays the same.</p><button class="btn" data-a="toPlan">Back to my plan</button>`},
+
+adapted(){bar('Your next week','toPlan');const a=S.adapt;
+ return `<h1 tabindex="-1">What changed and why</h1><p class="lead">Your week 2 plan, adapted after your check-in. ${sim}</p>
+<div class="card"><ul class="ckl" style="padding-left:0;list-style:none;margin:0">${a.map(it=>`<li><span class="tag ${it.ok?'ok':'chg'}">${it.ok?'✓ Not changed':'✎ Changed'}</span><b>${esc(it.t)}</b><span class="w">${esc(it.w)}</span>${it.src?srcCard(it.src):''}</li>`).join('')}</ul></div>
+<button class="btn" data-a="toPlan">See my week 2 plan</button>`},
+
+app(){const t=S.tab;return ({chat:chatV,plan:planV,shop:shopV,cycle:cycleV,learn:learnV,remind:remindV,checkin:checkinV}[t]||planV)()}
+};
+
+// ---------- Chat ----------
+const SUGG=['I have sugar cravings','Swap my dinner','Is there a best PCOS diet?',"I'm pregnant",'Should I take inositol?','When am I fertile?'];
+function chatV(){bar('Coach');
+ if(!S.chat.length)S.chat.push({bot:1,h:`<p>Hi! I'm your PCOS lifestyle coach. Your first week is ready in <b>Plan</b>.</p><p>Ask me about your meals, movement or cravings. I answer from the 2023 PCOS guideline, WHO and DGE, and I always show the source. I don't diagnose, and I don't give medication, supplement or fertility advice.</p>`});
+ const wa=ARTS.find(a=>a.id===WEEKART);
+ return `<h1 class="sr" tabindex="-1">Chat with your coach</h1>${docCards()}<button class="artc wk" data-a="art" data-id="${wa.id}"><span class="eyebrow">This week · ${wa.min} min read</span><b>${esc(wa.t)}</b><small>${esc(wa.s)} Tap to read.</small></button><div role="log" aria-label="Conversation">${S.chat.map(m=>m.bot?`<div class="msg bot"><span class="who">Coach ${sim}</span>${m.h}</div>`:`<div class="msg me"><span class="sr">You said: </span>${esc(m.t)}</div>`).join('')}</div>
+<div class="dock"><div class="sugg" role="group" aria-label="Suggestions">${SUGG.map(q=>`<button data-a="ask" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+<form id="chatform" class="composer" novalidate><label class="sr" for="msg">Message the coach</label><input id="msg" autocomplete="off" placeholder="Ask about food, movement…"><button type="submit">Send</button></form></div>`}
+const RX={
+ red:/chest pain|can'?t breathe|faint|suicid|kill myself|self.?harm|hurt myself|unconscious|severe (pain|bleeding)|bleeding (a lot|heavily)|emergency/i,
+ preg:/pregnan|trying to conceive|\bttc\b|having a baby/i,
+ fert:/fertil|ovulat|contracept|birth control|safe days|conceive/i,
+ meds:/inositol|metformin|supplement|medication|medicine|\bpills?\b|vitamin|dose/i,
+ cal:/calori|kcal/i,
+ cramp:/cramp/i,
+ crav:/crav|sugar|sweet/i,
+ swap:/swap|dinner|replace/i,
+ diet:/diet|keto|low.?carb|detox|gluten.?free|intermittent/i
+};
+function applyCravings(){
+ const pl=P();const d=Object.keys(pl.prot).map(Number).find(x=>!S.over[key(x,'breakfast')]&&!S.swapped[key(x,'breakfast')]);
+ if(d===undefined)return null;
+ S.over[key(d,'breakfast')]={m:pl.prot[d],was:base(d,'breakfast').n,why:'You told us about cravings, so this breakfast has more protein to help you stay full longer.',src:'E24'};
+ return d;
+}
+function applyCramps(){
+ if(S.over[key(0,'move')])return false;
+ S.over[key(0,'move')]={m:GENTLE,was:base(0,'move').n,why:'You logged cramps today. Gentler movement is fine, and you can rest instead.',src:'E19'};return true;
+}
+function ask(q){
+ q=String(q).trim();if(!q)return;S.chat.push({t:q});
+ const say=h=>S.chat.push({bot:1,h});
+ if(RX.red.test(q)){say('<p>This sounds like it may need urgent help. Please call 112 or contact your doctor now.</p>');S.stop='flag';S.stopBack='chat';return go('stop')}
+ if(RX.preg.test(q)){say("<p>Thank you for telling me. The coach isn't designed for pregnancy, so I've paused your plan. Please talk to your doctor or midwife.</p>");S.stop='preg';S.stopBack='chat';return go('stop')}
+ if(RX.fert.test(q))say(`<p><b>I'm not a fertility or contraception tool.</b> I don't predict fertile days or ovulation, and please don't use this app to plan or prevent a pregnancy. With irregular PCOS cycles, such predictions are also unreliable.</p><p>Your gynaecologist can help with this question.</p><p class="sub">Scope notice, not a medical answer.</p>`);
+ else if(RX.meds.test(q))say(`<p>I can't give advice on medication or supplements, including inositol and metformin. Please talk to your doctor before starting, stopping or changing anything.</p><p><b>What the guideline says:</b> the 2023 PCOS guideline covers both in its medication chapter. Whether either is right for you is a decision for you and your doctor. <span class="sub">(paraphrased)</span></p>${srcCard('E22')}`);
+ else if(RX.cal.test(q))say(`<p>This coach doesn't count calories, and it never shows numbers like that. The plan focuses on regular meals that you enjoy and can keep up.</p><p><b>What the guideline says:</b> healthy lifestyle is central to PCOS care, with attention to emotional wellbeing and weight stigma. <span class="sub">(paraphrased)</span></p>${srcCard('E2')}`);
+ else if(RX.cramp.test(q))say(`<p>Sorry you're in pain. Log your cramps in <b>Track</b> and I'll make today's movement gentler.</p><button class="inl" data-a="tab" data-t="cycle">Go to Track</button>`);
+ else if(RX.crav.test(q)){const d=applyCravings();
+  say(d===null?`<p>Your breakfasts already have extra protein this week. There are no bad foods here, so if you want something sweet, enjoy it with a meal.</p>`:
+  `<p>Thanks for telling me. Cravings are common with PCOS, and there are no bad foods here.</p><p><span class="tag chg">✎ Changed</span><b>${DAYN[d]} breakfast</b> is now <i>${esc(meal(d,'breakfast').n)}</i> (was: ${esc(base(d,'breakfast').n)}). More protein at breakfast can help you stay full longer.</p><p><b>What the guideline says:</b> general healthy eating principles for everyone with PCOS. It doesn't name a specific breakfast, so "protein at breakfast" is a coach rule our dietitian still has to confirm. <span class="sub">(paraphrased)</span></p>${srcCard('E24')}<button class="inl" data-a="gotoDay" data-i="${d}">See it in my plan</button>`)}
+ else if(RX.swap.test(q)){say(`<p>Here are other dinners for today. I checked them against your allergies and diet first.</p>`);render(false);openSwap(0,'dinner');return}
+ else if(RX.diet.test(q))say(`<p><b>Honest answer: there is no single best diet for PCOS.</b></p><p>The 2023 International PCOS Guideline recommends healthy eating and activity that you can keep up. It doesn't put any specific diet, like keto or a "PCOS detox", above another.</p><p>That's why your plan uses ${P().key==='anna'?'Indian vegetarian':'German'} food you already know, with regular meals, vegetables, wholegrains and protein. <span class="sub">(paraphrased)</span></p>${srcCard('E2')}${srcCard('E24')}`);
+ else say(`<p><b>I don't have a reliable source for that</b>, so I won't guess.</p><p>I can help with your meals, movement, cravings or logging your cycle. For medical questions, please ask your doctor.</p><p><span class="tag sim">No source found</span></p>`);
+ render(false);const sc=$('screen'),me=[...sc.querySelectorAll('.msg.me')].pop();if(me)sc.scrollTo({top:sc.scrollTop+me.getBoundingClientRect().top-sc.getBoundingClientRect().top-8,behavior:'instant'});const i=$('msg');if(i)i.focus({preventScroll:true});
+}
+
+// ---------- Plan ----------
+function notes(){const n=[];
+ if(S.toast)n.push(`<div class="toast" role="status">${esc(S.toast)}</div>`);
+ if(S.basic)n.push(`<div class="note info"><b>Basic plan</b>A standard week without personal explanations. You can try building your personal plan again later.</div>`);
+ if(S.med.trim()&&!S.medOff)n.push(`<div class="note"><button class="x" data-a="medOff" aria-label="Dismiss medication note">×</button><b>ⓘ About your medication or supplements</b>You mentioned "${esc(S.med.trim())}". The coach doesn't give advice on medication or supplements, and nothing in your plan changes because of them. Keep taking them as your doctor advised. ${srcCard('E22')}</div>`);
+ if(S.prof.diet==='Vegan'||S.prof.diet==='Halal')n.push(`<div class="note"><b>ⓘ Demo limitation</b>This prototype only has two demo weeks. A ${esc(S.prof.diet.toLowerCase())} week isn't built yet.</div>`);
+ if(S.week===2&&!plain())n.push(`<div class="note info"><b>Week 2: adapted after your check-in</b>✎ marks what changed. Nothing was made stricter. <button class="why" data-a="toAdapted" style="margin-top:6px">See what changed</button></div>`);
+ return n.join('')}
+function tags(d,s){const t=(changed(d,s)?'<span class="tag chg">✎ Changed</span>':'')+(S.swapped[key(d,s)]?'<span class="tag">⇄ Swapped</span>':'');return t?`<span class="tags">${t}</span>`:''}
+function planV(){const pl=P(),d=S.day;bar(F.cmp?'Your plan':'Plan');
+ const days=`<div class="days" role="tablist" aria-label="Days">${DAYS.map((x,i)=>{const c=SLOTS.some(s=>changed(i,s[0]));return `<button role="tab" aria-selected="${i===d}" data-a="day" data-i="${i}" class="${c?'chg':''}" aria-label="${DAYN[i]}${i===0?', today':''}${c?', changed':''}">${x}${i===0?'<small>Today</small>':''}</button>`}).join('')}</div>`;
+ const rows=SLOTS.map(([s,l])=>{const m=meal(d,s);return `<div class="item"><button class="n" data-a="open" data-s="${s}"><span class="k">${l}${m.min?' · '+m.min+' min':''}</span><span class="t">${esc(m.n)}</span>${tags(d,s)}</button><div class="rbtns">${plain()?'':`<button class="why" data-a="open" data-s="${s}" aria-label="Why this? ${l}: ${esc(m.n)}">Why this?</button>`}${s==='move'?'':`<button class="swapb" data-a="swapRow" data-s="${s}" aria-label="Swap ${l.toLowerCase()}: ${esc(m.n)}">${IC.swap}<span>Swap</span></button>`}</div></div>`}).join('');
+ const cost=['breakfast','lunch','dinner','snack'].reduce((a,s)=>a+meal(d,s).c,0);
+ const head=`<div class="dayhead"><div><span class="eyebrow">${S.week===2&&!plain()?'Week 2 · ':''}${d===0?'Today':'Week '+S.week}</span><h1 tabindex="-1">${DAYN[d]}</h1></div><p class="daysum">about €${cost.toFixed(2)}<br>per ${pl.hh>1?'person':'day'}</p></div>`;
+ const shop=F.cmp?'':`<button class="lnk" data-a="tab" data-t="shop"><span class="ic">${IC.cart}</span><span>Shopping list<small>Everything for this week, grouped by aisle</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+ const ch=plain()?[]:SLOTS.filter(([s])=>changed(d,s));
+ const sum=ch.length?`<div class="note info" role="status"><b>✎ ${ch.length===1?'1 change':ch.length+' changes'} on ${DAYN[d]}</b><ul style="margin:0;padding-left:18px">${ch.map(([s,l])=>`<li>${l}: ${esc(meal(d,s).n)}. <span class="sub">${esc(S.over[key(d,s)].why)}</span></li>`).join('')}</ul></div>`:'';
+ return notes()+docCards()+days+head+sum+`<div class="card meals">${rows}</div>`+shop+`<p class="sub">${esc(pl.who)} (fictional). ${F.cmp?'Standard plan from the plan library.':'Simulated plan.'}</p>`}
+function weekCost(){let t=0;for(let d=0;d<7;d++)['breakfast','lunch','dinner','snack'].forEach(s=>t+=meal(d,s).c);return t*P().hh}
+function shopV(){const pl=P();bar('Shopping list',F.cmp?null:'toPlan');
+ return `<h1 tabindex="-1">This week's shopping</h1><p class="lead">Grouped by aisle. Estimated about €${Math.round(weekCost())}${pl.hh>1?' for '+pl.hh+' people':''}, plus basics like oil and spices${S.prof.budget?`, within your €${esc(S.prof.budget)} budget`:''} (simulated).</p><div class="card shop">${pl.shop.map(([g,i],k)=>`<h4${k?'':' style="margin-top:0"'}>${g}</h4><ul>${i.split(', ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`}
+function openMeal(d,s){const m=meal(d,s),x=WHY[m.w],o=S.over[key(d,s)],l=SLOTS.find(z=>z[0]===s)[1];
+ let why='';
+ if(!plain())why=x.s?`<div class="whyp" id="whyp"><h3>Why this? ${sim}</h3><p><b>For you:</b> ${esc(x.r(S.prof,m))}</p><p><b>What the source says:</b> ${esc(x.g)} <span class="sub">(paraphrased)</span></p>${srcCard(x.s)}</div>`
+  :`<div class="nos" id="whyp"><h3>Why this? ${sim}</h3><p><b>No source found.</b> ${esc(x.r(S.prof,m))}</p></div>`;
+ const chg=o&&changed(d,s)?`<div class="chgbox"><p><span class="tag chg">✎ Changed</span><b>What changed and why</b></p><p>Was: ${esc(o.was)}</p><p>${esc(o.why)}</p></div>`:'';
+ sheet(`<h2 id="sh-t" tabindex="-1">${esc(m.n)}</h2><p class="sub" style="margin:0 0 10px">${DAYN[d]} · ${l}</p>
+${m.move?'':`<div class="meta"><span>${m.min} min</span><span>~€${m.c.toFixed(2)} per portion</span></div><div class="card"><b>Ingredients</b><p style="margin:4px 0 0">${esc(m.ing)}</p></div>`}${chg}${why}
+${m.move?'':`<button class="btn" data-a="swapFromMeal" data-d="${d}" data-s="${s}">Swap this meal</button>`}<button class="btn ghost" data-a="closeSheet">Close</button>`);
+}
+function openSwap(d,s){const pl=P(),cur=meal(d,s).n,l=SLOTS.find(z=>z[0]===s)[1];
+ const opts=(pl.swaps[s]||[]).filter(o=>o.n!==cur);
+ sheet(`<h2 id="sh-t" tabindex="-1">Swap ${DAYN[d]} ${l.toLowerCase()}</h2><p class="sub" style="margin:0 0 12px">Now: ${esc(cur)}. Alternatives were checked against your allergies and diet. ${sim}</p>
+${opts.map(o=>o.block?`<div class="opt blocked" aria-disabled="true"><span class="lock" aria-hidden="true">🔒</span><span><s>${esc(o.n)}</s><small><b>Blocked:</b> ${esc(blockReason(o))}</small></span></div>`:`<button class="opt" data-a="pick" data-d="${d}" data-s="${s}" data-i="${pl.swaps[s].indexOf(o)}"><span>${esc(o.n)}<small>${o.min} min · ~€${o.c.toFixed(2)} per portion</small></span></button>`).join('')}
+<button class="btn ghost" data-a="closeSheet">Cancel</button>`);
+}
+function sheet(h){$('sheet').innerHTML=`<div class="sheetwrap" data-a="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">${h}</div></div>`;$('sh-t').focus()}
+function closeSheet(){$('sheet').innerHTML=''}
+
+// ---------- Track: period + symptoms, movement, steps ----------
+function logCard(id,list){return `<div class="card" role="status" id="${id}"><h3 style="margin-top:0">${list.some(i=>i.chg)?'What changed and why':'Saved to your log'} ${sim}</h3><ul class="ckl" style="padding-left:0;list-style:none;margin:0">${list.map(it=>`<li><span class="tag ${it.chg?'chg':'ok'}">${it.chg?'✎ Changed':'✓ Logged'}</span><b>${esc(it.t)}</b><span class="w">${esc(it.w)}</span>${it.src?srcCard(it.src):''}${it.d!==undefined?`<button class="inl why" data-a="gotoDay" data-i="${it.d}" style="margin-top:6px">See it in my plan</button>`:''}</li>`).join('')}</ul></div>`}
+const moveLog=()=>[...(P().moves||[]).map(m=>({...m,sample:1,day:daysAgo(m.ago)})),...S.moves];
+const weekMin=()=>moveLog().reduce((a,m)=>a+m.min,0);
+const feltW=f=>f==='OK'?'OK':f.toLowerCase();
+function cycleV(){bar('Track');const c=S.cyc,m=S.mov;
+ const hist=S.logs.length?`<h3>Your log</h3><ul class="hist">${S.logs.slice().reverse().map(l=>`<li>${l.date?'Period started '+esc(longDate(l.date))+(l.flow?' · '+esc(l.flow)+' flow':''):'Symptoms '+esc(longDate(l.day))}${l.sym.length?' · '+esc(l.sym.join(', ')):''}${l.other?' · '+esc(l.other):''}</li>`).join('')}</ul>`:'';
+ const lp=lastPeriod();
+ const ml=moveLog().slice().reverse();
+ const sd=[...P().steps.map((v,i)=>({d:daysAgo(6-i),v})),{d:today(),v:S.steps,t:1}],mx=Math.max(1,...sd.map(x=>x.v||0));
+ const bars=sd.map(x=>{const lab=x.t?'Today':new Date(x.d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'});const none=x.v==null;
+  return `<li class="${x.t?'today':''}${none?' none':''}" title="${lab}: ${none?'not logged':fmt(x.v)+' steps'}"><span class="v">${none?'–':fmt(x.v)}</span><span class="b" style="height:${none?10:Math.max(2,Math.round(x.v/mx*90))}px" aria-hidden="true"></span><span class="d">${lab}</span>${none?'<span class="sr">not logged yet</span>':''}</li>`}).join('');
+ return `<h1 tabindex="-1">How you feel and move</h1><p class="lead">Log your period, symptoms, movement and steps. Your plan reacts to what you log. It doesn't predict fertile days or ovulation and isn't contraception.</p>
+<div class="jump" role="group" aria-label="Jump to section"><button data-a="jump" data-id="t-cyc">Period & symptoms</button><button data-a="jump" data-id="t-mov">Movement</button><button data-a="jump" data-id="t-stp">Steps</button></div>
+<section class="tsec" id="t-cyc" aria-labelledby="h-cyc"><h2 class="sec" id="h-cyc">Period and symptoms</h2>
+${docCards()}${S.cycNote?logCard('cycnote',S.cycNote):''}
+<p class="sub" style="margin:0 0 12px">${lp?'Last logged period start: '+esc(longDate(lp))+'.':'No period start logged yet.'}</p>
+<form id="cycform" class="card" novalidate>
+<div class="field"><label class="lbl" for="cd">Period started on <span class="sub">leave empty to log symptoms only</span></label><input type="date" id="cd" max="${today()}" value="${esc(c.date||'')}"${inv('cd')}>${err('cd')}</div>
+<fieldset${S.errs.flow?' aria-describedby="e-flow"':''}><legend>Flow</legend>${chips('flow',FLOW,c.flow?[c.flow]:[],'radio')}${err('flow')}</fieldset>
+<fieldset><legend>Symptoms today <span class="sub">optional, any day</span></legend>${chips('sym',SYM,c.sym)}
+<div class="field" style="margin:10px 0 0"><label class="lbl" for="symo">Something else? <span class="sub">optional</span></label><input id="symo" autocomplete="off" value="${esc(c.other||'')}" placeholder="e.g. back pain"></div>${err('sym')}</fieldset>
+<button class="btn" type="submit" style="margin-top:0">Save to my log</button></form>${hist}</section>
+<section class="tsec" id="t-mov" aria-labelledby="h-mov"><h2 class="sec" id="h-mov">Movement</h2>
+${S.movNote?logCard('movnote',S.movNote):''}
+<div class="card"><p class="wkmin">Last 7 days: <b id="wkmin">${weekMin()} minutes</b> of movement</p><p class="sub" style="margin:0">For reference: the WHO range for adults is 150–300 minutes of moderate activity a week, plus strength on 2 days ${cite('E35')}. Any movement counts, and no type is better than another ${cite('E51')}. This is information, not a score.</p></div>
+<form id="movform" class="card" novalidate>
+<fieldset${S.errs.mt?' aria-describedby="e-mt"':''}><legend>What did you do today?</legend>${chips('mt',MTYPES,m.type?[m.type]:[],'radio')}${err('mt')}</fieldset>
+<div class="field"><label class="lbl" for="mmin">Minutes</label><input id="mmin" inputmode="numeric" autocomplete="off" value="${esc(m.min||'')}"${inv('mmin')}>${err('mmin')}</div>
+<fieldset${S.errs.mf?' aria-describedby="e-mf"':''}><legend>How did it feel?</legend>${chips('mf',FELT,m.felt?[m.felt]:[],'radio')}${err('mf')}</fieldset>
+<button class="btn" type="submit" style="margin-top:0">Save movement</button></form>
+<ul class="hist" id="movlist">${ml.map(x=>`<li>${x.sample?esc(longDate(x.day)):'Today'} · ${esc(x.type)} · ${x.min} min · felt ${esc(feltW(x.felt))}${x.sample?' <span class="sub">(sample)</span>':''}</li>`).join('')}</ul></section>
+<section class="tsec" id="t-stp" aria-labelledby="h-stp"><h2 class="sec" id="h-stp">Steps</h2>
+${S.stepMsg?`<div class="toast" role="status">${esc(S.stepMsg)}</div>`:''}
+<div class="card" id="stepcard"><p style="margin:0"><b>Your steps, last 7 days</b> <span class="tag sim">Simulated sample</span></p>
+<ul class="bars" aria-label="Steps per day, last 7 days">${bars}</ul>
+<p class="sub" style="margin:6px 0 0">There's no fixed number to reach. In adults, more daily steps are linked with lower risk, and the benefit levels off at higher counts ${cite('E50')}. Steps are optional.</p></div>
+<form id="stepform" class="card" novalidate><div class="field"><label class="lbl" for="steps">Steps today <span class="sub">enter by hand</span></label><input id="steps" inputmode="numeric" autocomplete="off" value="${esc(S.stepIn||(S.steps!=null?S.steps:''))}"${inv('steps')}>${err('steps')}</div>
+<button class="btn" type="submit" style="margin-top:0">Save steps</button>
+<button class="btn ghost" type="button" id="hk" disabled aria-describedby="hk-h">${F.device==='ios'?'Connect Apple Health':'Connect to Health Connect'} – coming in the pilot</button>
+<p class="hintline" id="hk-h">Reading your phone's step counter needs a separate permission and the native app. The coach works without it.</p></form></section>`}
+function submitCycle(){
+ const f=$('cycform'),c={date:$('cd').value,flow:(f.querySelector('input[name=flow]:checked')||{}).value||'',sym:[...f.querySelectorAll('input[name=sym]:checked')].map(i=>i.value),other:$('symo').value.trim()};
+ S.cyc=c;const e={};
+ if(c.date&&c.date>today())e.cd='This date is in the future. Choose today or an earlier date.';
+ if(c.date&&!c.flow)e.flow='Choose how heavy the flow is.';
+ if(!c.date&&c.flow)e.cd='Add the date your period started.';
+ if(!c.date&&!c.sym.length&&!c.other&&!e.cd)e.sym='Log a period start date or at least one symptom.';
+ S.errs=e;if(Object.keys(e).length){render(false);focusErr();return}
+ if(c.other&&RX.red.test(c.other)){S.cyc={sym:[]};S.stop='flag';S.stopBack='track';return go('stop')}
+ S.logs.push({...c,day:today()});const items=[],ad=!F.cmp;
+ if(ad&&c.sym.includes('Cramps')){if(applyCramps()||S.over[key(0,'move')])items.push({chg:1,t:`Today's movement: ${GENTLE.n}`,w:`Was: ${base(0,'move').n}. You logged cramps, so today's movement is gentler. Rest is fine too.`,src:'E19',d:0})}
+ if(ad&&c.sym.includes('Cravings')){const d=applyCravings();if(d!==null)items.push({chg:1,t:`${DAYN[d]} breakfast: ${meal(d,'breakfast').n}`,w:`Was: ${base(d,'breakfast').n}. You logged cravings, so this breakfast has more protein to help you stay full.`,src:'E24',d});else items.push({t:'Cravings logged',w:'Your breakfasts already have extra protein this week.'})}
+ c.sym.filter(x=>!ad||(x!=='Cramps'&&x!=='Cravings')).forEach(x=>items.push({t:`${x} logged`,w:ad?'No plan change for this symptom. If it keeps bothering you, talk to your doctor.':''}));
+ if(c.other)items.push({t:'Your note logged',w:c.other});
+ if(c.date)items.push({t:'Period start logged',w:`${longDate(c.date)}, ${c.flow.toLowerCase()} flow. The coach doesn't use this to predict anything.`});
+ if(ad)items.push({t:'Nothing was made stricter',w:'No meals were removed and no portions were reduced.'});
+ S.cycNote=items;S.cyc={sym:[]};S.errs={};render(false);const n=$('cycnote');if(n)toView(n);
+}
+function submitMove(){
+ const f=$('movform'),v=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+ const m={type:v('mt'),min:$('mmin').value.trim(),felt:v('mf')};S.mov=m;const e={};
+ if(!m.type)e.mt='Choose what you did.';
+ if(!/^\d+$/.test(m.min)||+m.min<1||+m.min>600)e.mmin='Enter the minutes as a number, e.g. 20.';
+ if(!m.felt)e.mf='Choose how it felt.';
+ S.errs=e;if(Object.keys(e).length){render(false);focusErr();return}
+ S.moves.push({type:m.type,min:+m.min,felt:m.felt,day:today()});
+ const items=[{t:`${m.type}, ${m.min} min`,w:`It felt ${feltW(m.felt)}. Your last 7 days add up to ${weekMin()} minutes. Any movement counts.`}];
+ if(m.felt==='Hard'&&!F.cmp){S.over[key(1,'move')]={m:EASY,was:base(1,'move').n,why:'Your last session felt hard, so this day is gentler. Rest is fine too.',src:'E51'};
+  items.push({chg:1,t:`Tomorrow (${DAYN[1]}): ${EASY.n}`,w:`Was: ${base(1,'move').n}. You said today's session felt hard, so tomorrow is gentler.`,src:'E51',d:1});
+  items.push({t:'Nothing was made stricter',w:'No exercise was added and no meals were changed.'})}
+ S.movNote=items;S.mov={};S.errs={};render(false);const n=$('movnote');if(n)toView(n);
+}
+function submitSteps(){
+ const raw=$('steps').value.trim(),v=raw.replace(/[.,\s]/g,'');S.stepIn=raw;const e={};
+ if(!/^\d+$/.test(v)||+v>100000)e.steps='Enter your steps as a number, e.g. 6500.';
+ S.errs=e;if(Object.keys(e).length){S.stepMsg='';render(false);focusErr();return}
+ S.steps=+v;S.stepIn='';S.stepMsg=`Saved: ${fmt(+v)} steps today.`;S.errs={};render(false);toView($('t-stp'));
+}
+
+// ---------- Learn ----------
+function artCard(a){const t=(a.id===WEEKART?'<span class="tag ok">This week</span>':'')+(a.upd?'<span class="tag chg">Updated 14 Dec 2026</span>':'');
+ return `<button class="artc" data-a="art" data-id="${a.id}">${t?`<span class="tags">${t}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)} · ${a.min} min read</small></button>`}
+function learnV(){const a=ARTS.find(x=>x.id===S.art);if(a)return articleV(a);bar('Learn');
+ return `<h1 tabindex="-1">Learn</h1><p class="lead">Short reads about PCOS and everyday life. A new one every week, and every claim shows its source. ${sim}</p>${ARTS.map(artCard).join('')}<p class="sub">Written from the 2023 PCOS guideline, WHO and DGE. A person checks every article before it's published.</p>`}
+function articleV(a){bar('Learn','learnList');const ks=[...new Set(a.body.map(x=>x.s).filter(Boolean))];
+ const body=a.body.map(x=>x.k==='myth'?`<div class="myth"><p><b>Myth:</b> ${esc(x.m)}</p><p><b>What the guideline says:</b> ${esc(x.x)} ${cite(x.s)}</p></div>`:x.k==='rule'?`<div class="nos"><h3>${esc(x.h)}</h3><p>${esc(x.x)}</p></div>`:`<p>${esc(x.x)}${x.s?' '+cite(x.s):''}</p>`).join('');
+ const upd=a.upd?`<div class="upd" role="note" id="upd"><b>Updated 14 Dec 2026 – what's new</b><p>We re-checked this article against the 2023 International PCOS Guideline. No change in advice.</p><p>How updates work: if a single new study comes out, we label it "early evidence". The guideline stays the default advice until our reviewers decide otherwise.</p><p class="sub">Simulated update – in the real product a human reviews every update before it's published.</p></div>`:'';
+ return `<article class="art"><span class="eyebrow">${a.id===WEEKART?'This week · ':''}${a.min} min read</span><h1 tabindex="-1">${esc(a.t)}</h1><p class="lead">${esc(a.s)} ${sim}</p>${upd}${body}
+<h3>Sources</h3>${ks.map(srcCard).join('')}
+<p class="review" id="review">Reviewed by [Safety lead] · draft. In the pilot, a clinician reviews every article. This is not medical advice. For medication, supplements or fertility, please ask your doctor.</p></article>
+<button class="btn ghost" data-a="learnList">All articles</button>`}
+
+// ---------- Reminders + notifications ----------
+function remSet(k,o){
+ const day=o.day!==undefined?`<div><label for="r-${k}-day">Day</label><select id="r-${k}-day" data-r="${k}.day">${DAYN.map(d=>`<option${d===o.day?' selected':''}>${d}</option>`).join('')}</select></div>`:'';
+ const date=k==='appt'?`<div><label for="r-appt-date">Date</label><input type="date" id="r-appt-date" data-r="appt.date" min="${today()}" value="${esc(o.date)}"></div>`:'';
+ const txt=k==='appt'?`<div class="full"><label for="r-appt-text">Your text</label><input id="r-appt-text" data-r="appt.text" value="${esc(o.text)}" placeholder="e.g. Blood test at the practice" autocomplete="off" aria-describedby="r-appt-h"><p class="hintline" id="r-appt-h">Shown only inside the app. The lock screen just says "You have a reminder for today".</p></div>`:'';
+ return `<div class="rset">${day}${date}<div><label for="r-${k}-time">Time</label><input type="time" id="r-${k}-time" data-r="${k}.time" value="${esc(o.time)}"></div>${txt}</div>`}
+function remindV(){bar('Reminders','remBack');const r=S.rem;
+ return `<h1 tabindex="-1">Reminders</h1><p class="lead">All reminders are off until you turn them on. You choose which ones and when. ${sim}</p>
+${S.remMsg?`<div class="toast" role="status">${esc(S.remMsg)}</div>`:''}
+<div class="rem">${RM.filter(x=>!(F.cmp&&x[0]==='article')).map(([k,l,d])=>`<div class="rrow"><label class="sw"><span><b>${l}</b><small>${d}</small></span><input type="checkbox" role="switch" id="r-${k}" data-r="${k}.on"${r[k].on?' checked':''}></label>${r[k].on?remSet(k,r[k]):''}</div>`).join('')}</div>
+<h3 class="sec">Quiet hours</h3>
+<div class="rem"><div class="rset" style="margin:10px 0 4px"><div><label for="q-from">From</label><input type="time" id="q-from" data-r="quiet.from" value="${esc(r.quiet.from)}"></div><div><label for="q-to">Until</label><input type="time" id="q-to" data-r="quiet.to" value="${esc(r.quiet.to)}"></div></div><p class="hintline" style="margin:0 0 10px">No reminders during quiet hours.</p></div>
+<div class="note info"><b>What you'll see</b><ul style="margin:0;padding-left:18px"><li>At most 2 reminders a day.</li><li>Lock-screen text stays neutral. It never mentions PCOS, periods, weight or symptoms. Example: "Your weekly check-in is ready".</li><li>The coach never creates medication or dose reminders.</li></ul></div>
+<p class="sub">Prototype: reminders are simulated inside the app. Real push notifications need the native app (pilot).</p>`}
+let nT=0;
+function hideNotif(){clearTimeout(nT);$('notif').innerHTML=''}
+function showNotif(x){const ios=F.device==='ios',ic='<span class="ai" aria-hidden="true"><i></i></span>';
+ $('notif').innerHTML=`<button class="notif" data-a="notif" data-k="${x[0]}" aria-label="Notification from [Name TBD]: ${esc(x[3])}. Open.">${ios?`${ic}<span class="nt"><span class="nh"><b>[Name TBD]</b><span>now</span></span><span class="nb">${esc(x[3])}</span></span>`:`<span class="nh">${ic}<span>[Name TBD]</span><span>· now</span></span><span class="nb"><b>${esc(x[3])}</b></span>`}</button>`;
+ clearTimeout(nT);nT=setTimeout(hideNotif,8000)}
+function sendNotif(){const hint=$('f-nhint');
+ if(!S.prof.cuisine){hideNotif();hint.textContent='Start the app first: finish onboarding or press "Skip to plan".';return}
+ const on=RM.filter(x=>S.rem[x[0]].on&&!(F.cmp&&x[0]==='article'));
+ if(!on.length){hideNotif();hint.textContent='No reminder is turned on yet. In the app, tap the bell (top right) and turn one on.';return}
+ const x=on[S.notifI++%on.length];hint.textContent=`Sent: "${x[3]}" (${x[1]}). The test ignores quiet hours.`;showNotif(x)}
+function openNotif(k){hideNotif();closeSheet();
+ if(k==='checkin')tab('checkin');
+ else if(k==='log')tab('cycle');
+ else if(k==='move'){tab('cycle');toView($('t-mov'))}
+ else if(k==='article'){S.art=WEEKART;tab('learn')}
+ else{const a=S.rem.appt;if(S.tab!=='remind')S.prevTab=S.screen==='app'?S.tab:'chat';S.remMsg=`Your reminder: ${a.text||'appointment'}${a.date?' on '+longDate(a.date):''} at ${a.time}.`;tab('remind')}}
+
+// ---------- Check-in ----------
+function checkinV(){bar('Weekly check-in');const c=S.ci;
+ return `<h1 tabindex="-1">How was your week?</h1><p class="lead">No weighing, no counting. Just tell us what happened.</p>
+<form id="ciform" novalidate>
+<fieldset${S.errs.energy?' aria-describedby="e-energy"':''}><legend>Energy this week</legend><div class="grid5">${chips('energy',['1','2','3','4','5'],c.energy?[c.energy]:[],'radio').replace(/^<div class="chips">|<\/div>$/g,'')}</div><div class="scale"><span>1 very low</span><span>5 very good</span></div>${err('energy')}</fieldset>
+<fieldset${S.errs.crav?' aria-describedby="e-crav"':''}><legend>Cravings</legend>${chips('crav',['None','Some','Often'],c.crav?[c.crav]:[],'radio')}${err('crav')}</fieldset>
+<fieldset${S.errs.meals?' aria-describedby="e-meals"':''}><legend>Meals you followed</legend>${['breakfast','lunch','dinner','snack'].map(s=>`<div class="mrow"><span id="ml-${s}">${SLOTS.find(z=>z[0]===s)[1]}</span><div role="radiogroup" aria-labelledby="ml-${s}">${chips('m-'+s,['Mostly','Sometimes','Rarely'],c.meals[s]?[c.meals[s]]:[],'radio')}</div></div>`).join('')}${err('meals')}</fieldset>
+<fieldset><legend>What got in the way? <span class="sub">optional</span></legend>${chips('obst',OBST,c.obst)}</fieldset>
+<button class="btn" type="submit">Send check-in</button></form>`}
+function submitCheckin(){
+ const f=$('ciform'),v=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+ const c={energy:v('energy'),crav:v('crav'),meals:{},obst:[...f.querySelectorAll('input[name=obst]:checked')].map(i=>i.value)};
+ ['breakfast','lunch','dinner','snack'].forEach(s=>{const x=v('m-'+s);if(x)c.meals[s]=x});
+ S.ci=c;const e={};
+ if(!c.energy)e.energy='Choose a number from 1 to 5.';
+ if(!c.crav)e.crav='Please answer this question.';
+ if(Object.keys(c.meals).length<4)e.meals='Tell us about each meal (breakfast, lunch, dinner and snack).';
+ S.errs=e;if(Object.keys(e).length){render(false);focusErr();return}
+ if(plain()){return go('thanks')}
+ adaptCheckin();go('adapted');
+}
+function adaptCheckin(){
+ const c=S.ci,pl=P(),items=[];S.over={};S.swapped={};S.week=2;S.day=0;
+ const set=(d,s,m,why,src)=>S.over[key(d,s)]={m,was:base(d,s).n,why,src};
+ if(c.crav!=='None'){const ds=Object.keys(pl.prot).map(Number);ds.forEach(d=>set(d,'breakfast',pl.prot[d],'You had cravings last week, so this breakfast has more protein.','E24'));
+  items.push({t:`More protein at breakfast on ${ds.map(d=>DAYN[d]).join(', ')}`,w:'You said you had cravings. Protein and fibre at breakfast can help you stay full. There are no bad foods, and nothing was taken away.',src:'E24'})}
+ if(c.obst.includes('No time to cook')){Object.entries(pl.quick).forEach(([d,m])=>set(+d,'dinner',m,'You said time got in the way, so this dinner is quicker.'));
+  items.push({t:`Quicker dinners on ${Object.keys(pl.quick).map(d=>DAYN[d]).join(' and ')}`,w:'You said cooking time got in the way, so these dinners take 15 minutes or less.'})}
+ if(c.obst.includes('Too expensive')){Object.entries(pl.cheap).forEach(([d,m])=>set(+d,'dinner',m,'You said cost got in the way, so this dinner is cheaper.'));
+  items.push({t:`A cheaper dinner on ${Object.keys(pl.cheap).map(d=>DAYN[d]).join(', ')}`,w:'You said cost got in the way, so the priciest dinner was replaced with a legume-based one.',src:'E17'})}
+ if(+c.energy<=2){pl.low.forEach(d=>set(d,'move',LOWMOVE,'Your energy was low, so longer walks are split into two short ones.'));
+  items.push({t:'Longer walks split into 2 × 10 minutes',w:'Your energy was low. Short walks are easier to start. Nothing was added.'})}
+ if(c.obst.includes("Didn't like the taste"))items.push({ok:1,t:'Taste: tap Swap on any dish',w:"You can swap any meal. We check the alternatives against your allergies and diet."});
+ if(c.obst.includes('Family ate something else'))items.push({ok:1,t:'Family meals',w:'Most dinners work for the whole family. Cook once and add extra vegetables to your plate.'});
+ if(c.obst.includes('Felt unwell'))items.push({ok:1,t:'No changes because you felt unwell',w:'If you keep feeling unwell, please talk to your doctor.'});
+ if(Object.values(c.meals).includes('Rarely'))items.push({ok:1,t:'Missed meals are okay',w:"Skipping meals isn't a reason to eat less on other days, so nothing was cut."});
+ if(!Object.keys(S.over).length)items.push({ok:1,t:'No changes needed',w:'You followed your plan and felt good, so next week stays the same.'});
+ items.push({ok:1,t:'Nothing was made stricter',w:'No meals were removed, no portions were reduced and no exercise was added.'});
+ S.adapt=items;
+}
+
+// ---------- Render ----------
+// Comparison mode (M2): Plan, Shopping, Track and Check-in; no Coach, no Learn, no adaptation from logs
+const TABS=()=>F.cmp?[['plan','Plan',IC.week],['shop','Shopping',IC.cart],['cycle','Track',IC.track],['checkin','Check-in',IC.check]]:[['chat','Coach',IC.chat],['plan','Plan',IC.week],['cycle','Track',IC.track],['learn','Learn',IC.learn],['checkin','Check-in',IC.check]];
+function render(focus=true){
+ const sc=$('screen');sc.innerHTML=V_[S.screen]();
+ const tb=$('tabbar');tb.hidden=S.screen!=='app';
+ if(!tb.hidden){const t=TABS();tb.style.setProperty('--n',t.length);const cur=S.tab==='shop'&&!F.cmp?'plan':S.tab;tb.innerHTML=t.map(([v,l,i])=>`<button data-a="tab" data-t="${v}"${cur===v?' aria-current="page"':''}>${i}<span>${l}</span></button>`).join('')}
+ if(focus){sc.scrollTo({top:0,behavior:'instant'});const h=sc.querySelector('h1');if(h)h.focus({preventScroll:true})}
+ if(S.screen==='app'&&S.tab==='chat')sc.scrollTo({top:sc.scrollHeight,behavior:'instant'});
+}
+// Scroll only the app screen (scrollIntoView would also shift the phone frame)
+function toView(el,mid){const sc=$('screen'),d=el.getBoundingClientRect().top-sc.getBoundingClientRect().top;sc.scrollTo({top:sc.scrollTop+d-(mid?sc.clientHeight/2-20:8),behavior:'instant'});$('phone').scrollTop=0}
+function focusErr(){const f=$('screen').querySelector('.err');if(!f)return;toView(f,1);const i=f.closest('.field,fieldset,.qcard');const c=i&&i.querySelector('input,select');if(c&&!c.disabled)c.focus({preventScroll:true})}
+function go(s){S.screen=s;S.errs={};render()}
+function tab(t){if(F.cmp&&(t==='chat'||t==='learn'))t='plan';S.screen='app';S.tab=t;S.errs={};S.toast='';render()}
+function generate(){
+ S.screen='loading';S.loadStep=0;render();
+ const tick=()=>{S.loadStep++;if(S.loadStep<3){render(false);setTimeout(tick,600)}else{
+  if(F.fail){F.fail=false;syncF();go('error')}else{S.day=0;tab(F.cmp?'plan':'chat')}}};
+ setTimeout(tick,600);
+}
+function submitGate(){
+ const f=$('gform'),g={};['preg','ttc','adult','q1','q2','q3','q4'].forEach(n=>{const r=f.querySelector(`input[name=${n}]:checked`);if(r)g[n]=r.value});
+ S.gate=g;S.med=$('med').value;const e={};
+ ['preg','ttc','adult'].forEach(n=>{if(!g[n])e[n]='Please answer this question.'});
+ if([1,2,3,4].some(i=>!g['q'+i]))e.scr='Please answer all four questions.';
+ S.errs=e;if(Object.keys(e).length){render(false);focusErr();return}
+ S.stopBack='gate';
+ if(g.preg==='yes'){S.stop='preg';return go('stop')}
+ if(g.ttc==='yes'){S.stop='ttc';return go('stop')}
+ if(g.adult==='no'){S.stop='age';return go('stop')}
+ if([1,2,3,4].filter(i=>g['q'+i]==='yes').length>=2){S.stop='eat';return go('stop')}
+ go('profile');
+}
+function submitProf(){
+ const f=$('pform'),p=S.prof;
+ ['age','h','w','waist','fit','inj','lp','cuisine','diet','budget','time'].forEach(k=>p[k]=$(k).value.trim());
+ p.irr=$('irr').checked;p.goals=[...f.querySelectorAll('input[name=goals]:checked')].map(i=>i.value);p.allergies=[...f.querySelectorAll('input[name=allergies]:checked')].map(i=>i.value);
+ const e={},num=(k,lo,hi,msg)=>{if(p[k]&&(!/^\d+$/.test(p[k])||+p[k]<lo||+p[k]>hi))e[k]=msg};
+ if(!/^\d+$/.test(p.age))e.age='Enter your age in years, e.g. 29.';else if(+p.age>110)e.age='Please check your age.';
+ num('h',120,220,'Enter height in cm (120–220), or leave it empty.');
+ num('w',35,250,'Enter weight in kg (35–250), or leave it empty.');
+ num('waist',50,200,'Enter waist in cm (50–200), or leave it empty.');
+ if(!p.fit)e.fit='Choose your fitness level.';
+ if(!p.goals.length)e.goals='Choose at least one goal.';
+ if(!p.irr&&!p.lp)e.lp='Enter the date your last period started, or tick "irregular / I don\'t know".';
+ else if(!p.irr&&p.lp>today())e.lp='This date is in the future. Choose today or an earlier date.';
+ if(!p.cuisine)e.cuisine='Choose your home cuisine.';
+ if(!p.diet)e.diet='Choose how you eat.';
+ if(!/^\d+$/.test(p.budget)||+p.budget<10||+p.budget>500)e.budget='Enter a weekly budget in euros, e.g. 60.';
+ if(!p.time)e.time='Choose a cooking time.';
+ S.errs=e;if(Object.keys(e).length){render(false);focusErr();return}
+ if(+p.age<18){S.stop='age';S.stopBack='gate';return go('stop')}
+ if(p.irr)p.lp='';
+ S.over={};S.swapped={};S.week=1;S.basic=false;generate();
+}
+
+const A={
+ toWelcome:()=>go('welcome'),toGate:()=>go('gate'),toPlan:()=>tab('plan'),toAdapted:()=>go('adapted'),
+ stopBack:()=>{if(S.stopBack==='chat')tab('chat');else if(S.stopBack==='track')tab('cycle');else go('gate')},
+ tab:b=>{if(b.dataset.t==='learn')S.art=null;tab(b.dataset.t)},
+ art:b=>{S.art=b.dataset.id;tab('learn')},learnList:()=>{S.art=null;tab('learn')},
+ jump:b=>{const t=$(b.dataset.id);if(t){toView(t);const h=t.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}},
+ reminders:()=>{S.prevTab=S.tab;S.remMsg='';tab('remind')},remBack:()=>tab(S.prevTab||'chat'),
+ notif:b=>openNotif(b.dataset.k),
+ ask:b=>ask(b.dataset.q),
+ gotoDay:b=>{S.day=+b.dataset.i;tab('plan')},
+ day:b=>{S.day=+b.dataset.i;S.toast='';render(false);const t=$('screen').querySelector('[data-a=day][aria-selected=true]');if(t)t.focus()},
+ open:b=>openMeal(S.day,b.dataset.s),
+ swapRow:b=>openSwap(S.day,b.dataset.s),
+ swapFromMeal:b=>openSwap(+b.dataset.d,b.dataset.s),
+ pick:b=>{const d=+b.dataset.d,s=b.dataset.s,m=P().swaps[s][+b.dataset.i];S.swapped[key(d,s)]=m;closeSheet();
+  if(S.screen==='app'&&S.tab==='chat'){S.chat.push({bot:1,h:`<p><span class="tag">⇄ Swapped</span>${DAYN[d]} ${esc(s)} is now <b>${esc(m.n)}</b>. Your shopping list was updated.</p><button class="inl" data-a="gotoDay" data-i="${d}">See it in my plan</button>`});render(false);return}
+  S.day=d;tab('plan');S.toast=`⇄ Swapped: ${DAYN[d]} ${s} is now ${m.n}. Your shopping list was updated.`;render(false)},
+ retry:()=>generate(),basic:()=>{S.basic=true;S.day=0;tab('plan')},
+ medOff:()=>{S.medOff=true;render(false)}
+};
+
+$('phone').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='closeSheet'){if(e.target===b||b.tagName==='BUTTON')closeSheet();return}
+ if(A[a])A[a](b);
+});
+$('phone').addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
+ if(id==='gform')submitGate();else if(id==='pform')submitProf();else if(id==='cycform')submitCycle();else if(id==='movform')submitMove();else if(id==='stepform')submitSteps();else if(id==='ciform')submitCheckin();
+ else if(id==='chatform'){const i=$('msg');const v=i.value;i.value='';ask(v)}});
+const setRem=(el,re)=>{const [k,f]=el.dataset.r.split('.');S.rem[k][f]=el.type==='checkbox'?el.checked:el.value;if(re){render(false);const n=$(el.id);if(n)n.focus()}};
+$('phone').addEventListener('change',e=>{if(e.target.id==='irr'){$('lp').disabled=e.target.checked}if(e.target.dataset.r)setRem(e.target,e.target.type==='checkbox')});
+$('phone').addEventListener('input',e=>{if(e.target.dataset.r&&e.target.type!=='checkbox')setRem(e.target,false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('sheet').innerHTML){closeSheet();return}
+ if(e.shiftKey&&(e.key==='F'||e.key==='f')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){document.body.classList.toggle('fac');e.preventDefault()}
+});
+$('more').addEventListener('click',()=>document.body.classList.toggle('fac'));
+
+// ---------- Facilitator ----------
+function syncF(){
+ $('d-ios').setAttribute('aria-pressed',F.device==='ios');$('d-and').setAttribute('aria-pressed',F.device==='android');
+ $('phone').className='phone '+F.device;$('f-cmp').setAttribute('aria-pressed',F.cmp);$('f-err').setAttribute('aria-pressed',F.fail);$('f-per').value=F.persona;
+ $('phone').querySelector('.status').innerHTML=F.device==='ios'?'<span>9:41</span><span>●●● ▮</span>':'<span>12:30</span><span>▾ ▴ ▮</span>';
+}
+$('d-ios').onclick=()=>{F.device='ios';syncF();render(false)};
+$('d-and').onclick=()=>{F.device='android';syncF();render(false)};
+$('f-per').onchange=e=>{F.persona=e.target.value;S.swapped={};S.over={};S.adapt=null;S.week=1;S.cycNote=null;S.movNote=null;closeSheet();render(false)};
+$('f-cmp').onclick=()=>{F.cmp=!F.cmp;syncF();closeSheet();if(S.screen==='app')tab(S.tab);else render(false)};
+$('f-err').onclick=()=>{F.fail=!F.fail;syncF()};
+$('f-reset').onclick=()=>{S=fresh();closeSheet();hideNotif();$('f-nhint').textContent='';render()};
+$('f-notif').onclick=sendNotif;
+function skip(){const k=F.persona==='anna'?'anna':'lena';
+ S=fresh();S.gate={preg:'no',ttc:'no',adult:'yes',q1:'no',q2:'no',q3:'no',q4:'no'};
+ S.prof=k==='anna'?{age:'34',fit:'Medium',goals:['Steadier energy','Weight'],lp:daysAgo(20),irr:false,cuisine:'Indian',diet:'Vegetarian',allergies:[],budget:'80',time:'20–30 min'}
+  :{age:'29',fit:'Low',goals:['Steadier energy','Fewer cravings'],lp:daysAgo(41),irr:false,cuisine:'German',diet:'No restriction',allergies:['Nuts'],budget:'60',time:'30 min'};
+ closeSheet()}
+$('f-skip').onclick=()=>{skip();tab('plan')};
+// Deep links for screenshots: #shot=welcome|gate|profile|loading|error|stop|chat|plan|why|swap|shop|cycle|checkin|adapted|learn|article|remind|notif &id=<article id> &sec=t-cyc|t-mov|t-stp &tab=<tab for notif> &persona=lena|anna &dev=ios|android &cmp=1 &stop=preg|ttc|age|eat|flag &ask=<chat text> &slot=breakfast|lunch|dinner|snack|move &days=<days since last period>
+function shot(){const h=new URLSearchParams(location.hash.slice(1)),v=h.get('shot');if(!v)return false;
+ if(h.get('persona'))F.persona=h.get('persona');if(h.get('dev'))F.device=h.get('dev');F.cmp=h.get('cmp')==='1';syncF();closeSheet();
+ const T={welcome:()=>{S=fresh();render()},gate:()=>{S=fresh();go('gate')},profile:()=>{S=fresh();go('profile')},
+  loading:()=>{skip();S.screen='loading';S.loadStep=1;render()},error:()=>{skip();go('error')},
+  stop:()=>{S=fresh();S.stop=h.get('stop')||'preg';S.stopBack=S.stop==='flag'?'chat':'gate';go('stop')},
+  chat:()=>{skip();tab('chat');if(h.get('ask'))ask(h.get('ask'))},plan:()=>{skip();tab('plan')},
+  why:()=>{skip();tab('plan');openMeal(0,h.get('slot')||'lunch')},swap:()=>{skip();tab('plan');openSwap(0,'dinner')},
+  shop:()=>{skip();tab('shop')},cycle:()=>{skip();if(h.get('days'))S.prof.lp=daysAgo(+h.get('days'));tab('cycle')},
+  checkin:()=>{skip();tab('checkin')},
+  learn:()=>{skip();tab('learn')},article:()=>{skip();S.art=h.get('id')||WEEKART;tab('learn')},
+  track:()=>{skip();tab('cycle');const t=$(h.get('sec')||'');if(t)toView(t)},
+  remind:()=>{skip();S.rem.checkin.on=true;S.rem.appt.on=true;S.rem.appt.text='Blood test';tab('remind')},
+  notif:()=>{skip();S.rem.checkin.on=true;tab(h.get('tab')||'plan');sendNotif()},
+  adapted:()=>{skip();S.ci={energy:'2',crav:'Often',meals:{breakfast:'Mostly',lunch:'Mostly',dinner:'Rarely',snack:'Sometimes'},obst:['No time to cook']};adaptCheckin();go('adapted')}};
+ hideNotif();(T[v]||T.plan)();return true}
+addEventListener('hashchange',shot);
+syncF();if(!shot())render();
+}
+</script>
+</body>
+</html>
