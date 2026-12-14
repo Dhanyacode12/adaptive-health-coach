@@ -40,7 +40,6 @@ The full product backlog from discovery week (BL-01 … BL-21, with estimates an
 | SB-008 | As a team, we have run ≥ 5 interviews and captured anonymised notes | Task | Interviews | 1 | 04-research/interview-guide | Irem + Tim | 2 | To do | [#8](https://github.com/Dhanyacode12/adaptive-health-coach/issues/8) |
 | SB-009 | As a team, we have a first architecture concept so we can split the build work | Task | Architecture | 2, 5 | WBS | All | 1 | To do | [#9](https://github.com/Dhanyacode12/adaptive-health-coach/issues/9) |
 | SB-010 | As a team, we have a final one-pager that matches our plan and data | Task | One-pager | 1 | — | Dhanya | 0.5 | To do | [#10](https://github.com/Dhanyacode12/adaptive-health-coach/issues/10) |
-| SB-011 | *(stretch)* As Safety Lead, I have a draft safety rule spec so the rule layer can be built in S2/S3 | Task | Safety | 2 | BL-06 | Dhanya | 1 | To do | [#11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11) |
 
 ### Acceptance criteria – Sprint 1
 
@@ -96,10 +95,6 @@ The full product backlog from discovery week (BL-01 … BL-21, with estimates an
 - [ ] "196 with PCOS" corrected to **177**. "PCOS/PMOS" terminology used.
 - [ ] Team names filled in. Plan section matches [timeline.md](timeline.md).
 
-**SB-011 Safety rule spec v1** *(stretch)*
-- [ ] `docs/safety-rules.md`: calorie floor (internal, never shown), allergies, PCOS/PMOS rules, injuries, safety stops, red flags
-- [ ] Each rule has a source and an expected test case
-
 ---
 
 ## Next sprints (draft – refine at sprint planning)
@@ -110,8 +105,17 @@ The full product backlog from discovery week (BL-01 … BL-21, with estimates an
 | SB-012 | Fix the evaluation protocol: metric (Recall@10 / NDCG@10), held-out split, cold-start eval, **before training** | Spike | 4 | BL-01 | 1.5 | To do |
 | SB-013 | Clean recipe + ratings tables, tags, data card, prep script (minimal backend) | Enabler | 5 | BL-04 | 1.5 | To do |
 | SB-014 | Research readout from interviews + survey (H1–H3 decisions) | Task | 1 | 04-research/research-readout | 1 | To do |
-| SB-015 | Safety rule spec v1 signed off by the team (if not done in S1) | Task | 2 | BL-06 | 1 | To do |
+| SB-011 | As Safety & Quality Lead, I want one complete, testable list of safety rules (`docs/safety-rules.md`), so that the rule layer (SB-017) can be coded and the 150 personas (SB-021) can be generated with expected outcomes, without anyone guessing. *Moved from S1 (was stretch).* Details: [#11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11) | Task | 2 | BL-06 | 1.5 | To do |
+| SB-015 | Safety rule spec v1 signed off by the team (review of SB-011) | Task | 2 | BL-06 | 1 | To do |
 | SB-016 | Update scope & roadmap (2–3 goals, 3–5 opportunities, Now/Next/Later, assumptions) | Task | 3 | 05-roadmap/roadmap | 0.5 | To do |
+
+**Acceptance criteria – SB-011 Safety rule spec v1** (owner: Dhanya)
+- [ ] `docs/safety-rules.md` in the repo; every rule written as **When → Then → Why → Test** (ID, trigger, action, user message, source, status, test cases)
+- [ ] Covers: safety stops, red-flag cycle signs, medication/supplements, fertility/contraception questions, food (hidden calorie floor, allergens, diet type), PCOS rules, movement, adaptation ("never stricter"), output (no calorie/weight numbers, source or "No source found")
+- [ ] Every rule has a source (E-/D-/A- ID or "team decision") and ≥ 1 "fires" + ≥ 1 "does not fire" test case
+- [ ] Priority order STOP > BLOCK > ADJUST > NOTICE written down
+- [ ] Open numbers (calorie floor, protein per meal, fibre, eating screen, age limit) decided or marked *[TEAM TO DECIDE]*
+- [ ] Coverage table RAI-1 … RAI-6 has no gaps; clinician items marked "needs clinician review"
 
 ### Sprint 3 – Baseline + midterm (4–8 Jan)
 | ID | Story / task | Type | Deliv. | Ref | Est. | Status |

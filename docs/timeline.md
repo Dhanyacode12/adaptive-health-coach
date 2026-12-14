@@ -96,7 +96,7 @@ Fill in one block per sprint. Keep it short.
 
 ### S1 – Discovery · Mon 14 – Fri 18 Dec · PM: Tim
 - **Sprint goal:** We understand our users and data well enough to fix scope: questionnaire live, first interviews done, data sources confirmed, preliminary EDA, architecture v1, one-pager final.
-- **Committed stories:** SB-001 … SB-010 (stretch: SB-011). See [backlog](backlog.md#sprint-1--discovery-1418-dec).
+- **Committed stories:** SB-001 … SB-010 (SB-011 moved to S2). See [backlog](backlog.md#sprint-1--discovery-1418-dec).
 - **Review (Fri):** _done / not done, and why_
 - **Retro:** Keep: _…_ · Change: _…_
 - **Milestone status:** M0 _…_ · M1 _…_
