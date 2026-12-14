@@ -4,7 +4,7 @@
 
 **Key dates:** start Mon 14 Dec 2026 · holidays 21–27 Dec · **midterm + baseline Fri 8 Jan 2027** · **project complete Wed 20 Jan 2027** · **graduation presentation Fri 22 Jan 2027**
 
-Related: [backlog](backlog.md) · [GitHub Project board](https://github.com/users/timvpfeiffer/projects/2) · [shared Google Drive](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) · [README](../README.md) · [discovery roadmap](../DiscoceryWeekDeliverables/05-roadmap/roadmap.md)
+Related: [backlog](backlog.md) · [GitHub Project board](https://github.com/Dhanyacode12/adaptive-health-coach/projects) · [shared Google Drive](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) · [README](../README.md) · [discovery roadmap](../DiscoceryWeekDeliverables/05-roadmap/roadmap.md)
 
 ---
 
