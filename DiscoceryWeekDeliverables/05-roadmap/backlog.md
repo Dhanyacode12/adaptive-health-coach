@@ -1,5 +1,7 @@
 # Product Backlog – [Name TBD] PCOS Coach
 
+*Frozen snapshot from discovery week (14 Dec 2026). The live backlog is the [GitHub board](https://github.com/users/Dhanyacode12/projects/8).*
+
 *Rerun for PCOS-only scope (D10), 14 Dec 2026. Previous version: [archive](../../archive/metabofit-v1-multi-condition-2026-12-11/05-roadmap/backlog.md).*
 
 *One consolidated backlog for the [MVP feature list](mvp-feature-list.md), [delivery stories](delivery-plan-stories.md), [prioritised backlog](prioritized-backlog.md), [WBS](technical-wbs-and-risks.md) and [roadmap](roadmap.md). Source of truth: [pivot brief](../00-pcos-pivot-brief.md). Evidence IDs → [evidence-ledger.md](../evidence-ledger.md). Status as of 2026-12-14.*

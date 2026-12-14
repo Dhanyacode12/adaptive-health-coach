@@ -4,7 +4,7 @@
 
 **Key dates:** start Mon 14 Dec 2026 · holidays 21–27 Dec · **midterm + baseline Fri 8 Jan 2027** · **project complete Wed 20 Jan 2027** · **graduation presentation Fri 22 Jan 2027**
 
-Related: [backlog](backlog.md) · [GitHub Project board](https://github.com/Dhanyacode12/adaptive-health-coach/projects) · [shared Google Drive](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) · [README](../README.md) · [discovery roadmap](../DiscoceryWeekDeliverables/05-roadmap/roadmap.md)
+Related: [GitHub board (the only backlog)](https://github.com/users/Dhanyacode12/projects/8) · [working agreement](working-agreement.md) · [shared Google Drive](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) · [README](../README.md) · [discovery roadmap](../DiscoceryWeekDeliverables/05-roadmap/roadmap.md)
 
 ---
 
@@ -55,7 +55,7 @@ Deliverable numbers refer to the 8 required capstone deliverables: 1 Problem & v
 
 | ID | Milestone | Date | Exit criteria (all must be true) | Deliverables | Status |
 |---|---|---|---|---|---|
-| **M0** | Project set up | Tue 15 Dec | README updated · board live (To do / Doing / Done) · backlog + timeline in repo · PM rota agreed | 7 (start) | 🟡 In progress |
+| **M0** | Project set up | Tue 15 Dec | README updated · board live (To do / Doing / Done) · all stories as issues on the board + timeline in repo · PM rota agreed | 7 (start) | 🟡 In progress |
 | **M1** | Discovery done | Fri 18 Dec | Questionnaire live · ≥ 5 interviews held · data sources + licences confirmed · EDA notebooks for Food.com and Kaggle PCOS · architecture v1 · one-pager final | 1, 2 (draft) | ⚪ Not started |
 | **M2** | Scope & evaluation locked | Thu 31 Dec | Metric and held-out split **fixed before training** · cleaned recipe/ratings tables + prep script · safety rule spec v1 · research readout · roadmap updated | 2, 3, 5 | ⚪ Not started |
 | **M3** | **Baseline ready + midterm** | **Fri 8 Jan** | Popularity baseline (after rule filter) scored on held-out ratings · eval harness runs end to end · early prototype · midterm presentation (7–10 min) held. *Internal target: baseline numbers by **Thu 7 Jan** so they make it into the deck.* | 4 (v1), 5 | ⚪ Not started |
@@ -71,7 +71,7 @@ Status key: ⚪ Not started · 🟡 In progress / on track · 🟠 At risk · �
 
 | When | What | Who |
 |---|---|---|
-| **Monday** | Sprint planning: pick stories from the [backlog](backlog.md), set Sprint = Sx, move them to **To do** | PM of the week leads, all |
+| **Monday** | Sprint planning: pick issues on the [board](https://github.com/users/Dhanyacode12/projects/8), set Sprint = Sx, move them to **To do** | PM of the week leads, all |
 | **Daily** | 10-min stand-up from the board: done / doing / blocked | All |
 | **Friday** | Sprint review (demo what's done) + retro (keep / change) + update this file | PM of the week leads |
 | **Weekly check-in** (course) | 5–7 min status update: status · risks & blockers · plan | PM of the week |
@@ -96,7 +96,7 @@ Fill in one block per sprint. Keep it short.
 
 ### S1 – Discovery · Mon 14 – Fri 18 Dec · PM: Tim
 - **Sprint goal:** We understand our users and data well enough to fix scope: questionnaire live, first interviews done, data sources confirmed, preliminary EDA, architecture v1, one-pager final.
-- **Committed stories:** SB-001 … SB-010 (SB-011 moved to S2). See [backlog](backlog.md#sprint-1--discovery-1418-dec).
+- **Committed stories:** SB-001 … SB-010 (SB-011 moved to S2). See the [board](https://github.com/users/Dhanyacode12/projects/8) (field Sprint = S1).
 - **Review (Fri):** _done / not done, and why_
 - **Retro:** Keep: _…_ · Change: _…_
 - **Milestone status:** M0 _…_ · M1 _…_

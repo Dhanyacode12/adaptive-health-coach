@@ -1,0 +1,30 @@
+# Working Agreement – PCOS/PMOS Coach Capstone
+
+**Stories and tasks live only on the [GitHub board "PCOS Coach – Capstone Board"](https://github.com/users/Dhanyacode12/projects/8).** Every story is an issue (`[SB-0xx] …`) with its acceptance criteria in the issue body. This file holds only the team rules for working with the board.
+
+Related: [timeline](timeline.md) · [README](../README.md) · discovery product backlog (frozen snapshot, BL-01 … BL-21): [DiscoceryWeekDeliverables/05-roadmap/backlog.md](../DiscoceryWeekDeliverables/05-roadmap/backlog.md)
+
+## Weekly routine
+1. **Monday planning:** the PM of the week picks issues for the sprint, sets the board field **Sprint** = Sx, sets the assignees and moves them to **To do**. A story without acceptance criteria is written up first (Definition of Ready).
+2. **During the week:** move cards on the board (To do → Doing → Done). When scope changes, update the issue body.
+3. **Friday review:** unfinished issues go back to the next sprint or get the `icebox` label, with a one-line reason as an issue comment.
+
+## Fields and labels
+- **Status** = To do / Doing / Done
+- **Sprint** = S1 … S5 (labels `sprint-1` … `sprint-5` show the same thing on the issue)
+- **Deliverable** = capstone deliverable 1–8
+- **Estimate (pd)** = person-days
+- **Type** (written in the issue body): Story (user value) · Task (deliverable, docs, research) · Spike (timeboxed question) · Enabler (technical groundwork)
+- **Ref** (written in the issue body): link to the discovery backlog item (BL-xx) or discovery document, so nothing is written twice
+- Label `icebox`: idea, only after M4 if time allows. Quality of the core feature beats the number of extras.
+
+## Definition of Ready
+- Clear outcome, written as a story or task, with acceptance criteria
+- Owner named, estimate ≤ 2 pd (split it if bigger)
+- Dependencies known
+
+## Definition of Done
+- Acceptance criteria met and checked by a second team member
+- Work is in the repo (notebook, code, doc) and linked from the issue
+- AI-generated claims checked by a human. Sources cited where relevant.
+- No real personal health data committed

@@ -78,7 +78,7 @@ We work in **weekly sprints** with a rotating product manager.
 | | |
 |---|---|
 | **Timeline and milestones** | [docs/timeline.md](docs/timeline.md) |
-| **Sprint backlog** | [docs/backlog.md](docs/backlog.md) |
+| **Backlog (stories and tasks)** | Only on the [GitHub board](https://github.com/users/Dhanyacode12/projects/8), one issue per story. Team rules (Definition of Ready / Done, weekly routine): [docs/working-agreement.md](docs/working-agreement.md) |
 | **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
 | **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
@@ -110,7 +110,7 @@ src/evaluation/    personas, safety tests, fairness slices
 app/               Streamlit demo
 scripts/           helper scripts (e.g. setup_board.sh for the GitHub board)
 tests/             automated tests
-docs/              timeline, backlog, architecture, decisions, evaluation reports
+docs/              timeline, working agreement, architecture, decisions, evaluation reports
 ```
 
 ## Responsible AI
