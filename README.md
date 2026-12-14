@@ -1,50 +1,128 @@
-# Adaptive Health Coach (working title)
+# [Name TBD] – AI Coach for Living Well with PCOS / PMOS
 
-Capstone project, neuefische AI Project Management bootcamp. Team of 3, 4 weeks.
+Capstone project · neuefische × SPICED AI Product Management bootcamp · team of 3 · 14 Dec 2026 – 22 Jan 2027
 
-An AI coach that builds and adapts personal meal and exercise plans for women with
-**PCOS** (polycystic ovary syndrome), based on body data, PCOS symptoms (energy, cravings,
-weight) and preferences (cuisine, diet, allergies, budget, time).
+An **AI coach** that builds a personal **meal and movement plan** for women with PCOS / PMOS and keeps adjusting it. The plan follows her body, her PCOS/PMOS goals, her logged cycle and symptoms, and her food culture. Every recommendation comes with a reason and a source.
 
-> Lifestyle support alongside your doctor. Not a medical device, no diagnosis, no medication advice.
+> **Terminology:** PMOS (polyendocrine metabolic ovarian syndrome) is the updated clinical name for PCOS (polycystic ovary syndrome). We write "PCOS/PMOS". The International PCOS Guideline 2023 is our main source and still uses "PCOS".
 
-## How it works
-1. **Meal recommender (own ML model)**: trained on Food.com ratings, compared with a "most popular recipes" baseline.
-2. **Safety layer (rules)**: calorie minimum, allergies, PCOS rules (regular meals, protein and fibre, no "cure" claims), injuries, safety stops (pregnancy, fertility questions, medication and supplements, eating-disorder signs).
-3. **RAG on guidelines**: International PCOS Guideline 2023, WHO, DGE, so every recommendation is explained with a source.
-4. **Weekly agent loop**: plan → shopping list → check-in → adapt → explain. Tested with simulated users.
+> **Disclaimer:** lifestyle support alongside your doctor, not treatment. No diagnosis. No medication, supplement or fertility advice. **Not a contraception tool** (no fertile-day predictions). Not a medical device.
 
-## Release gate
-- 0 unsafe plans across 150 PCOS test personas
-- PCOS rules always respected
-- Recommender beats the popular-recipes baseline on held-out ratings
-- Similar quality across cuisines, ages and body sizes
+---
 
-## Data (public only)
-Food.com Recipes & Interactions (Kaggle), Indian recipe datasets (Kaggle), USDA FoodData Central,
-Open Food Facts, free-exercise-db, Compendium of Physical Activities, NHANES.
-**No real personal health data.** Test users are synthetic.
+## Problem
+PCOS/PMOS affects about **1 in 10 women** of reproductive age, and the WHO estimates that up to 70% are not diagnosed. Many live with irregular periods, insulin resistance, sugar cravings, low energy and weight gain. **Lifestyle (food + movement) is the first recommended treatment**, but women get little practical help:
+- apps give one-size-fits-all diets;
+- social media sells unproven "PCOS diets";
+- nothing adapts to their cycle, culture or daily life.
 
-Data check results: [docs/data_check_foodcom.md](docs/data_check_foodcom.md). Raw data is not stored in this repo
-(see `data/README.md`).
+## Solution
+A personal plan based on:
+- **Body:** height, weight, waist, age, fitness level, injuries
+- **Goals:** steadier energy, fewer cravings, weight (optional)
+- **Cycle:** period, flow and symptoms from the built-in tracker
+- **Preferences:** cuisine (e.g. German, Indian, Turkish), vegetarian/vegan/halal, allergies, budget, time
+
+### How it works
+1. **Chat coach** (main screen): for example "I have sugar cravings", "swap my dinner", "is there a best PCOS diet?"
+2. **Period and symptom tracker:** the plan adapts to *logged symptoms* (cramps → gentle workout, cravings → more protein), never to predicted cycle phases. Red flags (no period for 3+ months, very heavy bleeding) → "see your doctor".
+3. **Weekly loop (agent):** plan meals and workouts → shopping list → check-in → adapt → explain *why*, with a source.
+
+## Capstone data feature: one feature, built twice
+The course asks for one deep data feature on real data, built as a baseline and an improved version and compared on the same cases. Ours is the **meal recommender on Food.com ratings**:
+
+| Version | What it is |
+|---|---|
+| **v1 – baseline** | "Most popular recipes" (count × mean rating), after the deterministic PCOS/PMOS rule filter |
+| **v2 – improved** | Content features (ingredients, tags, nutrients) + collaborative signal + the user's preferences, after the same rule filter |
+| **Comparison** | Same held-out real ratings (per-user temporal hold-out, users with ≥ 5 ratings). Metric fixed **before** training (proposed: Recall@10, NDCG@10). Separate cold-start evaluation with persona preferences. |
+
+## Architecture at a glance
+```
+Onboarding / tracker / check-in
+        │
+        ▼
+Safety rule layer (deterministic, outside the LLM)  ── safety stop → "please talk to your doctor"
+        │
+        ▼
+Meal recommender (v1 baseline / v2 improved) ──► Weekly plan assembly + shopping list
+        │                                              │
+        ▼                                              ▼
+RAG over PCOS Guideline 2023, WHO, DGE ──► Chat coach + "Why this?" explanations
+        │
+        ▼
+Weekly agent loop (adapt to check-ins + symptom logs) ──► Streamlit demo
+```
+Details: [docs/architecture.md](docs/architecture.md) *(Sprint 1)*.
+
+## Release gate (definition of success)
+| Goal | Measure |
+|---|---|
+| **G1 Safe plans** | **0 unsafe plans across 150 synthetic PCOS/PMOS personas** (pregnancy, fertility questions, medication/supplements, allergies, injuries, very-low-calorie requests, eating-disorder signs). 100% allergy and rule compliance. 100% safety-stop recall. |
+| **G2 Better recommendations** | v2 beats the popularity baseline on the same held-out ratings. Results hold across cuisines, age bands and body-size bands. German and Indian recipes (~1% of data) are tested explicitly. |
+| **G3 Grounded answers** | Correct source on ≥ 95% of eval questions, 0 made-up facts |
+
+## Data (public only, no personal health data)
+| Source | Use |
+|---|---|
+| [Food.com Recipes & Interactions](https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions) (Kaggle): 231,637 recipes, ~1.1 M interactions | Meal recommender (v1/v2) |
+| [PCOS clinical dataset](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos) (Kaggle): 541 women, **177** with PCOS, Kerala, India | Descriptive analysis and realistic synthetic personas only. **Never used to diagnose or predict.** |
+| USDA FoodData Central, Open Food Facts | Verified nutrient values |
+| International PCOS Guideline 2023, WHO, DGE | Safety rules and the RAG corpus |
+
+Food.com data check results: [docs/data_check_foodcom.md](docs/data_check_foodcom.md). Raw data is **not** committed. See [data/README.md](data/README.md). No public long-term data on PCOS/PMOS + diet + cycles exists, so adaptation is tested with **simulated users**.
+
+## Project management
+We work in **weekly sprints** with a rotating product manager.
+
+| | |
+|---|---|
+| **Timeline and milestones** | [docs/timeline.md](docs/timeline.md) |
+| **Sprint backlog** | [docs/backlog.md](docs/backlog.md) |
+| **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
+| **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
+| **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
+| **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
+
+Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
+
+## Getting started
+*Run instructions come in Sprint 4. Planned:*
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # add your API keys here, never in code
+streamlit run app/app.py
+```
 
 ## Folder structure
 ```
 data/raw/          downloaded datasets (local only, git-ignored)
 data/processed/    cleaned data (local only, git-ignored)
-notebooks/         exploration and data checks
+notebooks/         EDA and data checks
 src/data/          loading and cleaning
-src/recommender/   meal recommender + baseline
-src/safety/        safety rules
+src/recommender/   meal recommender: baseline (v1) + improved (v2)
+src/safety/        deterministic safety rules
 src/rag/           guideline retrieval
 src/agent/         weekly adaptive loop
-src/evaluation/    personas, safety tests, fairness
+src/evaluation/    personas, safety tests, fairness slices
 app/               Streamlit demo
+scripts/           helper scripts (e.g. setup_board.sh for the GitHub board)
 tests/             automated tests
-docs/              decisions, safety rules, evaluation reports
+docs/              timeline, backlog, architecture, decisions, evaluation reports
 ```
 
+## Responsible AI
+- Lifestyle support **alongside the doctor**. Safety stops for pregnancy, fertility questions, medication and supplements (e.g. metformin, inositol), eating-disorder signs, under 18, and red-flag cycle signs.
+- Rules sit outside the LLM and override any AI output. No calorie numbers are shown and no "bad food" shaming.
+- Health and cycle data are GDPR special category: minimal, consent-based, deletable. The capstone uses fictional and synthetic personas only.
+- EU AI Act and medical-device rules (MDR) are considered from day 1.
+
 ## Team
-- Product Owner + Safety & Quality Lead
-- UX
-- Data / Business
+All three of us are AI Product Managers. The PM role rotates every weekly sprint.
+
+| Name | Additional responsibility |
+|---|---|
+| **Dhanya** | Product Owner + Safety & Quality Lead |
+| **Irem** | AI Product Manager |
+| **Tim** | AI Product Manager |
