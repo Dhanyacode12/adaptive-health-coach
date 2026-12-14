@@ -59,16 +59,20 @@ The full product backlog from discovery week (BL-01 … BL-21, with estimates an
 - [ ] Reuse terms noted (can we quote/chunk them in a demo?)
 - [ ] List of documents + versions in `docs/` (or in data/README)
 
-**SB-004 Preliminary EDA Food.com**
-- [ ] Notebook `notebooks/01_eda_foodcom.ipynb` runs from `data/raw/foodcom/`
-- [ ] Shows: rating distribution, ratings per user (how many users have ≥ 5), ratings per recipe, German/Indian/vegetarian tag share, nutrition columns + missing values
-- [ ] 3–5 written findings + what they mean for v1/v2 and for the metric
+**SB-004 Preliminary EDA Food.com** (reuses the first data check: `src/data/check_foodcom.py`, [docs/data_check_foodcom.md](data_check_foodcom.md); details: [#4](https://github.com/Dhanyacode12/adaptive-health-coach/issues/4))
+- [ ] Notebook `notebooks/01_eda_foodcom.ipynb` runs top to bottom from `data/processed/`
+- [ ] Ratings: star distribution, ratings per user (share ≥ 5 / ≥ 10), ratings per recipe, ratings per year (for a time-based split)
+- [ ] Recipes: cuisine/diet tag shares (German, Indian, Turkish, vegetarian, vegan; "halal" is not a tag), cooking time, ingredient count
+- [ ] Nutrition: distributions + outliers; nutrient gap for PCOS rules documented (no fibre → USDA, SB-020)
+- [ ] Recipe counts left for Lena (German, no tree nuts) and Anna (Indian, vegetarian) after filters
+- [ ] 3–5 findings with what they mean for v1, v2 and the metric (input for SB-012)
 
-**SB-005 Preliminary EDA Kaggle PCOS**
-- [ ] Notebook `notebooks/02_eda_pcos_kaggle.ipynb`
-- [ ] Descriptive stats for cycle length/regularity, BMI, waist, age, lifestyle variables (PCOS vs non-PCOS)
-- [ ] Persona value ranges written down for the 150-persona generator
-- [ ] Clear note: descriptive only, not representative of German users, **no diagnosis/prediction model**
+**SB-005 Preliminary EDA Kaggle PCOS** (details: [#5](https://github.com/Dhanyacode12/adaptive-health-coach/issues/5))
+- [ ] **First:** dataset source and licence confirmed. The file in `data/raw/` (468 × 52) is not the documented Kaggle set (541 women); decide which one we use and update `data/README.md`
+- [ ] Notebook `notebooks/02_eda_pcos_kaggle.ipynb` runs top to bottom; data-quality summary (missing, duplicates, impossible values)
+- [ ] PCOS vs. non-PCOS table for persona fields only: age, height, weight, BMI, waist, cycle length, irregularity, activity, sugar intake, sleep, acne/skin
+- [ ] `docs/persona-ranges.md`: median, IQR, 5th–95th percentile per field + edge cases (age/BMI bands, very long or no cycles), ready for SB-021
+- [ ] Clear note: descriptive only, not representative of German users, **no diagnosis/prediction model**, lab values not used
 
 **SB-006 Questionnaire**
 - [ ] Survey (incl. Kano block) from [04-research/survey.md](../DiscoceryWeekDeliverables/04-research/survey.md) reviewed and built in a form tool
