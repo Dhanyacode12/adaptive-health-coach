@@ -183,7 +183,7 @@ Each function gets two questions with the same five answers:
 
 > **Thank you!** Your answers help us decide what to build, and what *not* to build.
 >
-> **Want to tell us more?** We're looking for people with PMOS for a 60-minute conversation online. → [Link to separate sign-up form]. It is not connected to your answers here.
+> **Want to tell us more?** We're looking for people with PMOS for an online conversation of 40–60 minutes. → [Link to separate sign-up form]. It is not connected to your answers here.
 >
 > **If anything brought up difficult feelings about food or your body:**
 > - BIÖG eating-disorder information line 0221 892031 (Mon–Thu 10–22, Fri–Sun 10–18) · essstoerungen.bioeg.de (E42)

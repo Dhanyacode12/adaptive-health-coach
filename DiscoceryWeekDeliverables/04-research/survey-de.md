@@ -118,7 +118,7 @@
 
 > **Danke dir!** Deine Antworten helfen uns zu entscheiden, was wir bauen und was *nicht*.
 >
-> **Möchtest du uns mehr erzählen?** Wir suchen Menschen mit PMOS für ein 60-minütiges Online-Gespräch. → [Link zum separaten Anmeldeformular]. Es ist nicht mit deinen Antworten hier verbunden.
+> **Möchtest du uns mehr erzählen?** Wir suchen Menschen mit PMOS für ein Online-Gespräch von 40–60 Minuten. → [Link zum separaten Anmeldeformular]. Es ist nicht mit deinen Antworten hier verbunden.
 >
 > **Falls schwierige Gefühle rund um Essen oder deinen Körper hochgekommen sind:**
 > - BIÖG-Infotelefon zu Essstörungen 0221 892031 (Mo–Do 10–22 Uhr, Fr–So 10–18 Uhr) · essstoerungen.bioeg.de
