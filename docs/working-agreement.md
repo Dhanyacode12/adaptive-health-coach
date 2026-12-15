@@ -8,6 +8,12 @@ Related: [timeline](timeline.md) · [README](../README.md) · discovery product 
 - **MVP** = the product we present at the graduation presentation (Fri 22 Jan 2027). Only this one is called "the MVP".
 - **Prototype / pre-MVP version** = every build before that: clickable prototypes, the midterm build (Fri 8 Jan) and test versions. Name them "pre-MVP v1, v2, …" in issues and slides.
 
+## Prototype review loop
+1. **Every prototype version has Review mode.** Copy the `REVIEW LAYER` block from the last version and set `data-proto-version` to the new version ([how](../prototype/feedback/README.md#carrying-review-mode-into-the-next-version)).
+2. **Review:** everyone comments directly in the prototype (Review mode, or comments on the claude.ai link) and commits their export to `prototype/feedback/<version>/`.
+3. **Before building the next version:** every comment of the last version gets a decision in its `decisions.md` (done / changed / rejected / later). No comment stays without a decision.
+4. **Done:** a new prototype version is only done when the `decisions.md` of the version before it is complete.
+
 ## Weekly routine
 1. **Monday planning:** the PM of the week picks issues for the sprint, sets the board field **Sprint** = Sx, sets the assignees and moves them to **To do**. A story without acceptance criteria is written up first (Definition of Ready).
 2. **During the week:** move cards on the board (To do → Doing → Done). When scope changes, update the issue body.
