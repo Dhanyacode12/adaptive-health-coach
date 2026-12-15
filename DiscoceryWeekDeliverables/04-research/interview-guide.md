@@ -85,9 +85,28 @@
 
 ## 8b. Feature card sort (12 min) – which functions does the app need?
 
-*Purpose: sort our functions into need / nice / don't care / would put me off, **after** the problem stories and the prototype, so the answers can be linked back to what she told us. Use the same 17 functions as the [survey Kano block](survey.md#f-which-functions-matter-kano-block) (K1–K17) plus **3 blank cards**.*
+*Purpose: sort our functions into need / nice / don't care / would put me off, **after** the problem stories and the prototype, so the answers can be linked back to what she told us. Use the 16 function cards below plus **3 blank cards**. The survey's Kano block asks about 8 of them (K1–K6, K11, K15, same wording); the others are only sorted here. There is **no calorie-counting card** (removed 15 Dec 2026, see the survey's [ethics check](survey.md#ethics-check-what-we-did-and-why)).*
 
-**Material:** 17 printed cards, or a Miro/FigJam board with sticky notes (online). One short line per card, using the exact survey wording, in random order. Four columns:
+| # | Card text |
+|---|---|
+| K1 || K1 | A weekly meal plan made for you: your cuisine, diet, budget and cooking time |
+| K2 | A chat where you can ask questions about PCOS/PMOS, food and movement |
+| K3 | A short explanation with a trusted source for each suggestion ("Why this?") |
+| K4 | A period tracker (dates and flow) |
+| K5 | A daily symptom tracker (energy, cravings, mood, sleep, cramps…) |
+| K6 | Your meal and movement plan adapts to your symptoms and to how your week went |
+| K7 | A tracker for your movement (gym, yoga, swimming, dancing…) |
+| K8 | Step counting |
+| K9 | A short weekly article about living with PCOS/PMOS |
+| K10 | Articles that are updated when new studies come out |
+| K11 | Reminders and notifications (e.g. for your weekly check-in) |
+| K12 | A summary of your logs to take to your doctor visit |
+| K13 | A monthly video check-in with a real dietitian |
+| K14 | A community of other people with PCOS/PMOS |
+| K15 | A food scanner: take a photo of your meal and get friendly tips, e.g. what's already good about it, what you could add next time and why that helps with PMOS |
+| K17 | Predictions of your fertile days / ovulation |
+
+**Material:** 16 printed cards, or a Miro/FigJam board with sticky notes (online). One short line per card, using the card text above, in random order. Four columns:
 
 | I'd **need** this | **Nice to have** | **Don't care** | Would **put me off** |
 |---|---|---|---|
@@ -104,8 +123,8 @@
 **Rules:**
 - Don't explain a card beyond its line of text. If she asks: "What would you think it means?"
 - Don't defend or sell a card she rejects.
-- K16 (calorie counting) and K17 (fertility predictions) are in the deck on purpose to learn about expectations. **Don't** say we won't build them unless she asks; then answer honestly: "We're not planning to, but we want to understand what people expect."
-- If K16 or any card triggers distress or talk about weight or eating, use the [distress protocol](#sensitive-topics-and-distress-protocol).
+- K17 (fertility predictions) is in the deck on purpose to learn about expectations. **Don't** say we won't build it unless she asks; then answer honestly: "We're not planning to, but we want to understand what people expect."
+- If any card triggers distress or talk about weight or eating, use the [distress protocol](#sensitive-topics-and-distress-protocol).
 
 **Note-taker records per participant:** final column of every card · top 3 · blank cards · for each "need" card `story` (real moment told) or `no-story` · quotes on "put me off". Use one row per card in the [capture template](research-plan.md#evidence-capture-template), with `type=card-sort`.
 
