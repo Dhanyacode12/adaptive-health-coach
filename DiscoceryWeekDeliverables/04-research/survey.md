@@ -22,11 +22,8 @@ The interviews explain *why*; the survey shows *how many*. Neither decides alone
 
 ## Before you launch: setup checklist
 
-- [ ] **Tool:** use an **EU-hosted** survey tool, for example SoSci Survey (servers in Germany, free for non-commercial and academic projects) or LimeSurvey with EU hosting. *Check the current terms.* Avoid US tools (Google Forms, Typeform) for health data.
-- [ ] **One link, two languages:**
-  - German and English in **one** survey, with a language switch on the page, so all answers land in one dataset.
-  - If the tool can't do this, add a start page with two buttons, "Deutsch" and "English".
-  - German text: [survey-de.md](survey-de.md), with the same IDs.
+- [ ] **Tool: [Tally](https://tally.so/)** (decided 15 Dec 2026). Company in Belgium, form data stored in Europe, free, conditional logic included ([Tally and GDPR](https://tally.so/help/gdpr)). SoSci Survey was tried and dropped: too complex to build in the time we have. Avoid US tools (Google Forms, Typeform) for health data.
+- [ ] **Language: English only for the first launch.** The German text is ready in [survey-de.md](survey-de.md) with the same IDs; if we add it later, duplicate the Tally form, translate it, and share both links ("Deutsch: … / English: …").
 - [ ] **Anonymous:** switch off IP logging, cookies and e-mail collection. **No** questions for name, e-mail, birthday or postcode.
 - [ ] **Interview sign-up is a separate form.** The thank-you page links to a second form that asks only for a first name or alias and a contact address. This keeps survey answers anonymous.
 - [ ] **Consent screen** (section A) is mandatory. "No" ends the survey.
@@ -171,7 +168,7 @@ Each function gets two questions with the same five answers:
 | K11 | Reminders and notifications (e.g. for your weekly check-in) | A-6, A15 |
 | K15 | A food scanner: take a photo of your meal and get friendly tips, e.g. what's already good about it, what you could add next time and why that helps with PMOS | L-1, prototype "Food scanner" |
 
-*Randomise the order of the 8 functions for each participant, to avoid order effects.*
+*Tally can't randomise page order, so all participants see the 8 functions in the same order. Mention this possible order effect in the write-up.*
 
 **F2.** Of these functions, which **3** would matter most to you? *(choose up to 3)*
 
