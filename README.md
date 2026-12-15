@@ -82,7 +82,7 @@ We work in **weekly sprints** with a rotating product manager.
 | **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
 | **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
-| **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) |
+| **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) · offline copy: [prototype/pcos-coach-prototype.html](prototype/pcos-coach-prototype.html) (download and open in any browser) |
 | **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
 
 Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
