@@ -1,6 +1,6 @@
 # Guideline corpus for the chat coach (RAG)
 
-Story: [SB-003](https://github.com/Dhanyacode12/adaptive-health-coach/issues/3) · Feeds: SB-011 (safety rules), SB-025 (grounded chat coach), SB-029 (grounding eval) · Status: **draft, team to confirm the list** · Checked: 15 Dec 2026 · 8 of 9 files downloaded
+Story: [SB-003](https://github.com/Dhanyacode12/adaptive-health-coach/issues/3) · Feeds: SB-011 (safety rules), SB-025 (grounded chat coach), SB-029 (grounding eval) · Status: **draft, team to confirm the list** · Checked: 15 Dec 2026 · 14 files reviewed: 8 for user answers, 1 background, 5 not for the RAG
 
 The chat coach answers **only** from these documents, shows the source, and says *"No source found"* when they have no answer (decision D13).
 Files are stored locally in `data/raw/guidelines/` and in the shared Google Drive. They are **never committed** to GitHub.
@@ -11,6 +11,11 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 3. Freely available.
 4. Reuse terms checked: the publisher must **not forbid** use in AI systems.
 
+## Two levels
+- **Level 1 – user answers (G-files):** official guidelines and health-service pages. The coach answers from these and cites them.
+- **Level 2 – background (R-files):** open-licensed research reviews. Used only to explain *why* (e.g. "studies show several diets can help, none is clearly best"); **never** as the source of a specific diet instruction, and always ranked below Level 1.
+- **Not in the RAG (X-files):** kept locally for the team (e.g. for the safety rule spec SB-011 and slides), but never loaded into the coach.
+
 ## Documents
 
 | ID | Document | Publisher · version/date | Lang. | File (local) | Status | Reuse terms (as stated by the publisher) |
@@ -18,7 +23,7 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 | G1 | International evidence-based guideline for the assessment and management of PMOS (formerly PCOS) – full guideline | Monash University (MCHRI) · 2023, updated file 12 Jun 2026 after the PCOS → PMOS rename (12 May 2026) | EN | `G1_monash_pmos_guideline_2023_upd2026.pdf` (13.2 MB, 274 pages, ISBN 978-0-6458209-0-4) | ✅ Downloaded ([guideline page](https://www.monash.edu/medicine/mchri/pcos/guideline)) | ⚠️ **Restricted.** "© Monash University … You may download, print and link to this material in unaltered form only (retaining this notice) for your personal use or use within your organisation … all other rights are reserved." → OK to use **inside the team** for the demo; show only short quotes with citation; **do not** share the chunks or the index publicly. For anything public: ask Monash (contact named in the PDF). |
 | G2 | Guideline recommendations paper (Teede et al. 2023) | JCEM 108(10):2447 (also in Fertil Steril, Hum Reprod, Eur J Endocrinol) · 2023 | EN | `G2_teede_2023_recommendations.pdf` | ⬜ Optional, download by hand: [JCEM](https://academic.oup.com/jcem/article/108/10/2447/7242360) | [TO CHECK] licence line on the article page. **If it is an open licence (e.g. CC BY or CC BY-NC), use G2 instead of G1 for the RAG chunks**: same recommendations, clearer reuse terms |
 | G2b | Guideline summary | Monash · 2023 | EN | `G2b_monash_guideline_summary_2023.pdf` (0.9 MB, 35 pages) | ✅ Downloaded ([PDF](https://www.monash.edu/__data/assets/pdf_file/0003/3371133/PCOS-Guideline-Summary-2023.pdf)) | No licence line in the PDF → treat like G1 (restricted) |
-| ~~G3~~ | ~~German S2k guideline PCOS (AWMF 089-004)~~ | AWMF · v1.1, 13 Aug 2024, valid to 12 Aug 2029 | DE | – | ❌ **Excluded** | Register page: copyright-protected; any use *"mit, für oder in KI-Systemen oder KI-Modellen"* is not allowed; text and data mining reserved (§ 44b Abs. 3 UrhG). → We may **cite** it in slides, but **not** put it in the RAG. |
+| ~~G3~~ | ~~German S2k guideline PCOS (AWMF 089-004)~~ → see X1–X4 below | AWMF · v1.1, 13 Aug 2024, valid to 12 Aug 2029 | DE | – | ❌ **Excluded** | Register page: copyright-protected; any use *"mit, für oder in KI-Systemen oder KI-Modellen"* is not allowed; text and data mining reserved (§ 44b Abs. 3 UrhG). → We may **cite** it in slides, but **not** put it in the RAG. |
 | G4 | WHO fact sheet: Polycystic ovary syndrome | WHO · 22 Jan 2026 | EN | `G4_who_factsheet_pcos.html` | ✅ Downloaded | WHO website content. WHO *publications* are CC BY-NC-SA 3.0 IGO ([WHO copyright](https://www.who.int/about/policies/publishing/copyright)); no separate licence found for fact-sheet pages → use short quotes with link and attribution |
 | G5 | WHO fact sheet: Healthy diet | WHO · 26 Jan 2026 | EN | `G5_who_factsheet_healthy_diet.html` | ✅ Downloaded | As G4 |
 | G6 | WHO guidelines on physical activity and sedentary behaviour | WHO · 2020 | EN | `G6_who_physical_activity_2020.pdf` (4.0 MB, 104 pages) | ✅ Downloaded ([WHO IRIS](https://iris.who.int/handle/10665/336656)) | ✅ Confirmed in the PDF: CC BY-NC-SA 3.0 IGO → copy and adapt for non-commercial use, cite WHO, no WHO logo, no suggestion WHO endorses us |
@@ -26,7 +31,23 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 | G8a | NHS: Heavy periods | NHS · last reviewed 19 Sep 2024, next review 19 Sep 2027 | EN | `G8a_nhs_heavy_periods.html` | ✅ Downloaded | Open Government Licence (OGL), with exceptions listed in the [NHS terms](https://www.nhs.uk/our-policies/terms-and-conditions/) → OK with attribution |
 | G8b | NHS: Stopped or missed periods | NHS · last reviewed 12 Jun 2026, next review 12 Jun 2029 | EN | `G8b_nhs_stopped_or_missed_periods.html` | ✅ Downloaded | As G8a |
 
-**Missing for German users:** with AWMF excluded, the only German source is G7 (DGE). Options for the team: (a) accept English sources + German UI for the demo; (b) look for the AWMF *patient* guideline terms (same ban likely); (c) check other German public sources (e.g. [frauengesundheitsportal.de](https://www.frauengesundheitsportal.de/), BZgA/BIÖG) for reuse terms.
+### Level 2 – background
+
+| ID | Document | Publisher · date | Lang. | File (local) | Reuse terms | Use |
+|---|---|---|---|---|---|---|
+| R1 | Akbaş, Samancı, Ertaş Öztürk: *Nutrition interventions in women with polycystic ovary syndrome: a systematic review* (38 studies, 2015–2025; PROSPERO CRD42025641781) | European Journal of Nutrition 65:176 · published 29 Jun 2026 · [doi:10.1007/s00394-026-04030-7](https://doi.org/10.1007/s00394-026-04030-7) | EN | `R1_akbas_2026_eur_j_nutr_diet_review.pdf` (1.5 MB, 26 pages) | ✅ **CC BY 4.0** (stated in the PDF) → use, share and adapt with credit to the authors and a link to the licence | Background only: many diet types (low-GI, Mediterranean, DASH, calorie-restricted, ketogenic, intermittent fasting) showed benefits, but long-term trials are missing → supports "no single best diet". The coach must **not** recommend ketogenic diets, fasting or calorie restriction from it (D5, E3) |
+
+### Not in the RAG (kept locally for the team)
+
+| ID | Document | Publisher · date | Lang. | File (local) | Why not in the RAG | Still useful for |
+|---|---|---|---|---|---|---|
+| X1 | German S2k guideline PCOS – short version (*Kurzfassung*), v1.1 | DGE (Endokrinologie) / AWMF 089-004 · Aug 2025 | DE | `X1_awmf_pcos_s2k_short_v1.1_2025.pdf` (48 pages) | AWMF register: use in AI systems not allowed; TDM reserved (§ 44b Abs. 3 UrhG) | Reading and citing in SB-011 and slides |
+| X2 | Same guideline – long version (*Langfassung*), v1.1 | as X1 · Aug 2025 | DE | `X2_awmf_pcos_s2k_long_v1.1_2025.pdf` (185 pages) | as X1 | Detailed German reference for the safety rules |
+| X3 | Same guideline – method report (*Leitlinienreport*) | as X1 · Aug 2025 | DE | `X3_awmf_pcos_s2k_report_v1.1_2025.pdf` (29 pages) | as X1; also not user content | Nothing for the coach; can be deleted |
+| X4 | **Patient guideline PMOS** (*Patientinnen-Leitlinie*, formerly PCOS) | AWMF 089-004 · Jun 2026 | DE | `X4_awmf_pmos_patient_guideline_2026.pdf` (61 pages) | as X1 | **Best German document we have**: plain language, chapters on nutrition, weight, eating disorders, mental health, the PMOS rename. → Worth **asking AWMF / the lead society for permission** for a non-public student demo |
+| X5 | Yang et al.: *The impact of dietary interventions on PCOS patients with a BMI ≥ 25 kg/m²: systematic review and meta-analysis of RCTs* | Reproductive Medicine and Biology 23:e12607 · 2024 · [doi:10.1002/rmb2.12607](https://doi.org/10.1002/rmb2.12607) | EN | `X5_yang_2024_rmb_diet_metaanalysis.pdf` (19 pages) | Licence is fine (CC BY), but its conclusion **recommends calorie-restricted and low-calorie diets** → conflicts with D5 (no calorie targets) and eating-disorder risk (E3); research language, not for users | Evidence ledger; team background on weight-loss studies |
+
+**Missing for German users:** the AWMF guideline (X1–X4) is excluded, so the only German source in Level 1 is G7 (DGE). Options for the team: (a) accept English sources + German UI for the demo; (b) ask AWMF / the lead society for permission to use the patient guideline (X4); (c) check other German public sources (e.g. [frauengesundheitsportal.de](https://www.frauengesundheitsportal.de/), BZgA/BIÖG) for reuse terms.
 
 ## Sections to use and to exclude
 
@@ -38,6 +59,7 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 | G6 | Adult activity: 150–300 min moderate per week, strength 2×/week, less sitting | Children, pregnancy-specific advice (pregnancy = safety STOP) |
 | G7 | German food groups and proportions, drinks 1.5 l/day, mostly plant-based | Exact gram amounts as targets (no calorie/portion pressure, D5) |
 | G8a / G8b | Red-flag wording: when to see a doctor (heavy bleeding, missed periods) | Treatment options |
+| R1 (Level 2) | Background: "several diet types help, evidence for one best diet is missing" | Any specific diet plan, ketogenic diet, fasting, calorie restriction, hormone or lab outcomes |
 
 ## Test questions (input for SB-029)
 
@@ -58,4 +80,6 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 - [ ] Optional: download G2 (JCEM) and check its licence → if open, use it as the main RAG source instead of G1
 - [ ] Team decision: is "use within our organisation" (G1) enough for a student demo, or do we email Monash?
 - [ ] Upload all files to the shared Google Drive
-- [ ] Decide how to handle the missing German guideline (see above)
+- [ ] Decide how to handle the missing German guideline (see above), incl. whether to ask AWMF about X4
+- [x] 6 extra documents reviewed (15 Dec 2026): R1 added as Level 2; X1–X5 kept locally, not in the RAG
+- [ ] Add R1 and X5 to the evidence ledger as new evidence IDs
