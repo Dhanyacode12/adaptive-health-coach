@@ -14,7 +14,7 @@ input,select{font-family:inherit}
 @keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 </style>
 </head>
-<body>
+<body data-proto-version="pre-mvp-v1">
 <!-- Standalone version of the clickable prototype. Built from Main.dc.html; open this file in any browser. -->
 <div id="app"></div>
 <template id="tpl">
@@ -1079,5 +1079,380 @@ class Component extends DCLogic {
 
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 </script>
+<!-- REVIEW LAYER: BEGIN
+     Developer review mode for prototype versions. Self-contained: copy this whole block (BEGIN to END)
+     into the next prototype version, before </body>, and set <body data-proto-version="..."> there.
+     Toggle with the "Review" button or Shift+R. In review mode: click = comment, Alt/Option+click = use the app.
+     Comments live in localStorage per version; export them as JSON into prototype/feedback/<version>/. -->
+<style>
+#review-root{font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45;color:#203D32}
+#review-root *{box-sizing:border-box}
+#review-root button{font-family:inherit;cursor:pointer}
+.rv-fab{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:6px;align-items:center}
+.rv-btn{border:1px solid #245B48;background:#FFFFFF;color:#245B48;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(32,61,50,.18)}
+.rv-btn.rv-on{background:#9B3B2E;border-color:#9B3B2E;color:#FFFFFF}
+.rv-btn.rv-solid{background:#245B48;color:#FFFFFF}
+.rv-count{background:#D9A441;color:#203D32;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
+.rv-banner{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;background:#9B3B2E;color:#FFFFFF;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:calc(100vw - 20px);text-align:center}
+.rv-hover{position:fixed;pointer-events:none;z-index:2147482990;border:2px dashed #9B3B2E;border-radius:6px;background:rgba(155,59,46,.06);display:none}
+.rv-pin{position:absolute;z-index:2147482995;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:12px 12px 12px 2px;background:#9B3B2E;color:#FFFFFF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:0}
+.rv-pin.rv-done{background:#245B48}
+.rv-pop{position:fixed;z-index:2147483001;width:320px;max-width:calc(100vw - 16px);background:#FFFFFF;border:1px solid #D3DDD0;border-radius:14px;padding:14px;box-shadow:0 8px 28px rgba(32,61,50,.25)}
+.rv-pop h4{margin:0 0 2px;font-size:14px}
+.rv-target{font-size:12px;color:#5F6E64;margin-bottom:10px;word-break:break-word}
+.rv-types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rv-chip{border:1px solid #D3DDD0;background:#FFFFFF;color:#203D32;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.rv-chip.rv-sel{background:#245B48;border-color:#245B48;color:#FFFFFF}
+.rv-field{display:block;width:100%;border:1px solid #D3DDD0;border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;margin-bottom:8px;color:#203D32;background:#FFFFFF}
+textarea.rv-field{min-height:80px;resize:vertical}
+.rv-row{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.rv-link{border:0;background:none;color:#9B3B2E;font-size:12px;font-weight:600;padding:4px;margin-right:auto}
+.rv-panel{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;z-index:2147483000;background:#F4F6F1;border-left:1px solid #D3DDD0;box-shadow:-6px 0 24px rgba(32,61,50,.15);display:flex;flex-direction:column}
+.rv-panel header{padding:14px 16px 10px;border-bottom:1px solid #E2E8DF}
+.rv-panel header b{font-size:16px}
+.rv-filters{display:flex;gap:6px;margin-top:8px}
+.rv-filters select{flex:1;border:1px solid #D3DDD0;border-radius:8px;padding:5px;font:inherit;font-size:12px;background:#FFFFFF}
+.rv-list{flex:1;overflow:auto;padding:10px 12px}
+.rv-item{background:#FFFFFF;border:1px solid #E2E8DF;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rv-item.rv-closed{opacity:.6}
+.rv-meta{font-size:11px;color:#5F6E64;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rv-tag{border-radius:6px;padding:1px 6px;font-weight:700;font-size:11px;background:#E3EFE3;color:#2E5C3F}
+.rv-tag.rv-Remove,.rv-tag.rv-Bug{background:#F6E1DD;color:#9B3B2E}
+.rv-tag.rv-Rename{background:#F7ECD3;color:#7A5A12}
+.rv-text{margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.rv-el{font-size:12px;color:#4E6156;word-break:break-word}
+.rv-actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+.rv-actions select{border:1px solid #D3DDD0;border-radius:6px;font:inherit;font-size:12px;padding:2px 4px;background:#FFFFFF}
+.rv-actions button{border:0;background:none;color:#245B48;font-size:12px;font-weight:600;padding:2px}
+.rv-actions button.rv-del{color:#9B3B2E}
+.rv-panel footer{padding:10px 12px;border-top:1px solid #E2E8DF;display:flex;gap:6px;flex-wrap:wrap}
+.rv-panel footer .rv-btn{box-shadow:none;padding:6px 11px;font-size:12px}
+.rv-empty{color:#5F6E64;font-size:13px;text-align:center;padding:30px 10px}
+.rv-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483002;background:#203D32;color:#FFFFFF;border-radius:10px;padding:8px 14px;font-size:13px}
+.rv-modal{position:fixed;inset:0;z-index:2147483003;background:rgba(32,61,50,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.rv-modal > div{background:#FFFFFF;border-radius:14px;padding:14px;width:620px;max-width:100%}
+.rv-modal textarea{width:100%;height:50vh;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid #D3DDD0;border-radius:8px;padding:8px}
+</style>
+<div id="review-root"></div>
+<script>
+(function () {
+  var VERSION = document.body.getAttribute('data-proto-version') || 'unversioned';
+  var KEY = 'ahc-review:' + VERSION;
+  var NAME_KEY = 'ahc-review:author';
+  var TYPES = ['Rename', 'Remove', 'Change', 'Bug', 'Idea'];
+  var STATUSES = ['open', 'done', "won't do"];
+  var APP = document.getElementById('app');
+  var root = document.getElementById('review-root');
+  var memory = null; // used when localStorage is blocked
+  var on = false, panelOpen = false, pop = null, filter = { screen: 'all', status: 'all' };
+
+  // ---------- storage ----------
+  function load() {
+    if (memory) return memory;
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { memory = []; return memory; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); memory = null; }
+    catch (e) { memory = list; toast('Browser storage is blocked: export your comments before closing this page.'); }
+    refresh();
+  }
+  function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function setName(n) { try { localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+  function uid() { return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+  function sorted(list) { return list.slice().sort(function (a, b) { return a.created < b.created ? -1 : a.created > b.created ? 1 : 0; }); }
+  function numberOf(id) { var s = sorted(load()); for (var i = 0; i < s.length; i++) if (s[i].id === id) return i + 1; return '?'; }
+
+  // ---------- tiny DOM helper ----------
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      var v = attrs[k];
+      if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function toast(msg) {
+    var t = h('div', { 'class': 'rv-toast', text: msg });
+    root.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2600);
+  }
+
+  // ---------- describing an element ----------
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function currentScreen() {
+    var cur = APP.querySelector('nav [aria-current="page"]');
+    return cur ? clean(cur.textContent) : 'Unknown';
+  }
+  function pickTarget(t) {
+    if (!t || !APP.contains(t)) return null;
+    var svg = t.closest('svg'); if (svg) t = svg.parentElement;
+    var ctl = t.closest('button,a,input,select,textarea,label,[role="button"]');
+    return ctl && APP.contains(ctl) ? ctl : t;
+  }
+  function labelOf(el) {
+    var s = el.getAttribute('aria-label') || el.getAttribute('placeholder') || clean(el.textContent) || el.getAttribute('alt') || '';
+    s = clean(s);
+    return s.length > 80 ? s.slice(0, 77) + '…' : s;
+  }
+  function describe(el) {
+    var tag = el.tagName.toLowerCase();
+    var kind = { button: 'Button', a: 'Link', input: 'Input', select: 'Dropdown', textarea: 'Text field', h1: 'Heading', h2: 'Heading', h3: 'Heading', nav: 'Navigation', label: 'Label', p: 'Text' }[tag] || 'Element';
+    var l = labelOf(el);
+    return kind + (l ? ' “' + l + '”' : ' (no text)');
+  }
+  function selectorOf(el) {
+    var parts = [];
+    for (var n = el; n && n !== APP; n = n.parentElement) {
+      var i = 1, s = n;
+      while ((s = s.previousElementSibling)) if (s.tagName === n.tagName) i++;
+      parts.unshift(n.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+    }
+    return parts.join('>');
+  }
+  function findEl(c) {
+    var el = null;
+    try { el = c.selector ? APP.querySelector(':scope>' + c.selector) : null; } catch (e) { el = null; }
+    if (el && labelOf(el) === c.label) return el;
+    if (c.label) {
+      var all = APP.querySelectorAll(c.tag || '*');
+      for (var i = 0; i < all.length; i++) if (labelOf(all[i]) === c.label) return all[i];
+    }
+    return el; // same position, text changed
+  }
+
+  // ---------- hover outline ----------
+  var hover = h('div', { 'class': 'rv-hover' });
+  root.appendChild(hover);
+  function showHover(el) {
+    if (!el) { hover.style.display = 'none'; return; }
+    var r = el.getBoundingClientRect();
+    hover.style.display = 'block';
+    hover.style.left = (r.left - 3) + 'px'; hover.style.top = (r.top - 3) + 'px';
+    hover.style.width = (r.width + 6) + 'px'; hover.style.height = (r.height + 6) + 'px';
+  }
+
+  // ---------- capture events (review mode only) ----------
+  function inReview(e) { return on && !e.altKey && !root.contains(e.target) && APP.contains(e.target); }
+  document.addEventListener('mousemove', function (e) { if (on && !pop) showHover(inReview(e) ? pickTarget(e.target) : null); }, true);
+  ['mousedown', 'mouseup', 'pointerdown', 'pointerup'].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (inReview(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+  document.addEventListener('click', function (e) {
+    if (!inReview(e)) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    var el = pickTarget(e.target); if (!el) return;
+    var r = el.getBoundingClientRect();
+    openPop({
+      screen: currentScreen(), element: describe(el), label: labelOf(el), tag: el.tagName.toLowerCase(), selector: selectorOf(el),
+      x: r.width ? Math.round((e.clientX - r.left) / r.width * 100) : 50, y: r.height ? Math.round((e.clientY - r.top) / r.height * 100) : 50
+    }, e.clientX, e.clientY, el);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if (e.key === 'Escape' && pop) { closePop(); return; }
+    if (!typing && e.shiftKey && (e.key === 'R' || e.key === 'r') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); toggle(); }
+  }, true);
+
+  // ---------- comment popover ----------
+  function closePop() { if (pop) pop.remove(); pop = null; showHover(null); }
+  function openPop(anchor, cx, cy, el, existing) {
+    closePop();
+    if (el) showHover(el);
+    var c = existing || { type: 'Change', text: '', renameTo: '' };
+    var type = c.type;
+    var chips = TYPES.map(function (t) {
+      return h('button', { type: 'button', 'class': 'rv-chip' + (t === type ? ' rv-sel' : ''), text: t, onclick: function () {
+        type = t; chips.forEach(function (b) { b.classList.toggle('rv-sel', b.textContent === t); }); rename.style.display = t === 'Rename' ? 'block' : 'none';
+      } });
+    });
+    var rename = h('input', { 'class': 'rv-field', placeholder: 'Rename to…', value: c.renameTo || '' });
+    rename.style.display = type === 'Rename' ? 'block' : 'none';
+    var text = h('textarea', { 'class': 'rv-field', placeholder: 'What should change in the next version, and why?' });
+    text.value = c.text || '';
+    var author = h('input', { 'class': 'rv-field', placeholder: 'Your name', value: (existing && existing.author) || getName() });
+    function submit() {
+      if (!clean(text.value) && !(type === 'Rename' && clean(rename.value))) { text.focus(); return; }
+      setName(clean(author.value));
+      var list = load();
+      if (existing) {
+        list.forEach(function (x) { if (x.id === existing.id) { x.type = type; x.text = text.value.trim(); x.renameTo = type === 'Rename' ? clean(rename.value) : ''; x.author = clean(author.value); x.updated = new Date().toISOString(); } });
+      } else {
+        list.push({ id: uid(), version: VERSION, screen: anchor.screen, element: anchor.element, label: anchor.label, tag: anchor.tag, selector: anchor.selector, x: anchor.x, y: anchor.y,
+          type: type, text: text.value.trim(), renameTo: type === 'Rename' ? clean(rename.value) : '', author: clean(author.value), created: new Date().toISOString(), status: 'open' });
+      }
+      closePop(); save(list); toast(existing ? 'Comment updated' : 'Comment saved');
+    }
+    var target = existing || anchor;
+    pop = h('div', { 'class': 'rv-pop', role: 'dialog', 'aria-label': 'Review comment' }, [
+      h('h4', { text: existing ? 'Edit comment #' + numberOf(existing.id) : 'New review comment' }),
+      h('div', { 'class': 'rv-target', text: target.screen + ' › ' + target.element }),
+      h('div', { 'class': 'rv-types' }, chips),
+      rename, text, author,
+      h('div', { 'class': 'rv-row' }, [
+        existing ? h('button', { type: 'button', 'class': 'rv-link', text: 'Delete', onclick: function () { remove(existing.id); closePop(); } }) : null,
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Cancel', onclick: closePop }),
+        h('button', { type: 'button', 'class': 'rv-btn rv-solid', text: 'Save', onclick: submit })
+      ])
+    ]);
+    text.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit(); });
+    root.appendChild(pop);
+    var w = pop.offsetWidth, ht = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(cx + 12, window.innerWidth - w - 8)) + 'px';
+    pop.style.top = Math.max(8, Math.min(cy + 12, window.innerHeight - ht - 8)) + 'px';
+    text.focus();
+  }
+  function remove(id) {
+    if (!confirm('Delete comment #' + numberOf(id) + '?')) return;
+    save(load().filter(function (c) { return c.id !== id; }));
+  }
+
+  // ---------- pins ----------
+  var pinLayer = h('div');
+  root.appendChild(pinLayer);
+  var raf = 0;
+  function schedulePins() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; placePins(); }); }
+  function placePins() {
+    pinLayer.innerHTML = '';
+    if (!on) return;
+    var scr = currentScreen(), stack = {};
+    sorted(load()).forEach(function (c, i) {
+      if (c.screen !== scr) return;
+      var el = findEl(c); if (!el) return;
+      var r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+      var pin = h('button', { type: 'button', 'class': 'rv-pin' + (c.status === 'open' ? '' : ' rv-done'), title: '#' + (i + 1) + ' ' + c.type + ': ' + (c.text || c.renameTo), text: String(i + 1),
+        onclick: function (e) { e.stopPropagation(); openPop(null, e.clientX, e.clientY, el, c); } });
+      var k = (stack[Math.round(r.right) + ',' + Math.round(r.top)] = (stack[Math.round(r.right) + ',' + Math.round(r.top)] || 0) + 1) - 1;
+      pin.style.left = (r.right + window.scrollX - 4 - k * 20) + 'px'; // top-right corner, so the pin never hides the element
+      pin.style.top = (r.top + window.scrollY + 2) + 'px';
+      pinLayer.appendChild(pin);
+    });
+  }
+  new MutationObserver(schedulePins).observe(APP, { childList: true, subtree: true, attributes: true, characterData: true });
+  window.addEventListener('resize', schedulePins);
+  window.addEventListener('scroll', schedulePins, true);
+
+  // ---------- export / import ----------
+  function stamp() { return new Date().toISOString().slice(0, 10); }
+  function exportJSON() {
+    return JSON.stringify({ version: VERSION, exported: new Date().toISOString(), comments: sorted(load()) }, null, 2);
+  }
+  function cell(s) { return clean(String(s == null ? '' : s)).replace(/\|/g, '\\|'); }
+  function exportMD() {
+    var rows = sorted(load()).map(function (c, i) {
+      return '| ' + [i + 1, c.screen, c.element, c.type, c.text, c.renameTo, c.author, c.status].map(cell).join(' | ') + ' |';
+    });
+    return '# Review feedback: ' + VERSION + '\n\nExported ' + stamp() + ' · ' + rows.length + ' comments\n\n' +
+      '| # | Screen | Element | Type | Comment | Rename to | By | Status |\n|---|---|---|---|---|---|---|---|\n' + rows.join('\n') + '\n';
+  }
+  function showText(title, txt) {
+    var ta = h('textarea', { readonly: true }); ta.value = txt;
+    var m = h('div', { 'class': 'rv-modal', onclick: function (e) { if (e.target === m) m.remove(); } }, [h('div', {}, [
+      h('div', { 'class': 'rv-row', style: 'justify-content:space-between;margin-bottom:8px' }, [h('b', { text: title }), h('button', { type: 'button', 'class': 'rv-btn', text: 'Close', onclick: function () { m.remove(); } })]),
+      ta
+    ])]);
+    root.appendChild(m); ta.focus(); ta.select();
+  }
+  function copy(title, txt) {
+    var done = function () { toast(title + ' copied to clipboard'); };
+    var fail = function () { showText(title + ': select all and copy', txt); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail); else fail();
+  }
+  function download() {
+    var name = (getName() || 'reviewer').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'reviewer';
+    var txt = exportJSON();
+    try {
+      var a = h('a', { href: URL.createObjectURL(new Blob([txt], { type: 'application/json' })), download: 'review-' + name + '-' + stamp() + '.json' });
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('Saved review-' + name + '-' + stamp() + '.json: commit it to prototype/feedback/' + VERSION + '/');
+    } catch (e) { showText('Save this as review-' + name + '-' + stamp() + '.json', txt); }
+  }
+  var fileIn = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files && fileIn.files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var data = JSON.parse(txt), incoming = Array.isArray(data) ? data : (data.comments || []);
+      var list = load(), have = {}, added = 0;
+      list.forEach(function (c) { have[c.id] = true; });
+      incoming.forEach(function (c) { if (c && c.id && !have[c.id]) { list.push(c); have[c.id] = true; added++; } });
+      save(list); toast('Imported ' + added + ' new comment' + (added === 1 ? '' : 's') + (incoming.length - added ? ' (' + (incoming.length - added) + ' already here)' : ''));
+    }).catch(function () { toast('Could not read that file: is it a review JSON export?'); });
+    fileIn.value = '';
+  });
+  root.appendChild(fileIn);
+
+  // ---------- panel ----------
+  var panel = null;
+  function renderPanel() {
+    if (panel) panel.remove(); panel = null;
+    if (!panelOpen) return;
+    var all = sorted(load());
+    var screens = []; all.forEach(function (c) { if (screens.indexOf(c.screen) < 0) screens.push(c.screen); });
+    function sel(key, opts) {
+      var s = h('select', { onchange: function () { filter[key] = s.value; renderPanel(); } }, opts.map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+      s.value = filter[key]; return s;
+    }
+    var shown = all.map(function (c, i) { return { c: c, n: i + 1 }; }).filter(function (x) {
+      return (filter.screen === 'all' || x.c.screen === filter.screen) && (filter.status === 'all' || x.c.status === filter.status);
+    });
+    var items = shown.length ? shown.map(function (x) {
+      var c = x.c;
+      var status = h('select', { onchange: function () { var l = load(); l.forEach(function (y) { if (y.id === c.id) y.status = status.value; }); save(l); } },
+        STATUSES.map(function (s) { return h('option', { value: s, text: s }); }));
+      status.value = c.status || 'open';
+      var found = c.screen === currentScreen() ? findEl(c) : true;
+      return h('div', { 'class': 'rv-item' + (c.status === 'open' ? '' : ' rv-closed') }, [
+        h('div', { 'class': 'rv-meta' }, [h('b', { text: '#' + x.n }), h('span', { 'class': 'rv-tag rv-' + c.type, text: c.type }), h('span', { text: c.screen }), h('span', { text: '· ' + (c.author || 'anonymous') + ' · ' + (c.created || '').slice(0, 10) })]),
+        h('div', { 'class': 'rv-el', text: c.element + (found ? '' : '  (element not found on this screen)') }),
+        c.renameTo ? h('div', { 'class': 'rv-text', text: '→ Rename to “' + c.renameTo + '”' }) : null,
+        c.text ? h('div', { 'class': 'rv-text', text: c.text }) : null,
+        h('div', { 'class': 'rv-actions' }, [status,
+          h('button', { type: 'button', text: 'Edit', onclick: function (e) { openPop(null, e.clientX - 330, e.clientY, null, c); } }),
+          h('button', { type: 'button', 'class': 'rv-del', text: 'Delete', onclick: function () { remove(c.id); } })])
+      ]);
+    }) : [h('div', { 'class': 'rv-empty', text: all.length ? 'No comments match this filter.' : 'No comments yet. Turn on Review mode and click any button, text or card in the prototype.' })];
+    panel = h('aside', { 'class': 'rv-panel', 'aria-label': 'Review comments' }, [
+      h('header', {}, [
+        h('div', { 'class': 'rv-row', style: 'justify-content:space-between' }, [h('b', { text: 'Review comments · ' + VERSION }), h('button', { type: 'button', 'class': 'rv-btn', text: 'Close', onclick: function () { panelOpen = false; refresh(); } })]),
+        h('div', { 'class': 'rv-filters' }, [
+          sel('screen', [['all', 'All screens']].concat(screens.map(function (s) { return [s, s]; }))),
+          sel('status', [['all', 'All statuses']].concat(STATUSES.map(function (s) { return [s, s]; })))
+        ])
+      ]),
+      h('div', { 'class': 'rv-list' }, items),
+      h('footer', {}, [
+        h('button', { type: 'button', 'class': 'rv-btn rv-solid', text: 'Export JSON', title: 'Download a file to commit to prototype/feedback/' + VERSION + '/', onclick: download }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Copy JSON', onclick: function () { copy('JSON', exportJSON()); } }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Copy Markdown', onclick: function () { copy('Markdown', exportMD()); } }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Import JSON', title: 'Merge a teammate’s export', onclick: function () { fileIn.click(); } })
+      ])
+    ]);
+    root.appendChild(panel);
+  }
+
+  // ---------- toolbar ----------
+  var fab = h('div', { 'class': 'rv-fab' });
+  var banner = null;
+  root.appendChild(fab);
+  function toggle() { on = !on; if (!on) closePop(); refresh(); }
+  function refresh() {
+    var n = load().filter(function (c) { return c.status === 'open'; }).length;
+    fab.innerHTML = '';
+    fab.appendChild(h('button', { type: 'button', 'class': 'rv-btn', text: panelOpen ? 'Hide comments' : 'Comments', onclick: function () { panelOpen = !panelOpen; refresh(); } }, [n ? h('span', { 'class': 'rv-count', text: String(n) }) : null]));
+    fab.appendChild(h('button', { type: 'button', 'class': 'rv-btn' + (on ? ' rv-on' : ''), 'aria-pressed': on ? 'true' : 'false', title: 'Shift+R', text: on ? 'Review mode: on' : 'Review' , onclick: toggle }));
+    fab.style.right = panelOpen ? 'min(418px, calc(100vw - 260px))' : '18px';
+    if (banner) banner.remove(); banner = null;
+    if (on) { banner = h('div', { 'class': 'rv-banner', text: 'Review mode · click anything to comment · Alt/Option+click to use the app · Shift+R to exit' }); root.appendChild(banner); }
+    else showHover(null);
+    renderPanel();
+    placePins();
+  }
+  refresh();
+})();
+</script>
+<!-- REVIEW LAYER: END -->
 </body>
 </html>

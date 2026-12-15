@@ -1,0 +1,41 @@
+{
+  "version": "pre-mvp-v1",
+  "exported": "2026-12-15T10:26:30.967Z",
+  "comments": [
+    {
+      "id": "c-mxojxnil-xv8o",
+      "version": "pre-mvp-v1",
+      "screen": "Scan food",
+      "element": "Element “≈ 4 g”",
+      "label": "≈ 4 g",
+      "tag": "div",
+      "selector": "div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(2)",
+      "x": 33,
+      "y": 80,
+      "type": "Remove",
+      "text": "in general dont provide  Fibre Carbs, Protein Fat in grams.",
+      "renameTo": "",
+      "author": "Tim",
+      "created": "2026-12-15T10:21:38.253Z",
+      "status": "open",
+      "updated": "2026-12-15T10:21:46.844Z"
+    },
+    {
+      "id": "c-mxojyfoq-f910",
+      "version": "pre-mvp-v1",
+      "screen": "Scan food",
+      "element": "Element “Fibre≈ 4 g Carbs≈ 82 g Protein≈ 30 g Fat≈ 36 g”",
+      "label": "Fibre≈ 4 g Carbs≈ 82 g Protein≈ 30 g Fat≈ 36 g",
+      "tag": "div",
+      "selector": "div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(3)",
+      "x": 49,
+      "y": 35,
+      "type": "Remove",
+      "text": "Remove this line",
+      "renameTo": "",
+      "author": "Tim",
+      "created": "2026-12-15T10:22:14.762Z",
+      "status": "open"
+    }
+  ]
+}

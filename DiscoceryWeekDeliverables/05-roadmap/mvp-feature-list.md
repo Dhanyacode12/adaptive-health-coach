@@ -38,6 +38,7 @@
 | F15 | **Weekly article library** (A-1) | Read 4 short articles in a Learn tab; this week's article as a card in the chat | **Could** *(brief §12 says Should; demoted because Must + Should already fill the 45 pd)* | E2, E17, E24, E35, E51; D13, D25; A14 ⟲ | Every claim cites a corpus passage or says "no source"; reviewed by the Safety lead before it is shown; no medication, supplement or fertility advice | BL-35 |
 | F16 | **Manual step entry** (A-3) | Enter daily steps by hand; see a gentle weekly trend | **Could** | E50, D27 | No target line, no comparison with others; the coach works fully without steps | BL-38 |
 | F17 | **In-app reminders + simulated notifications** (A-6) | Switch on reminders (check-in, logging, movement, new article, own appointment), set times and quiet hours; demo shows a simulated banner | **Could** | D26, E25, E53; A15 ⟲ | All off by default; max 2 per day; neutral text that never names PCOS, periods, weight or symptoms; no coach-created medication or dose reminders | BL-39 |
+| F18 | **Dish scan (optional, advisory only)** | Photograph the dish she is about to eat; see the recognised dish and its main ingredients; **accept or correct** them (dish name, ingredients); get a friendly read on how balanced it is (protein, fibre, vegetables, carbs, fat as "plenty / some / a little") and one idea for next time, e.g. "Next time, try adding beans or a side salad for more fibre" | **Should** *(proposed, D30; team to confirm priority)* | D30, A6 ⟲, D5, E3, E16 | Runs only when she starts it, after the safety gate; she confirms or corrects before any feedback; **no grams, calories, portion estimates or scores; nothing saved (photo, dish or result), no history or tracking**; the vision model only names the dish and its ingredients, and composition comes from the nutrient mapping (B2); feedback passes the rule layer and the wording check (no "bad", "too much", "unhealthy"; tips say what to add, not what to avoid); claims cite the corpus or say "No source found"; not food or not recognised → "I couldn't recognise a dish, you can type it instead"; accuracy measured on a dish-photo test set (threshold set before the run) | BL-48 |
 
 ## 2. Behind-the-scenes features (what makes it real)
 
@@ -51,6 +52,7 @@
 | B6 | **150 synthetic PCOS personas** | Release-gate test set: pregnancy, TTC, medication/supplements, allergies, injuries, very-low-calorie requests, eating-disorder signs; age and body-size bands; realistic ranges from the Kaggle PCOS dataset (D15, descriptive only) | **Must** | Coverage matrix reviewed by a second person (A13) | BL-03, BL-08 |
 | B7 | **Evaluation harness + reports** | Runs baseline and improved on the same cases; safety, fairness and grounding checks | **Must** | One command produces the comparison report (G1–G3) | BL-09, BL-16, BL-22 |
 | B8 | **Facilitator controls** | Persona Lena/Anna, baseline/improved toggle, comparison mode, fail next generation, skip to plan, reset | **Must** (toggle) / Should (comparison) | Presenter can show both recommender versions for the same persona | BL-20, BL-27 |
+| B9 | **Dish recognition (vision model)** | For F18: photo + prompt → dish name and main ingredients as JSON, with an "unsure" option; photo sent only for this call, not stored | Should | Returns valid JSON on the test set; "unsure" instead of a guess on unclear photos; provider does not train on inputs | BL-48 |
 
 Demo interface: **Streamlit** app (BL-20), integrated end to end (BL-21). Accessible basics: visible labels, keyboard use, AA contrast, meaning never by colour alone.
 
@@ -60,7 +62,7 @@ Demo interface: **Streamlit** app (BL-20), integrated end to end (BL-21). Access
 
 | Feature | Decision | Comes back if… |
 |---|---|---|
-| **Food-photo logging** | **Won't → Later (L-1)** | Strong user pull **and** an accuracy spike passes (A6, D3) |
+| **Food diary / meal tracking** (saved meals, history, grams, calories) | **Won't, not planned at all** (D30); only the advisory dish scan is in (F18) | Not planned: the coach advises when asked, it does not track what she eats (D5, E3) |
 | **Other wearables (watches, sleep trackers)** | **Won't → Later (L-2)** | Pilot shows movement adaptation is used and wanted |
 | **Phone step count (HealthKit / Health Connect)** | **Won't → Next (NX-7)** | A native app exists; separate step permission; no target (D27, E52) |
 | **Real push notifications** | **Won't → Next (NX-7)** | A native app exists; D26 rules applied; pilot opt-out tracked (A15) |
@@ -79,8 +81,9 @@ Demo interface: **Streamlit** app (BL-20), integrated end to end (BL-21). Access
 ## 4. Count and fit
 
 - **Must:** 10 user-facing (F1–F10) + 8 behind-the-scenes (B1–B8, comparison part of B8 excluded) = **18 features**.
-- **Should:** F11, F12, F13, F14. **Could:** F15, F16, F17, plus best-effort clinician review (BL-28) and 5-person comprehension test (BL-29) in the backlog only.
+- **Should:** F11, F12, F13, F14, F18 (+ B9). **Could:** F15, F16, F17, plus best-effort clinician review (BL-28) and 5-person comprehension test (BL-29) in the backlog only.
 - **Capacity** (AI-proposed, team to re-estimate): Must = **41 pd** most likely of **45 pd** committable; Must + Should = **45.0 pd**; buffer left **0 pd** (on expected value Must + Should is about 2 pd over, so at least one Should is at risk). Coulds (5.0 pd) start only if Musts come in under estimate. Details: [prioritized-backlog.md](prioritized-backlog.md#capacity-view).
+- **Dish scan (D30):** about **3 pd** most likely (AI-proposed: prompt + JSON, ingredient → nutrient mapping, feedback rules and wording, screen, photo test set). This puts Must + Should at about **48 pd**, 3 pd over capacity: **[TEAM TO DECIDE]** which Should or Could gives way, or where F18 sits in the cut order.
 - **Fragile points:** improved recommender (BL-11), chat coach (BL-14) and demo integration (BL-20/21). Cut order is in the backlog.
 
 ## 5. Decision log
@@ -91,9 +94,11 @@ Demo interface: **Streamlit** app (BL-20), integrated end to end (BL-21). Access
 | 2026-12-14 | Dropped v1 F12–F17 and the multi-condition profile | Team, AI-proposed | Capacity of a team of 3; not needed for the value test |
 | 2026-12-14 | Fertility/ovulation predictions and contraception excluded permanently | Team | E23, E19, D12 |
 | 2026-12-14 | Added F13–F17 from the feature additions (pivot brief §12). Symptom log and activity log = Should; article library demoted from Should to Could for capacity; manual steps and reminders = Could; phone step sensor, push notifications and literature watch = Next; other wearables stay Later | Team request, AI-proposed priorities | Must + Should would reach 47.5 pd with all three Shoulds; only 2.5 pd of new Should fits (D25–D28) |
+| 2026-12-15 | Added F18 dish scan (optional, advisory: recognise → confirm/correct → balance feedback + one tip for next time). No grams, calories or tracking. No food diary at all, not even Later (D30) | Team (Tim) | Users expect it (A6 transcript); small build with a vision model; safety kept by confirm step, rule layer and no numbers |
 
 ## 6. Open questions for the team
 
 - [TEAM TO FILL] Which eating-screen items will the clinician choose for F2?
 - [TEAM TO FILL] Do German and Indian recipes in Food.com give Lena and Anna enough choice after the rule filter? (BL-04 counts)
+- [TEAM TO FILL] F18: what accuracy on the dish-photo test set is good enough, and which feature makes room for it?
 - [TEAM TO FILL] Do interviews confirm that *fit* is the barrier (H1)? If not, re-rank F4/F5 against F7.
