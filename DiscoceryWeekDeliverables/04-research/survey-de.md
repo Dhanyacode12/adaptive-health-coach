@@ -43,7 +43,7 @@
 - Deutschland · Österreich · Schweiz · Anderes EU-Land · Anderes Land
 
 **C3.** Welche Küche kochst oder isst du zu Hause am meisten? *(bis zu 2)*
-- Deutsch / mitteleuropäisch · Türkisch · Indisch / südasiatisch · Arabisch · Osteuropäisch · Italienisch / mediterran · Ostasiatisch · Westafrikanisch · Ostafrikanisch · Andere: ___
+- Deutsch · Osteuropäisch · Südeuropäisch / mediterran (z. B. italienisch, griechisch) · Türkisch · Arabisch · Nordafrikanisch · Westafrikanisch · Indisch / südasiatisch · Ostasiatisch · Andere: ___
 
 **C4.** Wie ernährst du dich? *(mehrere möglich)*
 - Ohne Einschränkungen · Vegetarisch · Pescetarisch · Vegan · Halal · Koscher · Glutenfrei · Laktosefrei · Allergie oder Unverträglichkeit (keine Details nötig) · Anders: ___ · Möchte ich nicht sagen
@@ -106,7 +106,7 @@
 | K5 | Ein täglicher Symptom-Tracker (Energie, Heißhunger, Stimmung, Schlaf, Krämpfe …) |
 | K6 | Dein Plan für Essen und Bewegung passt sich deinen Symptomen und deiner Woche an |
 | K11 | Erinnerungen und Benachrichtigungen (z. B. für deinen wöchentlichen Check-in) |
-| K15 | Ein Food-Scanner: Fotografiere deine Mahlzeit und sieh, was sie dir gibt (z. B. Eiweiß, Ballaststoffe) |
+| K15 | Ein Food-Scanner: Fotografiere deine Mahlzeit und bekomme freundliche Tipps, z. B. was daran schon gut ist, was du nächstes Mal ergänzen könntest und warum das bei PMOS hilft |
 
 **F2.** Welche **3** dieser Funktionen wären dir am wichtigsten? *(bis zu 3)*
 

@@ -104,7 +104,7 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 - Germany · Austria · Switzerland · Other EU country · Other
 
 **C3.** What food do you mostly cook or eat at home? *(up to 2)*
-- German / Central European · Turkish · Indian / South Asian · Arabic · Eastern European · Italian / Mediterranean · East Asian · West African · East African · Other: ___
+- German · Eastern European · Southern European / Mediterranean (e.g. Italian, Greek) · Turkish · Arabic · North African · West African · Indian / South Asian · East Asian · Other: ___
 
 **C4.** How do you eat? *(multiple)*
 - No restrictions · Vegetarian · Pescetarian · Vegan · Halal · Kosher · Gluten-free · Lactose-free · Allergy or intolerance (no details needed) · Other: ___ · Prefer not to say
@@ -169,7 +169,7 @@ Each function gets two questions with the same five answers:
 | K5 | A daily symptom tracker (energy, cravings, mood, sleep, cramps…) | A-5 |
 | K6 | Your meal and movement plan adapts to your symptoms and to how your week went | H3, N-4 |
 | K11 | Reminders and notifications (e.g. for your weekly check-in) | A-6, A15 |
-| K15 | A food scanner: take a photo of your meal and see what it gives you (e.g. protein, fibre) | L-1, prototype "Food scanner" |
+| K15 | A food scanner: take a photo of your meal and get friendly tips, e.g. what's already good about it, what you could add next time and why that helps with PMOS | L-1, prototype "Food scanner" |
 
 *Randomise the order of the 8 functions for each participant, to avoid order effects.*
 

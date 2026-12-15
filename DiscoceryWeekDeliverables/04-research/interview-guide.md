@@ -103,7 +103,7 @@
 | K12 | A summary of your logs to take to your doctor visit |
 | K13 | A monthly video check-in with a real dietitian |
 | K14 | A community of other people with PCOS/PMOS |
-| K15 | A food scanner: take a photo of your meal and see what it gives you (e.g. protein, fibre) |
+| K15 | A food scanner: take a photo of your meal and get friendly tips, e.g. what's already good about it, what you could add next time and why that helps with PMOS |
 | K17 | Predictions of your fertile days / ovulation |
 
 **Material:** 16 printed cards, or a Miro/FigJam board with sticky notes (online). One short line per card, using the card text above, in random order. Four columns:
