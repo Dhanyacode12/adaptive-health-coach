@@ -4,6 +4,10 @@
 
 Related: [timeline](timeline.md) · [README](../README.md) · discovery product backlog (frozen snapshot, BL-01 … BL-21): [DiscoceryWeekDeliverables/05-roadmap/backlog.md](../DiscoceryWeekDeliverables/05-roadmap/backlog.md)
 
+## Product versions
+- **MVP** = the product we present at the graduation presentation (Fri 22 Jan 2027). Only this one is called "the MVP".
+- **Prototype / pre-MVP version** = every build before that: clickable prototypes, the midterm build (Fri 8 Jan) and test versions. Name them "pre-MVP v1, v2, …" in issues and slides.
+
 ## Weekly routine
 1. **Monday planning:** the PM of the week picks issues for the sprint, sets the board field **Sprint** = Sx, sets the assignees and moves them to **To do**. A story without acceptance criteria is written up first (Definition of Ready).
 2. **During the week:** move cards on the board (To do → Doing → Done). When scope changes, update the issue body.

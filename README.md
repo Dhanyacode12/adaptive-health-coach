@@ -87,6 +87,8 @@ We work in **weekly sprints** with a rotating product manager.
 
 Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
 
+**MVP** = the product we present on 22 Jan. Everything before it (clickable prototype, midterm build, test versions) is a **prototype / pre-MVP version** ([working agreement](docs/working-agreement.md#product-versions)).
+
 ## Getting started
 *Run instructions come in Sprint 4. Planned:*
 ```bash
