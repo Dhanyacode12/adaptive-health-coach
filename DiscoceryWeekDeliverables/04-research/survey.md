@@ -2,13 +2,13 @@
 
 *v2, 15 Dec 2026 (SB-006, issue #6) · Decision D29 · German participant text: [survey-de.md](survey-de.md) · Works together with the [interview guide v3](interview-guide.md) · IDs → [pivot brief](../00-pcos-pivot-brief.md) · [evidence ledger](../evidence-ledger.md)*
 
-> **What changed from v1 (14 Dec):** v1 took 12–15 minutes on a phone (17 functions × 2 Kano questions + ~25 other questions), which costs answers. v2 keeps only the questions we use in the analysis. Its Kano check covers 7 functions, the ones the MVP decisions depend on. Deeper "why" questions stay in the interviews.
+> **What changed from v1 (14 Dec):** v1 took 12–15 minutes on a phone (17 functions × 2 Kano questions + ~25 other questions), which costs answers. v2 keeps only the questions we use in the analysis. Its Kano check covers 8 functions, the ones the MVP and roadmap decisions depend on. Deeper "why" questions stay in the interviews.
 > **Ethics pass:** calorie counting, weight and body measures are removed completely, wording is neutral, and support contacts are on every page (see [Ethics check](#ethics-check-what-we-did-and-why)).
-> **Cut:** C5, C6, E4, E5, E6, G1, G2, Kano K7–K17. IDs are unchanged, so v1 notes still line up. The interview card sort keeps the wider function list (without calorie counting).
+> **Cut:** C5, C6, E4, E5, E6, G1, G2, Kano K7–K10, K12–K14, K16, K17. IDs are unchanged, so v1 notes still line up. The interview card sort keeps the wider function list (without calorie counting).
 
 **Job of this survey:** two parts.
 1. **How common are the problems?** Why plans were dropped, where women get information, what they already track (sections D–E).
-2. **Which functions matter?** Sort 7 functions into *needed / adds value / delights / doesn't matter / puts people off*, using a Kano block (section F).
+2. **Which functions matter?** Sort 8 functions into *needed / adds value / delights / doesn't matter / puts people off*, using a Kano block (section F).
 
 The interviews explain *why*; the survey shows *how many*. Neither decides alone; see [How we decide](#how-we-decide-keep-cut-or-investigate-a-function).
 
@@ -16,7 +16,7 @@ The interviews explain *why*; the survey shows *how many*. Neither decides alone
 
 **Target:** 60–100 complete answers. The minimum for directional results is 40. Results are **directional, not representative**, because the sample is self-selected through communities.
 
-**Name:** participant text always says **PCOS/PMOS**. PMOS (polyendocrine metabolic ovarian syndrome) is the new name, announced in 2026 (E54), but many women still only know "PCOS".
+**Name:** PMOS (polyendocrine metabolic ovarian syndrome) is the new name for PCOS, announced in 2026 (E54), but many women still only know "PCOS". So the welcome text says **PCOS/PMOS** once, explains the new name, and says that the survey uses **PMOS** from then on.
 
 ---
 
@@ -32,7 +32,7 @@ The interviews explain *why*; the survey shows *how many*. Neither decides alone
 - [ ] **Consent screen** (section A) is mandatory. "No" ends the survey.
 - [ ] **Screen-outs:** under 18, no PCOS/PMOS diagnosis, or pregnant now → a polite end page with a thank-you and the support contacts.
 - [ ] **Support contacts on every page:** a small footer link, "Need support? →", that opens the contacts from section H, in both languages.
-- [ ] **Deletion date:** set it in the consent text (A). Suggestion: end of the capstone + 1 month.
+- [ ] **Deletion:** the consent text says answers are deleted when the project ends. GDPR asks us to say how long data is kept, or the rule for it, so we give the rule instead of a date. Team: delete the survey data and all exports by [TEAM TO SET internal date] and tick it off here.
 - [ ] **Outside review (if possible):** ask PCOS Selbsthilfe Deutschland e.V. (E44) or a dietitian to look over the questions before launch.
 - [ ] **Pilot with women with PCOS/PMOS:**
   - 2 people complete it on a phone, in their language, and say aloud what's unclear.
@@ -69,15 +69,15 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 
 > **Hi! We're a team of three in the neuefische AI Product Management bootcamp, and this survey is part of our final (capstone) project.** We're designing an app idea for women and everyone with PCOS/PMOS. It supports everyday life with food and movement, alongside your doctor, not instead of them. We're building it together with people with PCOS/PMOS: their stories in interviews and this survey decide what we build, and what we leave out.
 >
-> *PMOS (polyendocrine metabolic ovarian syndrome) is the new name for PCOS since 2026, because the condition affects hormones and metabolism in the whole body, and many people with it have no ovarian cysts.*
+> *PMOS (polyendocrine metabolic ovarian syndrome) is the new name for PCOS since 2026, because the condition affects hormones and metabolism in the whole body, and many people with it have no ovarian cysts. In this survey, we simply say PMOS.*
 >
 > - This anonymous survey takes about 7 minutes.
 > - We **don't** ask for your name or medical details such as test results, medication or fertility.
 > - Some questions are about food and eating habits. You can skip any question or stop at any time.
-> - This is a non-commercial student project. Your answers are used only for this project and are deleted by [TEAM TO SET date].
+> - This is a non-commercial student project. Your answers are used only for this project and are deleted when the project ends.
 > - This is not medical advice. If anything here brings up difficult feelings, the "Need support?" link at the bottom of every page has contacts.
 
-**A1.** I am 18 or older, I agree to take part, and I agree that my answers about my PCOS/PMOS and my everyday life are used for this project. *(Explicit consent under GDPR Art. 9, E25)*
+**A1.** I am 18 or older, I agree to take part, and I agree that my answers about my PMOS and my everyday life are used for this project. *(Explicit consent under GDPR Art. 9, E25)*
 - Yes, I agree → continue
 - No → end page
 
@@ -86,16 +86,16 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 **B1.** How old are you?
 - Under 18 → end page · 18–24 · 25–29 · 30–34 · 35–39 · 40–44 · 45+
 
-**B2.** Has a doctor told you that you have PCOS/PMOS?
+**B2.** Has a doctor told you that you have PMOS?
 - Yes
-- I suspect it but have no diagnosis → end page: "Thank you! This survey is for people with a diagnosis. If you think you might have PCOS/PMOS, a gynaecologist or GP can help."
+- I suspect it but have no diagnosis → end page: "Thank you! This survey is for people with a diagnosis. If you think you might have PMOS, a gynaecologist or GP can help."
 - No → end page
 
 **B3.** Are you pregnant at the moment?
 - No · Prefer not to say → continue
 - Yes → end page: "Thank you! Our idea is not designed for pregnancy, so we won't ask you more."
 
-## C. About you and your PCOS/PMOS
+## C. About you and your PMOS
 
 **C1.** How long ago were you diagnosed?
 - Less than 6 months · 6–12 months · 1–3 years · More than 3 years
@@ -104,14 +104,14 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 - Germany · Austria · Switzerland · Other EU country · Other
 
 **C3.** What food do you mostly cook or eat at home? *(up to 2)*
-- German / Central European · Turkish · Indian / South Asian · Arabic / Middle Eastern · Eastern European · Italian / Mediterranean · East Asian · African · Other: ___
+- German / Central European · Turkish · Indian / South Asian · Arabic · Eastern European · Italian / Mediterranean · East Asian · West African · East African · Other: ___
 
 **C4.** How do you eat? *(multiple)*
-- No restrictions · Vegetarian · Vegan · Halal · Gluten-free · Lactose-free · Allergy or intolerance (no details needed) · Other: ___ · Prefer not to say
+- No restrictions · Vegetarian · Pescetarian · Vegan · Halal · Kosher · Gluten-free · Lactose-free · Allergy or intolerance (no details needed) · Other: ___ · Prefer not to say
 
 ## D. What you've tried
 
-**D1.** Since your diagnosis, have you tried to change how you eat or move because of PCOS/PMOS?
+**D1.** Since your diagnosis, have you tried to change how you eat or move because of PMOS?
 - Yes, several times · Yes, once · No → skip to E · Prefer not to say → skip to E
 
 **D2.** What did you try? *(multiple)*
@@ -138,13 +138,13 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 
 ## E. Information and tracking
 
-**E1.** In the last 3 months, where did you look for information about PCOS/PMOS and food or movement? *(multiple)*
-- Doctor / gynaecologist · Dietitian · Instagram · TikTok · YouTube · Google / websites · ChatGPT or another AI chat · A PCOS/PMOS app · A period app · Friends / family · Online groups or forums · Books · I didn't look
+**E1.** In the last 3 months, where did you look for information about PMOS and food or movement? *(multiple)*
+- Doctor / gynaecologist · Dietitian · Instagram · TikTok · YouTube · Google / websites · ChatGPT or another AI chat · A PMOS app · A period app · Friends / family · Online groups or forums · Books · I didn't look
 
-**E2.** How much do you trust what you find online about PCOS/PMOS and food?
+**E2.** How much do you trust what you find online about PMOS and food?
 - Not at all · A little · Somewhat · Mostly · Fully
 
-**E3.** Which of these do you **currently** track, on a phone, a watch or on paper? *(multiple)*
+**E3.** Which of these do you **currently** track on your phone? *(multiple)*
 - Period dates · Symptoms (e.g. cramps, mood, energy) · Steps · Workouts or sport · Food · Sleep · Nothing · Prefer not to say
 
 **E7.** At your last doctor or gynaecologist visit, did food or movement come up?
@@ -152,7 +152,7 @@ PCOS/PMOS is linked to a higher risk of disordered eating (E3), and many women h
 
 ## F. Which functions matter? (Kano block)
 
-> **Instructions shown to participants:** "Below are 7 possible functions of an app for people with PCOS/PMOS. For each one, we ask two short questions: how you'd feel if the app **had** it, and how you'd feel if it **didn't**. There are no right answers. Go with your first feeling."
+> **Instructions shown to participants:** "Below are 8 possible functions of an app for people with PMOS. For each one, we ask two short questions: how you'd feel if the app **had** it, and how you'd feel if it **didn't**. There are no right answers. Go with your first feeling."
 
 Each function gets two questions with the same five answers:
 
@@ -163,14 +163,15 @@ Each function gets two questions with the same five answers:
 | # | Function (wording shown to participants) | Links to |
 |---|---|---|
 | K1 | A weekly meal plan made for you: your cuisine, diet, budget and cooking time | M3, N-2 |
-| K2 | A chat where you can ask questions about PCOS/PMOS, food and movement | D13, M1 |
+| K2 | A chat where you can ask questions about PMOS, food and movement | D13, M1 |
 | K3 | A short explanation with a trusted source for each suggestion ("Why this?") | H2, A3 |
 | K4 | A period tracker (dates and flow) | D12 |
 | K5 | A daily symptom tracker (energy, cravings, mood, sleep, cramps…) | A-5 |
-| K6 | The plan adapts to your symptoms and to how your week went | H3, N-4 |
+| K6 | Your meal and movement plan adapts to your symptoms and to how your week went | H3, N-4 |
 | K11 | Reminders and notifications (e.g. for your weekly check-in) | A-6, A15 |
+| K15 | A food scanner: take a photo of your meal and see what it gives you (e.g. protein, fibre) | L-1, prototype "Food scanner" |
 
-*Randomise the order of the 7 functions for each participant, to avoid order effects.*
+*Randomise the order of the 8 functions for each participant, to avoid order effects.*
 
 **F2.** Of these functions, which **3** would matter most to you? *(choose up to 3)*
 
@@ -182,7 +183,7 @@ Each function gets two questions with the same five answers:
 
 > **Thank you!** Your answers help us decide what to build, and what *not* to build.
 >
-> **Want to tell us more?** We're looking for people with PCOS/PMOS for a 60-minute conversation (online or in person). → [Link to separate sign-up form]. It is not connected to your answers here.
+> **Want to tell us more?** We're looking for people with PMOS for a 60-minute conversation online. → [Link to separate sign-up form]. It is not connected to your answers here.
 >
 > **If anything brought up difficult feelings about food or your body:**
 > - BIÖG eating-disorder information line 0221 892031 (Mon–Thu 10–22, Fri–Sun 10–18) · essstoerungen.bioeg.de (E42)
@@ -211,7 +212,7 @@ Each function gets two questions with the same five answers:
 - **better** = (A + O) / (A + O + M + I);
 - **worse** = −(O + M) / (A + O + M + I).
 
-Plot the 7 functions on a better/worse chart.
+Plot the 8 functions on a better/worse chart.
 
 **3. Segments** (only if a segment has ≥ 15 answers):
 - diagnosed < 12 months vs. longer (P-A);
@@ -236,11 +237,12 @@ Each function gets one verdict. It must be backed by **both** sources, or marked
 | Split by segment (e.g. A for P-B, I for others) | Segment-specific stories | **Keep as optional / settings**, not default |
 | Not on the list but in F3 + ≥ 3 interviews | — | **New candidate:** add to the board as "to validate" |
 
-Functions not in the survey (activity tracker, steps, articles, doctor summary, dietitian, community, photo logging) are judged on the interview card sort alone and stay "investigate" until there is more evidence.
+Functions not in the survey (activity tracker, steps, articles, doctor summary, dietitian, community, fertility predictions) are judged on the interview card sort alone and stay "investigate" until there is more evidence.
 
 **Pre-registered expectations** (written down before any data, so we can't fool ourselves):
 - K3 "Why this?" → M or O (H2).
 - K11 notifications → split (A15).
+- K15 food scanner → the survey decides whether there is "strong user pull", the first condition for moving it from Later into the plan (L-1, A6).
 - [TEAM: add your own expectations for K1, K2, K4, K5 and K6 before launch.]
 
 **Write-up:** results go into the [pattern table](pattern-table-and-hypotheses.md) (with *n*) and the [research readout](research-readout.md). Feature changes go into the [MVP feature list](../05-roadmap/mvp-feature-list.md) and onto the [GitHub board](https://github.com/users/Dhanyacode12/projects/8), each with its survey and interview evidence.
