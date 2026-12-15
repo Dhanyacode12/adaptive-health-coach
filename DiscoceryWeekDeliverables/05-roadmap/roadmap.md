@@ -45,7 +45,7 @@ Capstone goals (the release gate, D14): G1–G3. G4 is a research/pilot goal and
 | **Next** | **NX-5 We see problems before users do** (monitoring: guardrails, grounding, cost) | Alerts on any G1/G3 breach | E16 | Medium | NX-2 | Required before NX-4 starts | PO / Safety lead |
 | **Next** | **NX-6 Her articles stay current with new evidence** (literature watch: monthly search for guideline updates and systematic reviews, AI drafts, human review, "Updated <date>" with change note) | Reviewed updates; guideline stays default | D25; A17; E2, E24 | Low | NX-1 clinical reviewer; article library | Promote when a clinician agrees a cadence (A17, EX-3). Any unreviewed publish → stop the pipeline | PO / Safety lead |
 | **Next** | **NX-7 Reminders and steps work on her phone** (native app: real push notifications under D26; HealthKit / Health Connect step read with separate permission, D27) | A15 opt-out low; steps without manual entry | D26, D27; E50, E52, E53; A15 | Low | Native app; NX-2 | Promote if pilot users keep reminders on and log movement (A15, A16) | UX lead |
-| **Later** | L-1 Food-photo logging | Less logging effort | A6, D3 | Very low | Accuracy spike, safety review | Only with strong user pull **and** a passed spike | — |
+| **Removed** | ~~L-1 Food-photo logging~~: replaced by the advisory dish scan in the MVP (F18); a food diary or meal tracking is not planned at all (D30) | — | A6, D3, D30 | — | — | — | — |
 | **Later** | L-2 Other wearables (watches, sleep trackers); phone steps moved to NX-7 (D27) | Movement adapts to real activity | D27 (scope only) | Very low | Pilot evidence; data consent | Pilot shows movement adaptation is valued | — |
 | **Later** | L-3 More conditions (prediabetes, high blood pressure) | Reach | E4, E5, A4 | Low | Rule sets + clinician per condition | After a successful PCOS pilot | — |
 | **Later** | L-4 Clinical pilot with a gynaecology practice | Clinical evidence | E15, E12 | Low | Partner practice, ethics | After NX-4 | — |
@@ -73,7 +73,7 @@ Capstone goals (the release gate, D14): G1–G3. G4 is a research/pilot goal and
 | Constraint | No personal health data in the capstone; fictional/synthetic personas only | pivot brief §8 |
 | Constraint | Deterministic rule layer outside the LLM; no calorie numbers shown | D2, D5 |
 | Constraint | Kaggle PCOS dataset: descriptive use and persona realism only | D15 |
-| Exclusion | Fertility/ovulation predictions, contraception, supplement/medication advice, other conditions, food photo, wearables | D10, D12, D13 |
+| Exclusion | Fertility/ovulation predictions, contraception, supplement/medication advice, other conditions, food diary or meal tracking (not planned at all; the advisory dish scan is in, D30), wearables | D10, D12, D13, D30 |
 | Exclusion (Now) | Phone step sensor, real push notifications, live literature watch; step targets, streaks, rankings | D25–D28 |
 | Dependency | LLM provider with acceptable terms (no training on inputs) | — |
 | Dependency | Reuse terms: Food.com (proposed E49), guideline text (proposed E47), USDA (E45), OFF share-alike (E46) | E21, E24 |
@@ -94,13 +94,15 @@ Capstone goals (the release gate, D14): G1–G3. G4 is a research/pilot goal and
 **Executive / final-presentation view:**
 ```
 NOW (committed, capstone)            NEXT (if the gate passes)            LATER (options)
-• Safe plans, 0 unsafe of 150        • Clinician + dietitian sign-off     • Food photo
-• Meals she'd choose (beats          • Accounts, consent, EU hosting      • Wearables
-  popularity baseline)               • More German/Indian/Turkish recipes • More conditions
-• Honest, sourced answers            • Real-user pilot                    • Clinical pilot
-• Plan reacts to her symptoms        • Monitoring                         • DiGA path
+• Safe plans, 0 unsafe of 150        • Clinician + dietitian sign-off     • Wearables
+• Meals she'd choose (beats          • Accounts, consent, EU hosting      • More conditions
+  popularity baseline)               • More German/Indian/Turkish recipes • Clinical pilot
+• Honest, sourced answers            • Real-user pilot                    • DiGA path
+• Plan reacts to her symptoms        • Monitoring
   and movement (if buffer allows)    • Articles updated from new studies
 • Working demo (Lena, Anna)          • Real reminders + phone steps
+• Optional dish scan with a
+  friendly tip (no counting)
 ```
 
 **Delivery-team view:** [technical-wbs-and-risks.md](technical-wbs-and-risks.md) · [prioritized-backlog.md](prioritized-backlog.md) · [delivery-plan-stories.md](delivery-plan-stories.md).
