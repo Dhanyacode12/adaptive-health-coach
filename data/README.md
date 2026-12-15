@@ -2,6 +2,8 @@
 
 Each team member downloads the datasets into `data/raw/`. They are **not** committed to GitHub: they are too large, and each source has its own licence.
 
+**Shared copy:** all raw files are also in the team's **Google Drive** folder `data/` (uploaded 15 Dec 2026), with a short README there. Ask the team for access. Do not post the Drive link in the repo. If a file in Drive and this table disagree, this table is the reference.
+
 | Dataset | Source | Size | Use | Put it in | Licence / reuse terms | Status |
 |---|---|---|---|---|---|---|
 | Food.com Recipes and User Interactions | [Kaggle](https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions) | 231,637 recipes; 1,132,367 interactions (1,071,520 with a star rating), see [data check](../docs/data_check_foodcom.md) | Meal recommender v1/v2 | `data/raw/foodcom/` | [TO CHECK, SB-002]: not stated on the public pages (checked 14 Dec 2026). Until confirmed: commit scripts only, never derived data. | Usable for the recommender; **licence open** |
