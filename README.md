@@ -82,6 +82,7 @@ We work in **weekly sprints** with a rotating product manager.
 | **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
 | **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
+| **Working prototype: pre-MVP v3** (v2 screens on a real backend: AI via Groq API, guideline search with sources, safety rules, MCP plan tools, database; fictional personas) | [app/README.md](app/README.md): run `scripts/dev.sh`, open http://127.0.0.1:8000 · Review mode works there too |
 | **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) · offline copies: [pre-MVP v2 (latest)](prototype/pcos-coach-prototype-v2.html) · [pre-MVP v1](prototype/pcos-coach-prototype.html) (download and open in any browser) · **Review mode** in the offline copy: press Review (or Shift+R) and click anything to comment. Feedback per version: [prototype/feedback/](prototype/feedback/) |
 | **Architecture (draft, SB-009)** | [Overview](docs/architecture/README.md) · 7 segment pages · [appendix](docs/architecture/appendix-details.md) · [suggested follow-up issues](docs/architecture/follow-up-issues.md) · [mock database](docs/architecture/mock-db/) |
 | **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
@@ -108,9 +109,9 @@ src/data/          loading and cleaning
 src/recommender/   meal recommender: baseline (v1) + improved (v2)
 src/safety/        deterministic safety rules
 src/rag/           guideline retrieval
-src/agent/         weekly adaptive loop
+src/agent/         chat turn, router, grounded answers, agent loop over MCP
 src/evaluation/    personas, safety tests, fairness slices
-app/               Streamlit demo
+app/               pre-MVP v3: FastAPI backend (api/), MCP plan tools (mcp/), web app (web/)
 scripts/           helper scripts (e.g. setup_board.sh for the GitHub board)
 tests/             automated tests
 docs/              timeline, working agreement, architecture, decisions, evaluation reports

@@ -6,6 +6,7 @@ Developer review comments on each prototype / pre-MVP version, one folder per ve
 |---|---|---|---|
 | pre-MVP v1 | [pcos-coach-prototype.html](../pcos-coach-prototype.html) · [claude.ai link](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) | [pre-mvp-v1/](pre-mvp-v1/) | [decisions.md](pre-mvp-v1/decisions.md) |
 | pre-MVP v2 | [pcos-coach-prototype-v2.html](../pcos-coach-prototype-v2.html) | [pre-mvp-v2/](pre-mvp-v2/) | [decisions.md](pre-mvp-v2/decisions.md) |
+| pre-MVP v3 | [app/web/](../../app/web/) on the real backend: run `scripts/dev.sh`, open http://127.0.0.1:8000 ([how to run](../../app/README.md)) | [pre-mvp-v3/](pre-mvp-v3/) | [decisions.md](pre-mvp-v3/decisions.md) |
 
 ## How to review: offline copy (Review mode)
 1. Download the latest version from the table above (now [pcos-coach-prototype-v2.html](../pcos-coach-prototype-v2.html)) and open it in a browser.
