@@ -6,4 +6,4 @@ Decision = **done** (built as asked) · **changed** (solved differently: say how
 
 | # | Comment id | Screen | Element | Request | By | Decision | Note / issue |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| – | – | – | – | No review comments were made on pre-MVP v2 (checked 16 Dec 2026: no `review-*.json` in this folder, no comments on a claude.ai link). | – | no comments | pre-MVP v3 was built from the [architecture draft](../../../docs/architecture/README.md) instead: [app/README.md](../../../app/README.md) |

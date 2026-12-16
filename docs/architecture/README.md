@@ -60,6 +60,9 @@ flowchart LR
 | ⑥ | [Safety](06-safety.md) | Head chef | **Layered:** keyword rules + LLM safety label (stop if either fires) + output and plan checks, all in code | ✅ proposed (rule content: [SB-011](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11)) |
 | ⑦ | [Dish scan](07-dish-scan.md) | Tasting a plate | **Vision model** names the dish, Lena confirms, code computes *plenty / some / a little*; nothing saved | ✅ proposed |
 
+> [!NOTE]
+> **Tested in practice:** pre-MVP v3 runs this architecture end to end on a laptop. What it proved and what is still to prove: [proof-v3.md](proof-v3.md).
+
 ## Still open
 
 > [!IMPORTANT]
