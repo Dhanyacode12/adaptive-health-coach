@@ -49,7 +49,7 @@ Lifestyle support **alongside your doctor – not treatment** · no diagnosis, n
 Two women with PCOS, same goal: **Lena, 29, German food, nut allergy** and **Anna, 34, vegetarian, Indian food** → completely different plans, each explained. Lena logs her period with cramps → her workout becomes a gentle walk. She reports sugar cravings → more protein at breakfast. She asks "Is there a best PCOS diet?" → honest guideline answer. She says she is pregnant → **safety stop**.
 
 **Team**
-Dhanya: Product Owner + Safety & Quality Lead · [Data/Business]: meal recommender, nutrient data, RAG, business case · [UX]: onboarding, chat, period tracker, check-ins, user interviews
+Dhanya, Irem, Tim: Product Managers + Safety & Quality Lead · [Data/Business]: meal recommender, nutrient data, RAG, business case · [UX]: onboarding, chat, period tracker, check-ins, user interviews
 
 **Plan (4 weeks)**
 W1 repo + data check (Food.com done), PCOS dataset, safety rules · W2 recommender vs. popular-recipes baseline · W3 RAG on the PCOS guideline + weekly agent with simulated users + period tracker · W4 evaluation (150 personas, 0 unsafe plans, fairness), Streamlit demo, README, pitch
