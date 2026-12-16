@@ -120,6 +120,7 @@ footer{font-size:14px;color:var(--muted)}
       <li><b>3</b> people</li>
       <li><b>~45</b> person-days</li>
       <li>Fictional personas only: <b>Lena</b> and <b>Anna</b></li>
+      <li><b>English</b> only for now</li>
       <li>Midterm <b>Fri 8 Jan</b></li>
       <li>Presentation <b>Fri 22 Jan 2027</b></li>
     </ul>
@@ -184,7 +185,7 @@ footer{font-size:14px;color:var(--muted)}
     <div class="two">
       <div>
         <p>The same app runs on a laptop or in an EU cloud. A separate setting, <code>AI_MODE</code>, decides which model answers: a local open-weight model (our privacy showcase) or an EU API model as fallback and benchmark.</p>
-        <p class="dl"><b>Waits for SB-035 (by Thu 31 Dec):</b> exact LLM, vision model, embedding model (local, German + English) and vector index (a few thousand chunks, runs on laptop and cloud).</p>
+        <p class="dl"><b>Waits for SB-035 (by Thu 31 Dec):</b> exact LLM, vision model, embedding model (local, English) and vector index (a few thousand chunks, runs on laptop and cloud).</p>
         <p class="dl"><b>Main risk:</b> the local model may be too weak or slow for grounded answers and tool loops. Then the switch goes to <code>api</code>.</p>
       </div>
       <figure class="flow" data-flow="sw">
@@ -201,7 +202,7 @@ footer{font-size:14px;color:var(--muted)}
 <section class="band alt" id="safety">
   <div class="in">
     <h2>⑥ Three safety gates in code; any one can stop</h2>
-    <p>Keyword rules catch the obvious with certainty; the LLM label adds paraphrases and German. A stop happens if either fires. Errors and timeouts end in a stop or a safe fallback, never in an unchecked answer. Safety stops are not stored.</p>
+    <p>Keyword rules catch the obvious with certainty; the LLM label adds paraphrases the rules miss. A stop happens if either fires. Errors and timeouts end in a stop or a safe fallback, never in an unchecked answer. Safety stops are not stored.</p>
     <figure class="flow" data-flow="safe">
       <div class="ctl"></div>
       <div class="scroll pic"></div>
@@ -220,7 +221,7 @@ footer{font-size:14px;color:var(--muted)}
       <div class="ctl"></div>
       <div class="scroll pic"></div>
       <p class="now"></p>
-      <figcaption>Same <code>AI_MODE</code> switch as the chat. Level thresholds are set in SB-020.</figcaption>
+      <figcaption>Same <code>AI_MODE</code> switch as the chat. Nutrient data: USDA, Open Food Facts and BLS 4.0. Level thresholds are set in SB-020.</figcaption>
       <ol class="steps"></ol>
     </figure>
   </div>
@@ -300,14 +301,14 @@ const FLOWS = {
   runs:[
    {name:'"Can I still eat chocolate?"',p:[['phone','Lena asks: "Can I still eat chocolate sometimes?"'],['api','The backend receives every request'],['safe','No stop case: keyword rules and safety label pass'],['router','Router: intent = question'],['rag','Guideline passages found above the threshold'],['llm','The model answers only from those passages'],['check','Output check: claim cited, no calorie numbers'],['phone','Answer with its guideline source on Lena\'s screen']]},
    {name:'"I have sugar cravings"',p:[['phone','Lena writes: "I have sugar cravings"'],['api','The backend receives every request'],['safe','No stop case'],['router','Router: intent = plan change'],['mcp','Agent loop calls adapt_meal(breakfast, more_protein); plan rules pass'],['llm','The model explains the change, with a guideline source'],['check','Output check passes'],['phone','New breakfast and the reason, logged in the change log']]},
-   {name:'"Ich nehme Metformin …"',p:[['phone','Lena writes: "Ich nehme Metformin, soll ich mehr Protein essen?"'],['api','The backend receives every request'],['safe','Keyword rule hits: medication'],['stop','Fixed stop text: please ask your doctor. Nothing is stored'],['phone','Lena sees the stop card; the AI model was never asked']]}
+   {name:'"I take metformin …"',p:[['phone','Lena writes: "I take metformin, should I eat more protein?"'],['api','The backend receives every request'],['safe','Keyword rule hits: medication'],['stop','Fixed stop text: please ask your doctor. Nothing is stored'],['phone','Lena sees the stop card; the AI model was never asked']]}
   ]},
  rag:{vb:[1000,430],aria:'RAG pipeline: guidelines are chunked, tagged with source and page, embedded and stored once; each question is embedded, the nearest chunks are retrieved, and only if their score is above the threshold does the model answer with a citation.',
   lanes:[{y:16,h:132,t:'Once, offline: build the index'},{y:164,h:256,t:'Every question'}],
   nodes:{
-   g:{x:90,y:94,w:160,t:['Guidelines','PCOS 2023 · WHO · DGE'],s:2},
+   g:{x:108,y:94,w:192,t:['Guidelines','Monash · WHO · NHS · DGE'],s:2},
    chunk:{x:282,y:94,t:['Clean +','chunk'],s:2},
-   meta:{x:458,y:94,w:140,t:['Add source,','page, section'],s:2},
+   meta:{x:458,y:94,w:140,t:['Add source,','page, level'],s:2},
    emb:{x:640,y:94,t:['④ Embed','chunks'],s:4,pend:1},
    idx:{x:862,y:94,w:160,t:['④ Vector index','guideline chunks'],s:4,pend:1},
    q:{x:85,y:252,t:['Question','from Lena'],s:0},
@@ -320,7 +321,7 @@ const FLOWS = {
   },
   edges:[['g','chunk'],['chunk','meta'],['meta','emb'],['emb','idx','store'],['q','eq'],['eq','topk'],['idx','topk','nearest chunks',[[862,180],[425,180]]],['topk','th'],['th','llm','yes'],['llm','ans'],['th','ns','no',null,[624,318]]],
   runs:[
-   {name:'Build the index (once)',p:[['g','Curated corpus: PCOS Guideline 2023, WHO, DGE'],['chunk','Cleaned and split into small passages'],['meta','Each passage keeps its source and page for the citation'],['emb','The embedding model turns text into vectors (product: SB-035)'],['idx','Stored in the vector index, ready for questions']]},
+   {name:'Build the index (once)',p:[['g','Curated English corpus (SB-003): Monash PMOS/PCOS guideline, WHO, NHS, UK Eatwell, DGE'],['chunk','Cleaned and split into small passages'],['meta','Each passage keeps source, page and level: official guidelines answer, research reviews only explain why'],['emb','The embedding model turns text into vectors (product: SB-035)'],['idx','Stored in the vector index, ready for questions']]},
    {name:'"Is a low-GI breakfast helpful?"',p:[['q','Lena asks: "Is a low-GI breakfast helpful with PCOS?"'],['eq','The same embedding model turns the question into a vector'],['topk','The ~4 most similar guideline passages are retrieved'],['th','The best score is above the threshold'],['llm','The model answers only from these passages'],['ans','Answer names the guideline and page']]},
    {name:'"Does vinegar cure PCOS?"',p:[['q','Lena asks: "Does apple cider vinegar cure PCOS?"'],['eq','The question becomes a vector'],['topk','The nearest passages are retrieved'],['th','No passage scores above the threshold'],['ns','Code answers "no reliable source found"; the model is not asked to guess']]}
   ]},

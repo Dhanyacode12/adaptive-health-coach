@@ -5,7 +5,7 @@
 
 > **In one sentence:** we turn the reviewed clickable prototype ([v2](../../prototype/pcos-coach-prototype-v2.html)) into a working phone app whose chat coach answers only from medical guidelines with a citation, changes the plan through checked tools, and stops safely in risky cases.
 
-**Context.** A phone web app that coaches women with PCOS on food and movement: chat coach, weekly meal and movement plan, cycle tracker, dish scan. Capstone MVP, 3 people, ~45 person-days, **fictional personas only** (Lena, Anna). Midterm Fri 8 Jan 2027, presentation **Fri 22 Jan 2027**.
+**Context.** A phone web app that coaches women with PCOS on food and movement: chat coach, weekly meal and movement plan, cycle tracker, dish scan. Capstone MVP, 3 people, ~45 person-days, **fictional personas only** (Lena, Anna), **English only** for now. Midterm Fri 8 Jan 2027, presentation **Fri 22 Jan 2027**.
 
 ## The big picture
 

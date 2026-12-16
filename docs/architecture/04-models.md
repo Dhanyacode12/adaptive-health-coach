@@ -7,7 +7,7 @@ flowchart LR
   B["Backend"] --> SW{"AI_MODE"}
   SW -- local --> OL["Open-weight model<br/>via Ollama, on the laptop"]
   SW -- api --> EU["EU API model<br/>no training on inputs"]
-  B --> EM["Embedding model<br/>local, German + English"]
+  B --> EM["Embedding model<br/>local, English"]
   EM --> VI[("Vector index<br/>guideline chunks")]
   classDef s4 fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-dasharray:5 5
   classDef s1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -18,10 +18,10 @@ flowchart LR
 
 **How it works**
 - **LLM (+ vision for the dish scan):** a local open-weight model is the main demo model **if it passes the SB-035 tests**; an EU API model is the fallback and benchmark. Switching is one config line.
-- **Embedding model:** one model for chunks and questions; German and English; runs locally.
+- **Embedding model:** one model for chunks and questions; English (the app is English only for now); runs locally.
 - **Vector index:** a few thousand chunks with source and page; similarity scores for the threshold; runs on the laptop and in the cloud with little ops work.
 
-**What SB-035 must confirm:** stays on source and refuses when it should · valid MCP tool calls in a loop · German and English · fast enough on the demo laptop · EU data terms for the API · dish photo → valid JSON · cost per chat turn.
+**What SB-035 must confirm:** stays on source and refuses when it should · valid MCP tool calls in a loop · the SB-003 test questions (7 to answer, 3 to refuse) · fast enough on the demo laptop · EU data terms for the API · dish photo → valid JSON · cost per chat turn.
 
 > [!TIP]
 > **Decision (provisional):** hybrid LLM, local first, EU API fallback, one switch. Embedding model and vector index: requirements fixed, product chosen in SB-035.

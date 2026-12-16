@@ -20,7 +20,7 @@ flowchart LR
 **How it works**
 - The vision model returns checked JSON: dish, ingredients, confidence, or "unsure".
 - If it's unsure or not food, Lena **types the dish** (search over the recipe table).
-- Code maps ingredients to nutrient data and computes **levels by composition** (e.g. fibre per 100 kcal), so no portion size is needed.
+- Code maps ingredients to nutrient data (USDA, Open Food Facts, and BLS 4.0 for German foods incl. fibre; see [data sources](../../data/README.md)) and computes **levels by composition** (e.g. fibre per 100 kcal), so no portion size is needed.
 - The LLM writes **one tip** (what to add) with a guideline citation, through the output checks.
 
 > [!TIP]

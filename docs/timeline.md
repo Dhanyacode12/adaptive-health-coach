@@ -164,3 +164,4 @@ Decisions from discovery are in [00-pcos-pivot-brief.md](../DiscoceryWeekDeliver
 |---|---|---|---|
 | 14 Dec 2026 | Work in weekly sprints with a rotating PM. Kanban board To do / Doing / Done. | Course weekly rhythm; simple enough for a 3-person team | Team |
 | 14 Dec 2026 | Use "PCOS/PMOS" in all new documents | PMOS is the updated clinical term | Team |
+| 16 Dec 2026 | **English only for now:** UI, chat, safety rules, guideline corpus and evaluation are English; no German language support for users yet. German dishes stay in the recipes. | Smaller scope for embeddings, safety rules and test sets; the German PCOS guideline (AWMF) is excluded from the RAG anyway (forbids AI use). German support is a later step | Tim |

@@ -30,7 +30,8 @@ flowchart LR
 - **Questions always retrieve:** top ~4 guideline chunks; below the score threshold → "no reliable source found", decided in code.
 - **Plan changes** go to the agent loop (③); the reason for the change is also retrieved and cited.
 - Logs and small talk skip retrieval.
-- The guideline corpus (PCOS Guideline 2023, WHO, DGE) is chunked and indexed **once, offline**, with source and page.
+- The guideline corpus ([guideline corpus](../guideline-corpus.md), SB-003: Monash PMOS/PCOS guideline 2023, WHO, NHS, UK Eatwell Guide, DGE) is chunked and indexed **once, offline**, with source, page and **level**. English only.
+- **Two source levels:** the coach answers from official guidelines (Level 1) and cites them; research reviews (Level 2) may only explain *why* and always rank below Level 1.
 
 > [!TIP]
 > **Decision (provisional):** routed RAG with an LLM router over fixed categories; every health claim retrieved and cited, or "no source found".
@@ -41,7 +42,7 @@ flowchart LR
 - Each step can be tested on its own: router accuracy, retrieval hit rate, groundedness.
 
 > [!NOTE]
-> **Open:** threshold and top-k are tuned on the SB-035 test questions ([#40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40)) and in [SB-025 #26](https://github.com/Dhanyacode12/adaptive-health-coach/issues/26).
+> **Open:** threshold and top-k are tuned on the SB-003 test questions (7 to answer, 3 to refuse) in SB-035 ([#40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40)) and in [SB-025 #26](https://github.com/Dhanyacode12/adaptive-health-coach/issues/26).
 
 ---
 [← ① App and hosting](01-app-and-hosting.md) · [Overview](README.md) · [③ Tools and MCP →](03-tools-and-mcp.md)

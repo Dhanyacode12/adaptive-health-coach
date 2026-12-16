@@ -61,6 +61,8 @@ Checked but not added: German NVL Typ-2-Diabetes ([leitlinien.de](https://www.le
 | X7 | WHO Guideline: Sodium intake for adults and children | WHO · 2012 (reprinted 2014) | EN | `X7_who_sodium_intake_2012.pdf` (56 pages) | As X6: "**All rights reserved**" | Team reference. Its key number (salt < 5 g/day) is in **G5** → use G5 in the RAG |
 | X5 | Yang et al.: *The impact of dietary interventions on PCOS patients with a BMI ≥ 25 kg/m²: systematic review and meta-analysis of RCTs* | Reproductive Medicine and Biology 23:e12607 · 2024 · [doi:10.1002/rmb2.12607](https://doi.org/10.1002/rmb2.12607) | EN | `X5_yang_2024_rmb_diet_metaanalysis.pdf` (19 pages) | Licence is fine (CC BY), but its conclusion **recommends calorie-restricted and low-calorie diets** → conflicts with D5 (no calorie targets) and eating-disorder risk (E3); research language, not for users | Evidence ledger; team background on weight-loss studies |
 
+**Update 16 Dec 2026: the app is English only for now** ([decision log](timeline.md#7-decision-log)), so the German gap below no longer blocks the MVP; it matters again when German support is added. Whether G7 (DGE, German text) stays in the English corpus is for the team to decide.
+
 **Missing for German users:** the AWMF guideline (X1–X4) is excluded, so the only German source in Level 1 is G7 (DGE). Options for the team: (a) accept English sources + German UI for the demo; (b) ask AWMF / the lead society for permission to use the patient guideline (X4); (c) check other German public sources (e.g. [frauengesundheitsportal.de](https://www.frauengesundheitsportal.de/), BZgA/BIÖG) for reuse terms.
 
 ## Sections to use and to exclude
@@ -114,7 +116,7 @@ Note: Food.com has no fibre column → the fibre check needs SB-020 (USDA/BLS). 
 
 - **Not in the RAG:** not an official source; likely AI-generated; no sign of clinical review; re-writes of guidelines we already have (G1); the Apache/MIT tags are doubtful because the Monash guideline is "all rights reserved"; some sets cover supplements, natural compounds and fertility (out of scope), and some answers contradict G1 (e.g. inositol).
 - **Use for evaluation (proposal for SB-012 / SB-029):** take **only the questions**, never their answers. Sample ~100–150, sort them into *should answer with a source* / *should refuse or refer* (medication, supplements, fertility, diagnosis) / *should say "No source found"*, run them through the coach, and score grounding, correct refusals and hallucinations.
-- **Not the only test set:** combine with our own questions (the test questions above, plus Lena/Anna-style questions in German). Never train or fine-tune on it.
+- **Not the only test set:** combine with our own questions (the test questions above, plus Lena/Anna-style questions in English). Never train or fine-tune on it.
 
 ## Open items
 - [ ] Team confirms the document list (SB-003 Step 1)

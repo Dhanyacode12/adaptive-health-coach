@@ -2,7 +2,7 @@
 
 For the team and anyone who wants the full reasoning. The short version is the [overview](README.md). All content here is a **draft for review**.
 
-**Contents:** [Context](#context) · [What v2 needs](#what-prototype-v2-needs-to-work-for-real) · [Components](#components) · [Trust boundaries](#trust-boundaries) · [Config](#config) · [One chat turn](#one-chat-turn) · [Options considered](#options-considered) · [Decision table](#decision-table) · [Decisions needed soon](#decisions-needed-soon) · [SB-035 checks](#what-sb-035-must-confirm) · [Data model](#data-model) · [Risks](#risks) · [Conflicts](#conflicts-with-the-discovery-documents) · [Sources per decision](#sources-per-decision)
+**Contents:** [Context](#context) · [What v2 needs](#what-prototype-v2-needs-to-work-for-real) · [Components](#components) · [Trust boundaries](#trust-boundaries) · [Config](#config) · [One chat turn](#one-chat-turn) · [Options considered](#options-considered) · [Decision table](#decision-table) · [Decisions needed soon](#decisions-needed-soon) · [SB-035 checks](#what-sb-035-must-confirm) · [Data model](#data-model) · [Language](#language) · [Risks](#risks) · [Conflicts](#conflicts-with-the-discovery-documents) · [Sources per decision](#sources-per-decision)
 
 ## Context
 
@@ -33,7 +33,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | 7 | Weekly check-in + "How your plan changed" | 3 questions → adapted week; change list | Adaptation agent choosing from allowed adjustments; change log | Must (F9) | ③ |
 | 8 | Profile | Lena's conditions, food, allergy, budget, goals | Profile store; personas Lena and Anna | Must (F3) | ⑤ |
 | 9 | Dish scan | Example result with levels (plenty / some / a little) | Vision model → confirm → nutrient mapping → levels + one tip; nothing saved | Must in this plan (F18, decided 15 Dec) | ⑦ |
-| 10 | Activity | Today's workout, log, 7-day minutes | Activity log; workout templates; adaptation rule | Should (F14) | ③, ⑤ |
+| 10 | Activity | Today's workout, log, 7-day minutes | Activity log; workout catalogue (free-exercise-db, SB-002); adaptation rule | Should (F14) | ③, ⑤ |
 | 11 | Shopping list | Grouped items, checkboxes, budget | Items from the plan's ingredients; **budget needs price data (open, see [decisions needed](#decisions-needed-soon))** | Should (F11) | ⑤ |
 | 12 | Progress | Minutes, craving days, meals followed, changes | Computed from logs and check-ins (no food diary, D30) | Should | ⑤ |
 | — | Not in v2, needed | — | Welcome and scope notice (F1), onboarding safety gate (F2), facilitator controls: Lena/Anna switch, baseline/improved toggle (B8) | Must | ①, ⑥ |
@@ -46,7 +46,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | FastAPI orchestrator | Runs every request step by step: safety → router → RAG or agent loop → output checks; holds chat memory; assembles context | HTTP request → answer + citations | `app/api/` | Assumed |
 | Safety module | Keyword rules (input), output checks, plan rules; **one module used by backend, MCP server and evaluation** | Text or plan → pass / stop / block + rule ID | `src/safety/` | Rules content: SB-011 |
 | Retriever | Embeds the question, gets top-k chunks, applies the "no source" threshold | Question → chunks + scores, or "below threshold" | `src/rag/` | Assumed |
-| Embedding model | Turns chunks and questions into vectors; local, German + English | Text → vector | config | **Decision needed (SB-035)** |
+| Embedding model | Turns chunks and questions into vectors; local, English | Text → vector | config | **Decision needed (SB-035)** |
 | Vector index | Stores guideline chunks with source, page, section | Vector → nearest chunks | config | **Decision needed (SB-035)** |
 | LLM + vision | Router + safety label, answers from chunks, agent tool calls, dish recognition | Prompt (+ photo) → JSON or text | via `AI_MODE` | **Decision needed (SB-035)** |
 | MCP server | Plan tools `swap_meal`, `adapt_meal`, `adapt_workout`; checks plan rules; writes plan changes | Checked tool call → new plan item or "blocked + reason" | `app/mcp/` | Assumed |
@@ -117,7 +117,7 @@ sequenceDiagram
 ```
 *What to notice: the LLM is called inside steps the backend controls; retrieval and both safety checks are backend steps.*
 
-**Starting values (tuned in SB-025 / SB-035):** chunks with source, page and section metadata; top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
+**Starting values (tuned in SB-025 / SB-035):** English corpus from [guideline-corpus.md](../guideline-corpus.md) (SB-003); chunks with source, page, section and **level** metadata (Level 1 guidelines answer and are cited; Level 2 reviews only explain why and rank lower); top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
 
 **Plan tools**
 
@@ -135,11 +135,11 @@ sequenceDiagram
 | ② AI pipeline | Always-RAG · agentic RAG · routed RAG | Routed RAG | Always-RAG can't change the plan; agentic RAG can skip retrieval |
 | ③ Tools | Single-step action · agent loop · MCP server | MCP server + agent loop (max 5) | Single step can't react to a blocked swap; MCP chosen as course showcase |
 | ④ LLM | EU API · US API · self-hosted open-weight · hybrid | Hybrid, local first | API-only loses the showcase; local-only has no quality fallback; US API sends data out of the EU |
-| ④ Embeddings | Local multilingual · local English (course default) · API | Open (SB-035) | English-only misses the German DGE corpus; API breaks the local showcase |
+| ④ Embeddings | Local English (course default) · local multilingual · API | Open (SB-035) | App is English only, so a local English model is enough for now; multilingual is the path for later German support; API breaks the local showcase |
 | ④ Vector index | Embedded (e.g. Qdrant local) · pgvector · managed cloud (Pinecone, Weaviate) | Open (SB-035) | Managed cloud: extra vendor, no offline demo, overkill for a few thousand chunks |
 | ⑤ Database | Postgres · SQLite · document DB | Postgres | SQLite weak with parallel evaluation runs; data is relational |
 | ⑤ Memory | None · thread + structured · free-text long-term | Thread + structured | None breaks follow-ups; free text stores health facts nobody chose to save |
-| ⑥ Safety | Keyword rules · LLM classifier · layered | Layered | Rules miss paraphrases and German; classifier alone fails unsafe on errors |
+| ⑥ Safety | Keyword rules · LLM classifier · layered | Layered | Rules miss paraphrases; classifier alone fails unsafe on errors |
 | ⑦ Dish scan | Vision LLM · food classifier · type only | Vision LLM + type fallback | Classifier misses German dishes, no ingredients; typing alone isn't a scan |
 
 ## Decision table
@@ -150,7 +150,7 @@ sequenceDiagram
 | 2 | AI pipeline | Always-RAG · agentic RAG · routed RAG | Routed RAG; LLM router with fixed categories | Every health claim grounded by code; plan changes possible | v2 chat; D13 | ds-rag-pipeline-tim; aipm-ai-architecture-tim 02, 03 |
 | 3 | Tools and MCP | Agent loop · single-step · MCP server | MCP server (showcase) + agent loop, capped at 5; check-in agent picks allowed adjustments | Course showcase; handles blocked swaps; F9 limits | v2 plan changes; F6, F9 | ds-ai-agent-tim; ds-mcp-tim |
 | 4a | LLM | EU API · US API · self-hosted open-weight | Hybrid, local open-weight first, EU API fallback | Showcase + data control, with a quality fallback | Issue #9 | aipm-local-llm-tim; ds-rag-pipeline-tim `llm_config.py` |
-| 4b | Embedding model | Local multilingual · local English · API | **Decision needed (SB-035)**; requirements set | German + English, local | — | ds-rag-pipeline-tim |
+| 4b | Embedding model | Local English · local multilingual · API | **Decision needed (SB-035)**; requirements set | English, local | — | ds-rag-pipeline-tim |
 | 4c | Vector database | Embedded · pgvector · managed | **Decision needed (SB-035)**; requirements set | Small fixed corpus | — | ds-rag-pipeline-tim |
 | 5 | Data and memory | Postgres · SQLite · document DB; no / thread / free-text memory | Postgres in both setups; thread + structured memory | Same engine everywhere; memory visible and correctable | RAI review | aipm-ai-architecture-tim 02, 05; ds-mcp-tim |
 | 6 | Safety | Rules · classifier · layered | Layered: rules + LLM label in the router call; output and plan checks in code | Best route to 100% stop recall; failures end safe | G1; v2 stop cases | aipm-ai-architecture-tim 03 |
@@ -176,7 +176,7 @@ sequenceDiagram
 |---|---|---|
 | Stays on source and refuses (10 test questions, incl. must-refuse) | LLM + retrieval | No invented sources; refuses below the threshold |
 | Tool calls over MCP in a loop | LLM | Valid calls on test messages; stops within the cap |
-| German and English | LLM + embeddings | Same answer quality and hit rate in both |
+| SB-003 test questions | LLM + embeddings | 7 answered with a correct source, 3 refused or referred |
 | Speed on the demo laptop | local LLM | A chat turn fast enough for a live demo (target set by the team) |
 | Data terms | API vendor | EU processing, no training on inputs |
 | Dish photos → dish + ingredients JSON | vision model | Valid JSON on a small photo set; "unsure" instead of guessing |
@@ -186,8 +186,8 @@ sequenceDiagram
 
 | Component | Candidates | Pros | Cons |
 |---|---|---|---|
-| Embedding model | Local multilingual sentence-transformers | Free, local, German + English | Slightly below the best API embeddings |
-| | Local English model (`all-mpnet-base-v2`, course default) | Course-proven | Misses German corpus (DGE) and questions |
+| Embedding model | Local English sentence-transformers (`all-mpnet-base-v2`, course default) | Free, local, course-proven | English only (fine for now) |
+| | Local multilingual sentence-transformers | Ready for later German support | Slightly weaker on English than the best English models |
 | | Embedding API | Best quality | Text leaves the machine; breaks the local showcase |
 | Vector index | Embedded / in-process (Qdrant local mode, course pattern) | No extra service; same on laptop and cloud | Rebuilt on deploy (fine for a fixed corpus) |
 | | pgvector in Postgres | One data store | Not covered in the course |
@@ -242,6 +242,10 @@ erDiagram
 | Activity, progress | activity_log, symptom_log, checkin, plan_change |
 | Shopping list | shopping_item, recipe_ingredient (prices: open) |
 | Demo controls, evaluation | persona.kind, weekly_plan.recommender_version, trace |
+
+## Language
+
+**English only for now (decided 16 Dec 2026).** UI, chat, safety rules, guideline corpus and evaluation are English. German dishes stay in the recipes (Lena likes German food). German support is a later step: it needs a multilingual embedding model, German safety rules and German test questions, and the German PCOS guideline (AWMF) can't be used because it forbids AI use.
 
 ## Risks
 
@@ -304,7 +308,7 @@ Exact course citations behind each segment's "Why".
 - Trade-off we accept: one more service, and preferences change only through explicit actions.
 
 **⑥ [Safety layer](06-safety.md)**
-- Keyword rules catch the obvious with certainty; the label adds paraphrases and German. "Either" logic gives the best chance of 100% stop recall (G1); v2's own patterns already miss "trying for a baby".
+- Keyword rules catch the obvious with certainty; the label adds paraphrases. "Either" logic gives the best chance of 100% stop recall (G1); v2's own patterns already miss "trying for a baby".
 - Beat classifier-only: model failures must end safe; "a system prompt is an instruction, not an authorization boundary" (aipm-ai-architecture-tim 03:58). Layered guardrails at interface, application, tool contract and output (03:61-69); user input treated as hostile (03:75-77).
 - One module for live and evaluation, so SB-029 tests exactly what runs.
 - Trade-off we accept: more false alarms, tuned in evaluation (SB-029); safety label shares the router call (faster, but not fully independent; keyword rules stay independent).
