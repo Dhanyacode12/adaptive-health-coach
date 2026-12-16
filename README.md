@@ -53,7 +53,7 @@ RAG over PCOS Guideline 2023, WHO, DGE ──► Chat coach + "Why this?" explan
         ▼
 Weekly agent loop (adapt to check-ins + symptom logs) ──► Streamlit demo
 ```
-Details: [docs/architecture.md](docs/architecture.md) *(Sprint 1)*.
+Details: [MVP architecture overview](docs/architecture/README.md) *(draft for review, SB-009; replaces the Streamlit sketch above once approved)*.
 
 ## Release gate (definition of success)
 | Goal | Measure |
@@ -83,6 +83,7 @@ We work in **weekly sprints** with a rotating product manager.
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
 | **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
 | **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) · offline copies: [pre-MVP v2 (latest)](prototype/pcos-coach-prototype-v2.html) · [pre-MVP v1](prototype/pcos-coach-prototype.html) (download and open in any browser) · **Review mode** in the offline copy: press Review (or Shift+R) and click anything to comment. Feedback per version: [prototype/feedback/](prototype/feedback/) |
+| **Architecture (draft, SB-009)** | [Overview](docs/architecture/README.md) · 7 segment pages · [appendix](docs/architecture/appendix-details.md) · [suggested follow-up issues](docs/architecture/follow-up-issues.md) · [mock database](docs/architecture/mock-db/) |
 | **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
 
 Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
