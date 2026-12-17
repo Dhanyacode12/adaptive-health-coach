@@ -110,6 +110,7 @@ table.opt{border-collapse:collapse;width:100%;min-width:820px;font-size:15px;mar
 .opt th,.opt td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
 .opt thead th{font-size:14px;color:var(--muted);font-weight:600}
 .opt tbody th{font-weight:600}
+.opt td.sel{font-weight:700;background:var(--f5);padding-left:10px}
 .lim{margin:8px 0 0;padding-left:1.2em;max-width:80ch}.lim li{margin-bottom:6px}
 footer{font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
@@ -192,15 +193,19 @@ footer{font-size:14px;color:var(--muted)}
     <h2>④ One switch decides where the AI runs</h2>
     <div>
       <div>
-        <p>The same app runs on a laptop or in an EU cloud. A separate setting, <code>AI_MODE</code>, decides which model answers: a local open-weight model (our privacy showcase) or an EU API model as fallback and benchmark.</p>
-        <p class="dl"><b>Waits for SB-035 (by Thu 31 Dec):</b> exact LLM, vision model, embedding model (local, English) and vector index (a few thousand chunks, runs on laptop and cloud).</p>
+        <p>One setting, <code>AI_MODE</code>, decides which model answers: a local open-weight model or, for the demo, the Groq API with fictional data only.</p>
+        <div class="two" style="margin:14px 0 18px">
+          <div><h3>Capstone demo</h3><p class="dl">The app runs on our computer with a local LLM. We show it in a phone preview, not on a real phone. The Groq API (US) is used for the demo as well.</p></div>
+          <div><h3>Outlook: after the capstone</h3><p class="dl">A real phone connects to our own local server, where the backend and the LLM run, so health data stays with us. Any outside service must run in the EU.</p></div>
+        </div>
+        <p class="dl"><b>Waits for SB-035 (by Thu 31 Dec):</b> exact LLM, vision model, embedding model (local, English) and vector index (a few thousand chunks, runs on our computer).</p>
         <p class="dl"><b>Main risk:</b> the local model may be too weak or slow for grounded answers and tool loops. Then the switch goes to <code>api</code>.</p>
       </div>
       <figure class="flow" data-flow="sw">
         <div class="ctl"></div>
         <div class="scroll pic"></div>
         <p class="now"></p>
-        <figcaption>Laptop with <code>local</code>: nothing leaves the machine. Cloud with <code>api</code>: an always-on link anyone can try.</figcaption>
+        <figcaption>Local: the answer is written on our computer. The router selected for the start runs on Groq, so messages still go to the US: fine for fictional data, not for real users.</figcaption>
       <p class="note opts"><b>Free options:</b> local via Ollama <code>qwen3.5</code>, <code>ministral-3</code> or <code>gpt-oss:20b</code> · API: Groq free plan, US, demo only. No free EU API found yet. <a href="#options">Compare</a></p>
         <ol class="steps"></ol>
       </figure>
@@ -247,14 +252,13 @@ footer{font-size:14px;color:var(--muted)}
         <li><time>Thu 31 Dec</time><div>Rule content: stop cases, plan rules, allowed adjustments<small><a href="https://github.com/Dhanyacode12/adaptive-health-coach/issues/11">SB-011 #11</a> · Irem</small></div></li>
         <li><time>Mon 4 Jan</time><div>Anna's allergy, budget and goals (now marked assumptions)<small>no issue yet · team</small></div></li>
         <li><time>Fri 8 Jan</time><div>Level thresholds for the dish scan<small><a href="https://github.com/Dhanyacode12/adaptive-health-coach/issues/21">SB-020 #21</a> · <span class="warn">no owner</span></small></div></li>
-        <li><time>Fri 8 Jan</time><div>EU hosting provider for the cloud setup<small>no issue yet</small></div></li>
         <li><time>Fri 15 Jan</time><div>Price data for the shopping budget<small>no issue yet</small></div></li>
       </ol>
     </div>
     <div>
       <h2>Effort</h2>
-      <p class="big">≈ 11 pd</p>
-      <p>added on top of the ~45 person-day plan, for the MCP server, the two setups and the dish scan. The team decides at S2 planning (Mon 28 Dec) what to simplify; the Should screens (activity, shopping, progress) go first.</p>
+      <p class="big">≈ 9.5 pd</p>
+      <p>added on top of the ~45 person-day plan, for the MCP server, the laptop setup and the dish scan. The team decides at S2 planning (Mon 28 Dec) what to simplify; the Should screens (activity, shopping, progress) go first.</p>
     </div>
   </div>
 </section>
@@ -262,15 +266,15 @@ footer{font-size:14px;color:var(--muted)}
 <section class="band" id="options">
   <div class="in">
     <h2>Concrete tools to choose from</h2>
-    <p>Options, not decisions. Everything here is free to use: open source, or a free plan.</p>
-    <div class="scroll" tabindex="0"><table class="opt"><thead><tr><th scope="col">Component</th><th scope="col">Runs in our prototype (v3)</th><th scope="col">Option A</th><th scope="col">Option B</th><th scope="col">Option C</th></tr></thead><tbody>
-<tr><th scope="row"><b>LLM, local</b> (via Ollama)</th><td>Not built yet</td><td><code>qwen3.5:4b</code></td><td><code>qwen3.5:9b</code> or <code>ministral-3:8b</code></td><td><code>gpt-oss:20b</code></td></tr>
-<tr><th scope="row"><b>LLM, API</b> (demo only)</th><td>Groq free plan: <code>gpt-oss-120b</code>, router <code>gpt-oss-20b</code></td><td>Groq free plan</td><td>–</td><td>–</td></tr>
-<tr><th scope="row"><b>Vision model</b> (dish scan)</th><td>Groq free plan: <code>qwen3.8-27b</code></td><td><code>qwen3.5:4b</code> or <code>9b</code>, local</td><td><code>ministral-3:8b</code>, local</td><td>Groq free plan (demo only)</td></tr>
-<tr><th scope="row"><b>Embedding model</b></th><td><code>nomic-embed-text</code>, local</td><td><code>nomic-embed-text</code></td><td><code>bge-m3</code> (multilingual, for German later)</td><td>–</td></tr>
-<tr><th scope="row"><b>Vector database</b></th><td>Qdrant, local mode</td><td>Qdrant, self-hosted</td><td>pgvector in our Postgres</td><td>Qdrant Cloud, free 1 GB cluster</td></tr>
-<tr><th scope="row"><b>MCP server</b></th><td>Our own, with 3 plan tools</td><td>Our own, official MCP Python SDK</td><td>No MCP: plain function tools</td><td>–</td></tr>
-<tr><th scope="row"><b>Database</b></th><td>SQLite</td><td>Postgres</td><td>SQLite (laptop only)</td><td>–</td></tr>
+    <p>The last column shows what we start with after the expert review on 17 Dec. The final model choice follows the tests in SB-035. Everything here is free to use: open source, or a free plan.</p>
+    <div class="scroll" tabindex="0"><table class="opt"><thead><tr><th scope="col">Component</th><th scope="col">Runs in our prototype (v3)</th><th scope="col">Option A</th><th scope="col">Option B</th><th scope="col">Option C</th><th scope="col">Selected option</th></tr></thead><tbody>
+<tr><th scope="row"><b>LLM, local</b> (via Ollama)</th><td><code>qwen3.5:2b</code>, first test version</td><td><code>qwen3.5:4b</code></td><td><code>qwen3.5:9b</code> or <code>ministral-3:8b</code></td><td><code>gpt-oss:20b</code></td><td class="sel"><code>qwen3.5:4b</code></td></tr>
+<tr><th scope="row"><b>LLM, API</b> (demo only)</th><td>Groq free plan: <code>gpt-oss-120b</code>, router <code>gpt-oss-20b</code></td><td>Groq free plan</td><td>–</td><td>–</td><td class="sel">Router: <code>gpt-oss-20b</code> (Groq)</td></tr>
+<tr><th scope="row"><b>Vision model</b> (dish scan)</th><td>Groq free plan: <code>qwen3.8-27b</code></td><td><code>qwen3.5:4b</code> or <code>9b</code>, local</td><td><code>ministral-3:8b</code>, local</td><td>Groq free plan (demo only)</td><td class="sel"><code>qwen3.5:4b</code>, local</td></tr>
+<tr><th scope="row"><b>Embedding model</b></th><td><code>nomic-embed-text</code>, local</td><td><code>nomic-embed-text</code></td><td><code>bge-m3</code> (multilingual, for German later)</td><td>–</td><td class="sel"><code>nomic-embed-text</code></td></tr>
+<tr><th scope="row"><b>Vector database</b></th><td>Qdrant, local mode</td><td>Qdrant, self-hosted</td><td>pgvector in our Postgres</td><td>Qdrant Cloud, free 1 GB cluster</td><td class="sel">Qdrant, self-hosted</td></tr>
+<tr><th scope="row"><b>MCP server</b></th><td>Our own, with 3 plan tools</td><td>Our own, official MCP Python SDK</td><td>No MCP: plain function tools</td><td>–</td><td class="sel">Our own, official MCP Python SDK</td></tr>
+<tr><th scope="row"><b>Database</b></th><td>SQLite</td><td>Postgres</td><td>SQLite (laptop only)</td><td>–</td><td class="sel">SQLite</td></tr>
 </tbody></table></div>
     <h3>Local language and vision models</h3>
     <div class="scroll" tabindex="0"><table class="opt"><thead><tr><th scope="col">Model</th><th scope="col">Job</th><th scope="col">Download</th><th scope="col">Context</th><th scope="col">Tool calls</th><th scope="col">Images</th></tr></thead><tbody>
@@ -286,9 +290,9 @@ footer{font-size:14px;color:var(--muted)}
 </tbody></table></div>
     <h3>What limits the choice</h3>
     <ul class="lim">
-      <li><b>Demo laptop:</b> Intel i7, 32 GB memory, so local models run on the processor. Speed is not tested yet; our target is 10 seconds or less per chat turn.</li>
+      <li><b>Demo laptop:</b> Intel i7, 32 GB memory, so local models run on the processor. First test with <code>qwen3.5:2b</code>: 45–71 seconds per AI answer; our target is 10 seconds or less. The selected <code>qwen3.5:4b</code> is not tested yet.</li>
       <li><b>No free EU API found yet.</b> Groq's free plan allows about 100 requests a day per model, and one chat turn needs 2–4. Groq keeps customer data in the US, so we use it with fictional data only.</li>
-      <li><b>No free EU hosting confirmed yet</b> for the always-on cloud version.</li>
+      <li><b>No EU hosting needed for the capstone:</b> the demo runs on our computer.</li>
     </ul>
   </div>
 </section>
@@ -317,10 +321,10 @@ footer{font-size:14px;color:var(--muted)}
 {
 const R = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SEGS = [
-  {n:1,name:'App and hosting',role:'Dining room + kitchen',dec:'Prototype v2 HTML as a thin web app; one FastAPI backend runs all logic. Same containers on a laptop (fully local) or in an EU cloud.',go:'#big-picture'},
+  {n:1,name:'App and hosting',role:'Dining room + kitchen',dec:'Prototype v2 HTML as a thin web app; one FastAPI backend runs all logic. Capstone: on our computer, in a phone preview. Later: a real phone connected to our own local server.',go:'#big-picture'},
   {n:2,name:'AI pipeline',role:'How an order is handled',dec:'Routed RAG: safety check → LLM router → guideline search with a "no source found" threshold → output check. Every health claim is cited.',go:'#rag'},
   {n:3,name:'Tools and MCP',role:'Kitchen assistants',dec:'Plan tools on an MCP server; the LLM calls them in an agent loop of at most 5 checked calls.',go:'#mcp'},
-  {n:4,name:'Models',role:'The cook',dec:'Local open-weight model first (Ollama), EU API as fallback, one switch: AI_MODE = local | api. Embeddings and vector index: requirements set, product open.',wait:true,go:'#models'},
+  {n:4,name:'Models',role:'The cook',dec:'Local LLM (Ollama) plus the Groq API for the demo, one switch: AI_MODE = local | api. Later: EU-only services. First models selected, final choice after SB-035.',wait:true,go:'#models'},
   {n:5,name:'Data and memory',role:'Pantry and notebook',dec:'Postgres in both setups. Memory = recent chat + visible profile and preferences. Safety stops and dish scans are never stored; traces hold no message text.'},
   {n:6,name:'Safety',role:'Head chef',dec:'Layered, in code: keyword rules + LLM safety label (stop if either fires) + output and plan checks.',go:'#safety'},
   {n:7,name:'Dish scan',role:'Tasting a plate',dec:'Vision model names the dish, Lena confirms, code computes plenty / some / a little. No grams, nothing saved.',go:'#scan'}
@@ -385,18 +389,18 @@ const FLOWS = {
    {name:'"Swap my dinner, no salmon"',p:[['msg','Lena: "I don\'t like salmon, swap my dinner"'],['llm','The model calls swap_meal(today, dinner)'],['chk','Allowed tool, valid arguments: call 1 of max 5'],['mcp','Next-best recipe: walnut pesto pasta'],['rules','Blocked: tree nuts (Lena\'s allergy)'],['llm','The model sees "blocked: nuts" and calls swap_meal again'],['chk','Call 2 of max 5'],['mcp','Next option: lentil bowl'],['rules','Passes all plan rules and is saved'],['llm','Done: no further call needed'],['rag','Retrieves why the new dish fits, with a source'],['ans','New dinner and the reason, logged in the change log']]},
    {name:'"I have sugar cravings"',p:[['msg','Lena: "I have sugar cravings"'],['llm','The model calls adapt_meal(breakfast, more_protein)'],['chk','Allowed tool and adjustment: call 1 of max 5'],['mcp','Adds protein to tomorrow\'s breakfast'],['rules','Calorie floor and allergy OK'],['llm','Done'],['rag','Retrieves why protein helps with cravings, with a source'],['ans','Changed breakfast and the reason, logged']]}
   ]},
- sw:{vb:[1000,300],aria:'One config switch, AI_MODE, sends the prompt either to a local open-weight model on the laptop or to an EU API model; the answer format is the same.',
+ sw:{vb:[1000,300],aria:'One config switch, AI_MODE, sends the prompt either to a local open-weight model on the laptop or to the Groq API for the demo; the answer format is the same.',
   nodes:{
    app:{x:105,y:150,w:180,t:['① Backend','same code everywhere'],s:1},
    sw:{x:335,y:150,w:150,t:['AI_MODE','one config line'],s:4,k:'gate'},
    ol:{x:615,y:72,w:270,t:['Local open-weight model','Ollama · stays on the laptop'],s:4,pend:1},
-   eu:{x:615,y:228,w:270,t:['EU API model','fallback · no training on inputs'],s:4,pend:1},
+   eu:{x:615,y:228,w:270,t:['Groq API (US)','demo · fictional data only'],s:4,pend:1},
    out:{x:895,y:150,w:150,t:['Same answer','format'],k:'end'}
   },
   edges:[['app','sw','prompt'],['sw','ol','local'],['sw','eu','api'],['ol','out'],['eu','out']],
   runs:[
-   {name:'AI_MODE = local',p:[['app','The backend builds the prompt'],['sw','AI_MODE = local'],['ol','Runs on the laptop: nothing leaves the machine'],['out','The app gets the same answer format']]},
-   {name:'AI_MODE = api',p:[['app','The backend builds the prompt'],['sw','AI_MODE = api'],['eu','EU provider, fictional data only; used if local is too weak or slow'],['out','The app gets the same answer format']]}
+   {name:'AI_MODE = local',p:[['app','The backend builds the prompt'],['sw','AI_MODE = local'],['ol','The answer is written on our computer'],['out','The app gets the same answer format']]},
+   {name:'AI_MODE = api',p:[['app','The backend builds the prompt'],['sw','AI_MODE = api'],['eu','Groq, a US service: for the demo, with fictional data only'],['out','The app gets the same answer format']]}
   ]},
  safe:{vb:[1000,380],aria:'Safety gates: a message passes keyword rules, then an LLM safety label, then RAG and tools, then output and plan checks; either of the first two gates can stop the conversation, and a failed output check gives a safe fallback.',
   nodes:{

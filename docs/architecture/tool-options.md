@@ -32,9 +32,9 @@ The number in each name is the approximate parameter count in billions (`4b` = 4
 | `bge-m3` | 567M | 1,024 | 8K tokens | Multilingual |
 
 ## What limits the choice
-- **Demo laptop:** Intel i7, 32 GB memory, so local models run on the processor. Speed is **not tested yet**; our target is 10 seconds or less per chat turn.
+- **Demo laptop:** Intel i7, 32 GB memory, so local models run on the processor. First test with `qwen3.5:2b`: **45–71 seconds** per AI answer; our target is 10 seconds or less. The selected `qwen3.5:4b` is not tested yet.
 - **No free EU API found yet.** Groq's free plan allows about 100 requests a day per model, and one chat turn needs 2–4. Groq keeps customer data in the US, so we use it with fictional data only.
-- **No free EU hosting confirmed yet** for the always-on cloud version.
+- **No EU hosting needed for the capstone:** the demo runs on our computer ([decision](01-app-and-hosting.md)).
 
 ## Left out
 - **Mistral API:** fits (EU endpoint), but we could only confirm paid prices.

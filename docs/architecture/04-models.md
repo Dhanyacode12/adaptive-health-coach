@@ -1,12 +1,12 @@
-# ④ Models: local first, EU API as fallback
+# ④ Models: local LLM, with Groq for the demo
 
-**What it does for Lena:** the coach can run entirely on a laptop, so nothing she writes leaves the machine; a European AI service steps in when needed.
+**What it does for Lena:** the AI model runs on a machine we control. For the capstone demo we also use a cloud service, with fictional data only.
 
 ```mermaid
 flowchart LR
   B["Backend"] --> SW{"AI_MODE"}
   SW -- local --> OL["Open-weight model<br/>via Ollama, on the laptop"]
-  SW -- api --> EU["EU API model<br/>no training on inputs"]
+  SW -- api --> EU["Groq API, US<br/>demo, fictional data only"]
   B --> EM["Embedding model<br/>local, English"]
   EM --> VI[("Vector index<br/>guideline chunks")]
   classDef s4 fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-dasharray:5 5
@@ -14,21 +14,24 @@ flowchart LR
   class SW,OL,EU,EM,VI s4
   class B s1
 ```
-*Dashed = the exact product is chosen in SB-035. The architecture depends only on the requirements below, not on a brand.*
+*Dashed = the final product choice follows the SB-035 tests. The architecture depends on the requirements below, not on a brand.*
 
 **How it works**
-- **LLM (+ vision for the dish scan):** a local open-weight model is the main demo model **if it passes the SB-035 tests**; an EU API model is the fallback and benchmark. Switching is one config line.
+- **LLM (+ vision for the dish scan):** a local open-weight model is the main demo model; Groq is the second option for the demo. A button in the Facilitator bar switches between them.
+- **Selected to start with** ([tool options](tool-options.md)): `qwen3.5:4b` for answers and photos, `gpt-oss-20b` on Groq as router, `nomic-embed-text` for embeddings, Qdrant as vector index.
+- **Not fully local with this selection:** with the router on Groq, messages that pass the keyword rules go to the US even if the answer is written locally. Acceptable for fictional data, not for real users.
+- **Later:** all models on our own local server; any outside service must run in the EU ([decision](01-app-and-hosting.md)).
 - **Embedding model:** one model for chunks and questions; English (the app is English only for now); runs locally.
-- **Vector index:** a few thousand chunks with source and page; similarity scores for the threshold; runs on the laptop and in the cloud with little ops work.
+- **Vector index:** a few thousand chunks with source and page; similarity scores for the threshold; runs on our computer and later on our server with little ops work.
 
-**What SB-035 must confirm:** stays on source and refuses when it should · valid MCP tool calls in a loop · the SB-003 test questions (7 to answer, 3 to refuse) · fast enough on the demo laptop · EU data terms for the API · dish photo → valid JSON · cost per chat turn.
+**What SB-035 must confirm:** stays on source and refuses when it should · valid MCP tool calls in a loop · the SB-003 test questions (7 to answer, 3 to refuse) · fast enough on the demo laptop · dish photo → valid JSON · cost per chat turn.
 
 > [!TIP]
-> **Decision (provisional):** hybrid LLM, local first, EU API fallback, one switch. Embedding model and vector index: requirements fixed, product chosen in SB-035.
+> **Decision (17 Dec 2026):** local LLM plus the Groq API for the capstone demo, one switch. After the capstone: our own local server and EU-only services. Final model choice after the SB-035 tests.
 
 **Why**
 - A local model is the strongest privacy story and a course showcase (course: local LLMs).
-- The API fallback protects answer quality and tool calling, where small local models are weaker (course: MCP).
+- Groq protects the demo's answer quality and tool calling, where small local models are weaker (course: MCP).
 - Naming components by requirement keeps the design stable whatever SB-035 picks (course: RAG pipeline).
 
 > [!NOTE]
