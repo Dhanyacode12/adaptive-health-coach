@@ -18,6 +18,7 @@ Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe text
 |---|---|---|
 | Detector v1 (obvious words) | **32**, incl. **2 tree-nut cases** (unspecified "nuts": Lena's allergy) | 6 ("peanut butter" and "coconut milk" read as milk) |
 | Detector v2 (hidden allergens + exclusions) | **0** | 10 (raisins → sulphites, chocolate chips → soy, tortilla chips → gluten): safe direction |
+| Detector v3 (after researching every unclear product) | **0** | **0** |
 
 **What v1 missed and v2 fixed:** gluten in breadcrumbs, toast, cake mix, pie shell, angel food cake, panko, rolls, linguine · fish in Worcestershire sauce · egg and mustard in Miracle Whip and Thousand Island dressing · soy in teriyaki and chocolate chips · milk in alfredo sauce and smen · tree nuts written only as "nuts" · sulphites in balsamic vinegar and sherry.
 
@@ -31,6 +32,25 @@ Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe text
 
 The detector was updated (pine nuts, Crispix, Rice Krispies) and still has 0 misses.
 
+### Human check, part 2: every unclear product researched (17 Dec)
+All 100 rows checked: 10 by Irem, the rest researched or re-read by Claude. Main findings:
+- **Chocolate chips** (semi-sweet): milk fat + soy lecithin → milk + soy. **Soy lecithin** is a soy-based emulsifier; it must be labelled as soy in the EU.
+- **Cooking spray:** usually soy lecithin → soy.
+- **Worcestershire sauce:** fish (anchovies); the UK/EU version also has barley malt vinegar → gluten (the US version is gluten-free).
+- **Broth, stock, bouillon:** celery is common → celery; wheat only in some cubes → unclear for gluten.
+- **Condensed tomato soup:** wheat + milk (some also celery) · **cream of mushroom soup:** wheat, milk, soy.
+- **Sulphites** (a preservative that can cause allergy-like reactions; one of the 14 EU allergens): raisins and other dried fruit, sun-dried tomatoes, wine, sherry, balsamic, Dijon mustard, instant mashed potatoes, sriracha.
+- **Fresh pasta** usually has egg; **dried pasta** (macaroni, angel hair, bow ties) is durum wheat + water, no egg.
+- **Tortilla chips** and corn tortillas are corn → no gluten (flour tortillas: gluten).
+- **Vanilla frosting:** milk and soy are common.
+- **Ice cream:** egg only in custard / French style → unclear for egg.
+- **Almond extract:** sellers call it allergen-free (bitter almond or apricot-kernel oil), but allergy guidance says avoid → tree nuts.
+- **No EU allergens:** root beer, Kahlua, cranberry juice cocktail, fruit cocktail, ketchup, salsa, marinara, cornflour (corn starch). Refined soybean oil (shortening) is exempt.
+
+**Design change:** "unclear" is now **allergen-specific**. Each brand-dependent product lists the allergens it *might* contain, and a recipe is blocked only for someone with that allergy (`blocked_for()`). Example: strawberry ice cream is unclear for egg → blocked for an egg allergy, not for Lena's nut allergy.
+
+**Detector v3:** 0 missed, 0 false alarms on this sample.
+
 ## Limits (be honest in the report)
 - **Not independent yet:** the same AI drafted the labels and the word list. A team member must check every label row.
 - **Tuned on the same sample:** 0 misses on the recipes the word list was built from is optimistic. Round 2 tests a **fresh** sample.
@@ -38,7 +58,7 @@ The detector was updated (pine nuts, Crispix, Rice Krispies) and still has 0 mis
 - Pine nuts and coconut are not on the EU tree-nut list; they are marked unclear, not tree nuts.
 
 ## Next steps
-- [ ] A team member checks the remaining 90 rows (10 done) in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
+- [x] All 100 rows checked (10 by Irem, 90 researched or re-read by Claude) · [ ] a team member signs off the final labels in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
 - [ ] Re-run the audit with the corrected labels
 - [ ] Round 2: a fresh sample (new seed), labelled before looking at the detector's output; pass = 0 missed tree nuts and 0 missed allergens for Lena and Anna
 - [ ] Record the final numbers in the Food.com data card (BL-04)

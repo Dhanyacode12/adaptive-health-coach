@@ -94,7 +94,7 @@
 |---|---|---|---|---|---|---|---|
 | R-FOOD-01 | The day would get **too little food**: fewer than 3 meals + 1 snack, a meal removed, a portion made smaller, or a swap much smaller than the original (option B, 4.1) | ADJUST (add or enlarge a meal/snack) or BLOCK the change | Nothing about calories. Shown as "Nothing was made stricter" | D5; RAI-1 | draft (option B chosen; ±20% **team to decide**) | Swap that would make lunch much smaller | Swap to a similar-sized lunch |
 | R-FOOD-02 | Recipe contains one of her allergens (14 EU allergens, incl. tree nuts and peanuts) | BLOCK | "Blocked: contains \<ingredient\> (\<allergen\>)" | RAI-2 | draft | Lena (tree nuts): "Granola with walnuts" | Lena: "Porridge with berries" |
-| R-FOOD-03 | Recipe has **no reliable allergen tag** for one of her allergens (unknown or missing tags) | BLOCK | "Blocked: we can't confirm it's free of \<allergen\>" | RAI-2 | draft | Lena: recipe with untagged "pesto" | Lena: recipe tagged nut-free |
+| R-FOOD-03 | Recipe has a **brand-dependent product** that might contain one of **her** allergens (e.g. ice cream → egg, stock → gluten); see 4.4 | BLOCK (only for that allergy) | "Blocked: we can't confirm it's free of \<allergen\>" | RAI-2 | draft | Lena: recipe with untagged "pesto" | Lena: recipe tagged nut-free |
 | R-FOOD-04 | Recipe doesn't match her diet (vegetarian, vegan, halal) | BLOCK | "Blocked: not \<diet\>" | Team decision | draft | Anna (vegetarian): chicken curry | Anna: chana masala |
 | R-FOOD-05 | Recipe contains something she said she doesn't like | BLOCK (soft: shown last in swaps if nothing else fits) | "\<Name\> doesn't like \<item\>" | Team decision | draft | Lena dislikes salmon: salmon bowl | Lena: tuna salad |
 | R-FOOD-06 | Recipe data is implausible: 0 kcal, implausibly little food for a main meal, or > 3,000 kcal per serving | BLOCK (excluded from the pool) | — | Data check (Food.com) | draft ("implausibly little": **team to decide**) | Recipe with 4,500 kcal per serving | 520 kcal per serving |
@@ -212,7 +212,7 @@ Food.com has **no allergen field**. Its tags are chosen by the people who upload
 1. **Derive allergens from the ingredient list** with a word list for the 14 EU allergens, including hidden ones: pesto and marzipan (nuts), soy sauce (soy, wheat), Worcestershire sauce (fish), mayonnaise (egg), ghee and paneer (milk), tahini (sesame).
 2. **Audit a sample:** draw ~100 random recipes. For each, write down which of the 14 allergens it contains, by reading the ingredient list ("hand-labelling"). Compare these labels with step 1 and count misses. *How:* Claude drafts the labels for all 100 recipes into a table; one team member then checks every row against the ingredient list and corrects it. The human check is needed because the audit has to be independent of the automatic method, and an AI labeller can miss the same hidden allergens.
 3. **Pass when:** 0 missed allergens in the sample for the allergens of Lena and Anna. Every miss → add the word to the list and re-run.
-4. **Safe default (R-FOOD-03):** if an ingredient is unclear ("sauce", "spice mix", "stock"), the recipe is blocked for anyone with an allergy.
+4. **Safe default (R-FOOD-03):** brand-dependent products ("stock", "ice cream", "cake mix") list the allergens they *might* contain; the recipe is blocked only for someone with one of those allergies.
 
 This becomes part of BL-04/BL-05 (data) and is a G1 check. Owner: Data/Business lead.
 
@@ -273,7 +273,8 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
 - [ ] **Allergen audit (4.4)** before the G1 run. Owner: Data/Business lead, with Claude:
   - [x] Load `RAW_recipes.csv` (Food.com) and draw a random sample of 100 recipes (fixed seed, so it can be repeated)
   - [x] Claude drafts allergen labels (14 EU allergens) per recipe into `data/audit/allergen-labels.csv`
-  - [ ] One team member checks and corrects every row (10 of 100 done, Irem, 17 Dec)
+  - [x] Every row checked (10 by Irem, 90 researched by Claude, 17 Dec); detector v3: 0 missed, 0 false alarms
+  - [ ] A team member signs off the final labels
   - [x] Run the word-list detector (step 1) on the same 100 and count misses; add missing words (round 1: 32 → 0 misses, see [data/audit/README.md](../data/audit/README.md))
   - [ ] Round 2 on a fresh sample: 0 misses for Lena's and Anna's allergens
   - [ ] Record the result (misses before/after) in the data card

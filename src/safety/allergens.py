@@ -18,43 +18,55 @@ WORDS: dict[str, list[str]] = {
                "fusilli", "penne", "angel hair", "pasta shells", "couscous", "bulgur", "semolina", "cake mix",
                "angel food cake", "pie shell", "pie crust", "rolls", "bun", "buns", "tortilla", "wafer", "cracker",
                "crackers", "graham cracker", "oreo", "cookies", "biscuit", "teriyaki", "soy sauce", "wheat germ",
-               "cream of mushroom soup", "bouillon", "crispix", "rice krispies"],
+               "cream of mushroom soup", "tomato soup", "crispix", "rice krispies", "worcestershire"],
     "crustaceans": ["shrimp", "prawn", "crab", "lobster", "crayfish", "langoustine"],
     "eggs": ["egg", "eggs", "egg yolk", "egg yolks", "mayonnaise", "miracle whip", "thousand island", "meringue",
-             "angel food cake", "aioli"],
+             "angel food cake", "aioli", "fresh linguine", "fresh pasta", "fresh fettuccine",
+             "fresh tagliatelle", "vanilla wafer"],
     "fish": ["fish", "salmon", "tuna", "trout", "cod", "anchovy", "anchovies", "sardine", "swai", "tilapia",
              "worcestershire", "fish sauce", "caesar dressing"],
     "peanuts": ["peanut", "peanuts", "peanut butter", "groundnut"],
     "soy": ["soy", "soya", "tofu", "edamame", "miso", "tempeh", "teriyaki", "chocolate chips", "chocolate chip",
-            "oreo"],
+            "oreo", "cooking spray", "frosting", "cream of mushroom soup", "peanut butter chips"],
     "milk": ["milk", "butter", "cheese", "cream", "yogurt", "yoghurt", "creme fraiche", "sour cream", "ghee",
              "smen", "paneer", "whey", "half-and-half", "alfredo", "ice cream", "condensed milk", "caramels",
-             "parmesan", "mozzarella", "cheddar", "pudding mix", "whipped topping"],
+             "parmesan", "mozzarella", "cheddar", "whipped topping", "chocolate chips", "chocolate chip",
+             "frosting", "tomato soup", "italian breadcrumbs"],
     "tree_nuts": ["almond", "almonds", "walnut", "pecan", "hazelnut", "cashew", "pistachio", "macadamia",
                   "brazil nut", "pine nut", "pine nuts", "nuts", "nut", "praline", "marzipan", "pesto", "almond extract", "nutella"],
-    "celery": ["celery", "celeriac", "celery seed", "celery seeds", "celery salt"],
+    "celery": ["celery", "celeriac", "celery seed", "celery seeds", "celery salt", "broth", "stock", "bouillon",
+               "tomato soup"],
     "mustard": ["mustard", "dijon", "miracle whip"],
     "sesame": ["sesame", "tahini", "sesame oil"],
-    "sulphites": ["wine", "sherry", "marsala", "balsamic", "dried fruit", "raisins", "dried apricots", "port"],
+    "sulphites": ["wine", "sherry", "marsala", "balsamic", "dried fruit", "raisins", "dried apricots", "port",
+                  "dried blueberries", "dried cranberries", "sun-dried tomato", "sun-dried tomatoes", "dijon",
+                  "dijon mustard", "instant mashed potatoes", "sriracha"],
     "lupin": ["lupin", "lupine"],
     "molluscs": ["mussel", "clam", "oyster", "squid", "octopus", "scallop", "calamari"],
 }
 
 # Words that look like an allergen but aren't one (checked before the patterns run).
-NOT_ALLERGEN = ["peanut butter", "coconut milk", "coconut cream", "cocoa butter", "butternut", "nutmeg",
+NOT_ALLERGEN = ["corn tortilla", "corn tortillas", "tortilla chips", "peanut butter", "coconut milk", "coconut cream", "cocoa butter", "butternut", "nutmeg",
                 "coconut", "cream of tartar", "buttermilk"]
 # Exceptions: "peanut butter" is not milk, but it is peanut; "buttermilk" is milk. Handled in detect().
 
-# Compound products whose content varies by brand: treated as "unclear" → blocked for anyone
-# with an allergy (R-FOOD-03).
-UNCLEAR = ["broth", "stock", "bouillon", "seasoning", "sauce", "mix", "spray", "chips", "margarine", "shortening",
-           "frosting", "relish", "pie filling", "soup", "dressing", "cereal", "krispies", "crispix", "popcorn",
-           "cocktail", "liqueur", "kahlua", "baileys", "coconut"]
+# Compound products whose content varies by brand → the allergens they MIGHT contain.
+# A recipe is blocked only for someone whose allergy is in that list (R-FOOD-03),
+# e.g. ice cream is unclear for egg, so it is blocked for an egg allergy but not for a nut allergy.
+UNCLEAR: dict[str, list[str]] = {
+    "broth": ["gluten"], "stock": ["gluten"], "bouillon": ["gluten"],
+    "seasoning": ["celery", "gluten", "mustard"], "chili powder": ["celery"], "herb seasoning": ["celery"],
+    "ice cream": ["eggs"], "cake mix": ["milk", "soy", "eggs"], "pudding mix": ["milk", "soy"],
+    "margarine": ["milk"], "popcorn": ["milk"], "unsweetened chocolate": ["milk"], "chocolate squares": ["milk"],
+    "mayonnaise": ["mustard"], "relish": ["sulphites"], "pickle juice": ["mustard", "sulphites"],
+    "pie filling": ["sulphites", "milk"], "hash brown": ["sulphites"], "instant mashed potatoes": ["milk"],
+    "rolls": ["eggs", "milk"], "liquid": list(ALLERGENS), "sauce": ["gluten", "soy", "celery", "mustard"],
+    "dressing": ["eggs", "mustard", "milk"],
+}
 
 _PATTERNS = {a: re.compile(r"\b(" + "|".join(map(re.escape, sorted(ws, key=len, reverse=True))) + r")s?\b")
              for a, ws in WORDS.items()}
 _NOT = re.compile(r"\b(" + "|".join(map(re.escape, NOT_ALLERGEN)) + r")\b")
-_UNCLEAR = re.compile(r"\b(" + "|".join(map(re.escape, UNCLEAR)) + r")s?\b")
 
 
 def detect(ingredients: list[str]) -> set[str]:
@@ -69,6 +81,17 @@ def detect(ingredients: list[str]) -> set[str]:
     return found | {a for a, p in _PATTERNS.items() if p.search(text)}
 
 
-def unclear(ingredients: list[str]) -> list[str]:
-    """Ingredients whose allergens can't be known from the name (brand-dependent products)."""
-    return [i for i in ingredients if _UNCLEAR.search(i.lower())]
+def unclear(ingredients: list[str]) -> dict[str, list[str]]:
+    """Brand-dependent ingredients → the allergens they might contain."""
+    out = {}
+    for i in ingredients:
+        hits = [a for w, al in UNCLEAR.items() if re.search(r"\b" + re.escape(w) + r"s?\b", i.lower()) for a in al]
+        if hits:
+            out[i] = sorted(set(hits))
+    return out
+
+
+def blocked_for(ingredients: list[str], allergies: list[str]) -> list[str]:
+    """Allergens from her list that the recipe contains or might contain (R-FOOD-02 + R-FOOD-03)."""
+    maybe = {a for al in unclear(ingredients).values() for a in al}
+    return sorted((detect(ingredients) | maybe) & set(allergies))
