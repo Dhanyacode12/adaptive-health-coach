@@ -21,9 +21,9 @@ class _Tags:
 
 @pytest.fixture(autouse=True)
 def start_in_cloud():
-    llm._mode = "api"
+    llm._mode, llm._models = "api", llm._start_models()
     yield
-    llm._mode = "api"
+    llm._mode, llm._models = "api", llm._start_models()
 
 
 def _ollama_has(monkeypatch, *names):
@@ -58,6 +58,38 @@ def test_ollama_not_running_keeps_the_cloud(monkeypatch):
     r = c.post("/api/ai-mode", json={"mode": "local"})
     assert r.status_code == 409 and "Ollama is not running" in r.json()["detail"]
     assert llm.get_mode() == "api"
+
+
+def _option(ai, mode):
+    return next(o for o in ai["options"] if o["mode"] == mode)
+
+
+def test_pick_another_cloud_model():
+    ai = c.post("/api/ai-mode", json={"mode": "api", "answers": "qwen/qwen3.8-27b"}).json()
+    assert _option(ai, "api")["answers"] == "qwen/qwen3.8-27b"
+    assert llm.chat_model().runnable.model_name == "qwen/qwen3.8-27b"
+    assert llm.chat_model(role="router").runnable.model_name == config.GROQ_ROUTER_MODEL  # routing stays as it was
+
+
+def test_pick_local_models_for_answers_and_photos(monkeypatch):
+    _ollama_has(monkeypatch, "qwen3.5:4b", "ministral-3:8b")
+    ai = c.post("/api/ai-mode", json={"mode": "local", "answers": "qwen3.5:4b", "photos": "ministral-3:8b"}).json()
+    assert (llm.chat_model().model, llm.chat_model(role="router").model, llm.vision_model().model) == ("qwen3.5:4b", "qwen3.5:4b", "ministral-3:8b")
+    assert {m["name"] for m in _option(ai, "local")["choices"]["answers"] if m["ready"]} == {"qwen3.5:4b", "ministral-3:8b"}
+    assert _option(ai, "api")["answers"] == config.GROQ_MODEL  # the other mode keeps its models
+
+
+def test_model_that_is_not_installed_changes_nothing(monkeypatch):
+    _ollama_has(monkeypatch, config.LOCAL_MODEL, config.LOCAL_VISION_MODEL)
+    r = c.post("/api/ai-mode", json={"mode": "local", "answers": "qwen3.5:9b"})
+    assert r.status_code == 409 and "ollama pull qwen3.5:9b" in r.json()["detail"]
+    assert llm.get_mode() == "api" and llm._models == llm._start_models()
+
+
+def test_only_listed_models_are_accepted():
+    assert c.post("/api/ai-mode", json={"mode": "api", "answers": "whisper-large-v3"}).status_code == 422
+    assert c.post("/api/ai-mode", json={"mode": "local", "photos": "gpt-oss:20b"}).status_code == 422  # can't read images
+    assert llm._models == llm._start_models()
 
 
 def test_local_mode_never_creates_a_cloud_model(monkeypatch):

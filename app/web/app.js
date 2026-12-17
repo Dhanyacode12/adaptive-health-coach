@@ -66,11 +66,11 @@ class Component extends DCLogic {
     this.turn(text.trim(), api('/api/chat', { json: { persona: this.state.persona, text: text.trim() } }));
   }
 
-  // Facilitator switch: cloud or local model, for the whole app
-  setAi(mode) {
+  // Facilitator switch for the whole app: cloud or local, and optionally another model ({answers} or {photos})
+  setAi(mode, models) {
     var self = this;
     this.setState({ aiBusy: true, aiNote: '' });
-    api('/api/ai-mode', { json: { mode: mode } }).then(function (ai) {
+    api('/api/ai-mode', { json: Object.assign({ mode: mode }, models) }).then(function (ai) {
       self.setState({ aiBusy: false, s: Object.assign({}, self.state.s, { ai: ai }) });
     }).catch(function (e) {
       var note = e.message; try { note = JSON.parse(e.message.replace(/^\d+ /, '')).detail || note; } catch (x) { /* keep the raw text */ }
@@ -221,7 +221,13 @@ class Component extends DCLogic {
     var today = new Date().getDay(); // 0 = Sunday
     var done = today === 0 ? 7 : today;
     var allergy = p.allergies.length ? 'Allergy: ' + p.allergies.join(', ') : 'No allergy' + (p.assumptions.indexOf('no allergy') >= 0 ? ' (assumption)' : '');
+    var aiPick = function (label, job) {
+      return { label: label, value: ai[job], busy: aiLocked,
+        options: ai.choices[job].map(function (m) { return { value: m.name, label: short(m.name) + (m.ready ? '' : ' (not installed)') }; }),
+        pick: function (e) { var c = {}; c[job] = e.target.value; self.setAi(ai.mode, c); } };
+    };
     return {
+      aiPicks: [aiPick('Answers', 'answers'), aiPick('Photos', 'photos')],
       tabs: tabs, name: p.name, age: p.age, initial: p.name.charAt(0), budget: p.budget,
       modelLine: aiLine + (s.index_ready ? '' : ' · guideline index missing'), aiNote: st.aiNote, hasAiNote: !!st.aiNote,
       aiBtns: s.ai.options.map(function (o) {

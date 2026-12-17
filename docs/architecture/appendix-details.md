@@ -32,7 +32,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | 6 | Cycle tracker | Period start, flow, symptoms, calendar, cycle lengths | Logs (special-category data); rule-defined adaptations; red-flag rules | Must (F8) | ⑤, ⑥ |
 | 7 | Weekly check-in + "How your plan changed" | 3 questions → adapted week; change list | Adaptation agent choosing from allowed adjustments; change log | Must (F9) | ③ |
 | 8 | Profile | Lena's conditions, food, allergy, budget, goals | Profile store; personas Lena and Anna | Must (F3) | ⑤ |
-| 9 | Dish scan | Example result with levels (plenty / some / a little) | Vision model → confirm → nutrient mapping → levels + one tip; nothing saved | Must in this plan (F18, decided 15 Dec) | ⑦ |
+| 9 | Dish scan | Example result with levels (plenty / some / a little) | Vision model → confirm → agent loop with tool calls (nutrients, levels) → one tip; nothing saved | Must in this plan (F18, decided 15 Dec) | ⑦ |
 | 10 | Activity | Today's workout, log, 7-day minutes | Activity log; workout catalogue (free-exercise-db, SB-002); adaptation rule | Should (F14) | ③, ⑤ |
 | 11 | Shopping list | Grouped items, checkboxes, budget | Items from the plan's ingredients; **budget needs price data (open, see [decisions needed](#decisions-needed-soon))** | Should (F11) | ⑤ |
 | 12 | Progress | Minutes, craving days, meals followed, changes | Computed from logs and check-ins (no food diary, D30) | Should | ⑤ |
@@ -49,7 +49,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | Embedding model | Turns chunks and questions into vectors; local, English | Text → vector | config | **Decision needed (SB-035)** |
 | Vector index | Stores guideline chunks with source, page, section | Vector → nearest chunks | config | **Decision needed (SB-035)** |
 | LLM + vision | Router + safety label, answers from chunks, agent tool calls, dish recognition | Prompt (+ photo) → JSON or text | via `AI_MODE` | **Decision needed (SB-035)** |
-| MCP server | Plan tools `swap_meal`, `adapt_meal`, `adapt_workout`; checks plan rules; writes plan changes | Checked tool call → new plan item or "blocked + reason" | `app/mcp/` | Assumed |
+| MCP server | Plan tools `swap_meal`, `adapt_meal`, `adapt_workout` (check plan rules, write plan changes); scan tools `get_nutrients`, `compute_levels` (read-only) | Checked tool call → new plan item, "blocked + reason", or nutrients / levels | `app/mcp/` | Assumed |
 | Recommender | Ranks recipes after the rule filter; baseline and improved versions | Profile + slot → ranked recipes + match score | `src/recommender/` | SB-019, SB-024 |
 | Postgres | Profiles, plans, logs, chat, safety events, traces; fictional data only | — | [mock-db/](mock-db/) | Assumed |
 
@@ -126,6 +126,13 @@ sequenceDiagram
 | `adapt_meal(day, slot, adjustment)` | Chat, check-in | One adjustment from a fixed list | e.g. `more_protein`, `more_fibre`, `bigger_snack`, `quicker_recipe` (final list: SB-011) |
 | `adapt_workout(day, level)` | Chat, activity "felt hard", cramps log | Gentler or back to standard | `gentler`, `standard` |
 
+**Dish scan tools** (read-only, same MCP server and loop; nothing saved)
+
+| Tool | Triggered by | What it does | Allowed values |
+|---|---|---|---|
+| `get_nutrients(food)` | Dish scan, after Lena confirms | Looks up a dish or ingredient in the nutrient data; returns a match or "not found" | Food name as text |
+| `compute_levels(foods)` | Dish scan, after the lookup | Code computes plenty / some / a little by composition | Only foods that `get_nutrients` found |
+
 ## Options considered
 
 | Segment | Options considered | Chosen | Why the others lost |
@@ -139,7 +146,7 @@ sequenceDiagram
 | ⑤ Database | Postgres · SQLite · document DB | Postgres | SQLite weak with parallel evaluation runs; data is relational |
 | ⑤ Memory | None · thread + structured · free-text long-term | Thread + structured | None breaks follow-ups; free text stores health facts nobody chose to save |
 | ⑥ Safety | Keyword rules · LLM classifier · layered | Layered | Rules miss paraphrases; classifier alone fails unsafe on errors |
-| ⑦ Dish scan | Vision LLM · food classifier · type only | Vision LLM + type fallback | Classifier misses German dishes, no ingredients; typing alone isn't a scan |
+| ⑦ Dish scan | Vision LLM · food classifier · type only; after that: fixed code steps · agent loop with tools | Vision LLM + type fallback; agent loop with tools (max 5) | Classifier misses German dishes, no ingredients; typing alone isn't a scan; fixed steps can't react when a food isn't found |
 
 ## Decision table
 
@@ -153,7 +160,7 @@ sequenceDiagram
 | 4c | Vector database | Embedded · pgvector · managed | **Decision needed (SB-035)**; requirements set | Small fixed corpus | — | ds-rag-pipeline-tim |
 | 5 | Data and memory | Postgres · SQLite · document DB; no / thread / free-text memory | Postgres in both setups; thread + structured memory | Same engine everywhere; memory visible and correctable | RAI review | aipm-ai-architecture-tim 02, 05; ds-mcp-tim |
 | 6 | Safety | Rules · classifier · layered | Layered: rules + LLM label in the router call; output and plan checks in code | Best route to 100% stop recall; failures end safe | G1; v2 stop cases | aipm-ai-architecture-tim 03 |
-| 7 | Dish scan | Vision LLM · food classifier · type only | Vision LLM via `AI_MODE` + type fallback; levels by composition; nothing saved | German dishes + ingredients; no portions | F18; v1 review | ds-ai-agent-tim; aipm-local-llm-tim |
+| 7 | Dish scan | Vision LLM · food classifier · type only | Vision LLM via `AI_MODE` + type fallback; agent loop with two read-only MCP tools, capped at 5; levels by composition, in code; nothing saved | German dishes + ingredients; no portions | F18; v1 review | ds-ai-agent-tim; aipm-local-llm-tim |
 
 ## Decisions needed soon
 
@@ -237,7 +244,7 @@ erDiagram
 | Plan changes, check-in | plan_item, plan_change, preference, checkin |
 | Today's meals, weekly plan | weekly_plan, plan_item (match score, why, citation), recipe, recipe_nutrient, workout |
 | Cycle tracker | cycle_log, symptom_log |
-| Dish scan | none (reads recipe, recipe_ingredient, recipe_nutrient) |
+| Dish scan | none (the scan tools read recipe, recipe_ingredient, recipe_nutrient) |
 | Activity, progress | activity_log, symptom_log, checkin, plan_change |
 | Shopping list | shopping_item, recipe_ingredient (prices: open) |
 | Demo controls, evaluation | persona.kind, weekly_plan.recommender_version, trace |
@@ -316,4 +323,5 @@ Exact course citations behind each segment's "Why".
 - The only option that recognises German dishes and gives ingredients, which F18 needs (v2: Käsespätzle example); a fixed food classifier (~100 classes) misses German food, and typing alone is not a scan.
 - Same `AI_MODE` switch as the chat; schema-checked JSON with an `unsure` option (ds-ai-agent-tim notebook 5; "validation errors are expected application states", aipm-local-llm-tim notebook 05). Vision is outside the course sources.
 - Levels by composition keep F18's "no portion estimates" (pre-MVP v1 review decisions); thresholds to confirm in SB-020.
-- Trade-off we accept: local vision may be weak and slow; worst case, the scan uses the API model even in local mode.
+- The agent loop lets the LLM react to "not found", e.g. with another name for the food. It picks the tools, code computes the levels, so a wrong model answer can't invent a level.
+- Trade-off we accept: each loop step is another LLM call, so the scan is slower than fixed code steps; local vision may be weak and slow; worst case, the scan uses the API model even in local mode.
