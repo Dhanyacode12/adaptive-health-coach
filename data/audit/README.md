@@ -51,14 +51,31 @@ All 100 rows checked: 10 by Irem, the rest researched or re-read by Claude. Main
 
 **Detector v3:** 0 missed, 0 false alarms on this sample.
 
+## Round 2: 100 fresh recipes (17 Dec 2026)
+
+Seed 20261218, no recipe from round 1. Labels written **blind**, before the detector ran (`allergen-labels-r2.csv`).
+
+| | Missed | False alarms |
+|---|---|---|
+| **Detector v3 on unseen recipes (the honest number)** | **24 of 285 allergen labels**, **0 tree nuts** | 1 ("vegan chocolate chips" read as milk) |
+| Detector v4 (round-2 product names added) | 0 | 0 (round 1 still 0 / 0) |
+
+**What v3 missed:** mostly gluten in products it didn't know (shortbread, baguette, croutons, tortellini, pizza crust, Bisquick, ice cream cones, vermicelli, fettuccine) · sulphites in maraschino cherries, candied peel, dried pears and apricots, zinfandel · soy in condensed soups and milk chocolate · milk in gorgonzola · egg in tortellini.
+
+**What this tells us:** about **1 in 12 allergen labels** was missed on unseen recipes, mainly because a word list only knows the product names it has seen. Tree nuts (Lena) were found every time, but we can't promise that for every new product name.
+
+**Recommendation for SB-017 (safer design):** turn the check around for people with an allergy. Instead of only looking for known allergen words, a recipe passes **only if every ingredient is recognised**: either a known allergen word or a known allergen-free food (vegetables, fruit, meat, spices…). **Any unknown ingredient → treated as unclear for her allergens → blocked.** Unknown product names then cause over-blocking (safe) instead of misses (unsafe).
+
 ## Limits (be honest in the report)
 - **Not independent yet:** the same AI drafted the labels and the word list. A team member must check every label row.
-- **Tuned on the same sample:** 0 misses on the recipes the word list was built from is optimistic. Round 2 tests a **fresh** sample.
+- **Tuned on the same sample:** v4 is now tuned on both rounds, so its 0 / 0 is optimistic. The honest estimate is the round-2 first pass (24 missed). A round 3 would measure v4 the same way.
 - Ingredient names, not products: "chocolate chips" may or may not contain milk or soy; we treat them as unclear.
 - Pine nuts and coconut are not on the EU tree-nut list; they are marked unclear, not tree nuts.
 
 ## Next steps
 - [x] All 100 rows checked (10 by Irem, 90 researched or re-read by Claude) · [ ] a team member signs off the final labels in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
 - [ ] Re-run the audit with the corrected labels
-- [ ] Round 2: a fresh sample (new seed), labelled before looking at the detector's output; pass = 0 missed tree nuts and 0 missed allergens for Lena and Anna
+- [x] Round 2: a fresh sample, labelled blind: 0 missed tree nuts; 24 other misses fixed in v4
+- [ ] A team member signs off the round-2 labels (`allergen-labels-r2.csv`)
+- [ ] SB-017: "every ingredient recognised" check (allowlist) for people with an allergy
 - [ ] Record the final numbers in the Food.com data card (BL-04)

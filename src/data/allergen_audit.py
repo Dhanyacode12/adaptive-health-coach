@@ -1,24 +1,27 @@
 """Allergen audit (safety-rules.md §4.4): compare reference labels with the word-list detector.
 
-    uv run python -m src.data.allergen_audit
+    uv run python -m src.data.allergen_audit        # round 1
+    uv run python -m src.data.allergen_audit 2      # round 2 (fresh recipes)
 
 Inputs:  data/processed/allergen_sample.csv (from allergen_sample.py)
          data/audit/allergen-labels.csv (reference labels: drafted by Claude, checked by a team member)
 Output:  printed misses per allergen + data/processed/allergen_audit_result.csv
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 from src.safety.allergens import ALLERGENS, detect
 
-SAMPLE = Path("data/processed/allergen_sample.csv")
-LABELS = Path("data/audit/allergen-labels.csv")
-OUT = Path("data/processed/allergen_audit_result.csv")
 
 
-def main() -> None:
+def main(rnd: int = 1) -> None:
+    sfx = "" if rnd == 1 else f"_r{rnd}"
+    SAMPLE = Path(f"data/processed/allergen_sample{sfx}.csv")
+    LABELS = Path(f"data/audit/allergen-labels{sfx.replace('_', '-')}.csv")
+    OUT = Path(f"data/processed/allergen_audit_result{sfx}.csv")
     s = pd.read_csv(SAMPLE)
     lab = pd.read_csv(LABELS, dtype={"unclear": str, "checked_by": str, "correction": str}).drop(columns=["name"])
     df = s.merge(lab, on="id")
@@ -44,4 +47,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

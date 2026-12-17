@@ -276,7 +276,9 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
   - [x] Every row checked (10 by Irem, 90 researched by Claude, 17 Dec); detector v3: 0 missed, 0 false alarms
   - [ ] A team member signs off the final labels
   - [x] Run the word-list detector (step 1) on the same 100 and count misses; add missing words (round 1: 32 → 0 misses, see [data/audit/README.md](../data/audit/README.md))
-  - [ ] Round 2 on a fresh sample: 0 misses for Lena's and Anna's allergens
+  - [x] Round 2 on a fresh sample (blind labels): 0 missed tree nuts; 24 other misses on unseen recipes → fixed in detector v4
+  - [ ] A team member signs off the round-2 labels
+  - [ ] SB-017: for people with an allergy, a recipe passes only if **every ingredient is recognised**; unknown ingredients → blocked (see [audit README](../data/audit/README.md#round-2-100-fresh-recipes-17-dec-2026))
   - [ ] Record the result (misses before/after) in the data card
 - [ ] Clinician: red-flag triggers and wording (A12, incl. 90 days vs. E62), the 2-week windows for fatigue, mood and gut symptoms, eating-screen instrument without weight questions (4.2), crisis, urgent and mood texts
 - [ ] SB-017: align the v3 code (calorie floor 1,500 → decided value; red flags as NOTICE, not STOP; "PCOS" → "PMOS" in texts; add the new rules and texts)

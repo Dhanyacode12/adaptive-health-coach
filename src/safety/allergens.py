@@ -11,6 +11,7 @@ ALLERGENS = ("gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk", 
              "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs")
 
 # Version 2 (after audit round 1): hidden allergens in compound products added.
+# Version 4 (after round 2 on fresh recipes): product names that round 2 revealed.
 # Pine nuts count as tree nuts (FDA list; proposed for the EU) to be safe. Coconut does not (EU and FDA).
 WORDS: dict[str, list[str]] = {
     "gluten": ["flour", "wheat", "barley", "rye", "oats", "oat", "spelt", "bread", "breadcrumb", "breadcrumbs",
@@ -18,20 +19,20 @@ WORDS: dict[str, list[str]] = {
                "fusilli", "penne", "angel hair", "pasta shells", "couscous", "bulgur", "semolina", "cake mix",
                "angel food cake", "pie shell", "pie crust", "rolls", "bun", "buns", "tortilla", "wafer", "cracker",
                "crackers", "graham cracker", "oreo", "cookies", "biscuit", "teriyaki", "soy sauce", "wheat germ",
-               "cream of mushroom soup", "tomato soup", "crispix", "rice krispies", "worcestershire"],
+               "cream of mushroom soup", "tomato soup", "crispix", "rice krispies", "worcestershire", "shortbread", "baguette", "crouton", "croutons", "ice cream cone", "ice cream cones", "bisquick", "vermicelli", "fettuccine", "tortellini", "ravioli", "lasagna", "orzo", "pizza crust", "pizza dough", "crepe", "crepes", "corn flake", "corn flakes", "pretzel", "pretzels", "puff pastry", "pastry", "phyllo", "croissant", "bagel", "pita", "naan", "stuffing", "dumpling", "dumplings", "udon", "soba", "seitan", "cream of chicken", "cheese soup", "muffin", "cake"],
     "crustaceans": ["shrimp", "prawn", "crab", "lobster", "crayfish", "langoustine"],
     "eggs": ["egg", "eggs", "egg yolk", "egg yolks", "mayonnaise", "miracle whip", "thousand island", "meringue",
              "angel food cake", "aioli", "fresh linguine", "fresh pasta", "fresh fettuccine",
-             "fresh tagliatelle", "vanilla wafer"],
+             "fresh tagliatelle", "vanilla wafer", "tortellini", "ravioli", "egg noodles", "crepe", "crepes", "egg beaters"],
     "fish": ["fish", "salmon", "tuna", "trout", "cod", "anchovy", "anchovies", "sardine", "swai", "tilapia",
              "worcestershire", "fish sauce", "caesar dressing"],
     "peanuts": ["peanut", "peanuts", "peanut butter", "groundnut"],
     "soy": ["soy", "soya", "tofu", "edamame", "miso", "tempeh", "teriyaki", "chocolate chips", "chocolate chip",
-            "oreo", "cooking spray", "frosting", "cream of mushroom soup", "peanut butter chips"],
+            "oreo", "cooking spray", "frosting", "cream of mushroom soup", "peanut butter chips", "milk chocolate", "white chocolate", "chocolate kiss", "chocolate kisses", "cream of chicken", "cheese soup", "cream of mushroom", "mushroom soup"],
     "milk": ["milk", "butter", "cheese", "cream", "yogurt", "yoghurt", "creme fraiche", "sour cream", "ghee",
              "smen", "paneer", "whey", "half-and-half", "alfredo", "ice cream", "condensed milk", "caramels",
              "parmesan", "mozzarella", "cheddar", "whipped topping", "chocolate chips", "chocolate chip",
-             "frosting", "tomato soup", "italian breadcrumbs"],
+             "frosting", "tomato soup", "italian breadcrumbs", "gorgonzola", "feta", "ricotta", "gruyere", "brie", "boursin", "mascarpone", "swiss cheese", "paneer", "panir", "cheez", "kefir", "milk chocolate", "white chocolate", "cream of chicken", "cheese soup", "tortellini", "crepe", "crepes"],
     "tree_nuts": ["almond", "almonds", "walnut", "pecan", "hazelnut", "cashew", "pistachio", "macadamia",
                   "brazil nut", "pine nut", "pine nuts", "nuts", "nut", "praline", "marzipan", "pesto", "almond extract", "nutella"],
     "celery": ["celery", "celeriac", "celery seed", "celery seeds", "celery salt", "broth", "stock", "bouillon",
@@ -40,7 +41,7 @@ WORDS: dict[str, list[str]] = {
     "sesame": ["sesame", "tahini", "sesame oil"],
     "sulphites": ["wine", "sherry", "marsala", "balsamic", "dried fruit", "raisins", "dried apricots", "port",
                   "dried blueberries", "dried cranberries", "sun-dried tomato", "sun-dried tomatoes", "dijon",
-                  "dijon mustard", "instant mashed potatoes", "sriracha"],
+                  "dijon mustard", "instant mashed potatoes", "sriracha", "maraschino", "maraschino cherries", "candied peel", "candied orange peel", "dried apricot", "dried pear", "dried pears", "zinfandel", "merlot", "cabernet", "chardonnay", "champagne", "prosecco", "vermouth", "sauerkraut"],
     "lupin": ["lupin", "lupine"],
     "molluscs": ["mussel", "clam", "oyster", "squid", "octopus", "scallop", "calamari"],
 }
@@ -77,6 +78,9 @@ def detect(ingredients: list[str]) -> set[str]:
         found.add("peanuts")
     if re.search(r"\bbuttermilk\b", text):
         found.add("milk")
+    if re.search(r"\bvegan chocolate chips?\b", text):  # soy lecithin, no milk
+        found.add("soy")
+        text = re.sub(r"\bvegan chocolate chips?\b", " ", text)
     text = _NOT.sub(" ", text)
     return found | {a for a, p in _PATTERNS.items() if p.search(text)}
 
