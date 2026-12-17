@@ -190,7 +190,7 @@ The agent picks only from rule-defined adjustments and shows "What changed and w
 
 ## Open points for the team
 
+- [TEAM TO DECIDE] BL-49 allergen swaps (#54): MVP or pilot? Does a "buy the nut-free version" tip let a recipe pass, or show it with a warning? Who reviews the swap table?
 - [TEAM TO FILL] Re-estimate the MVP in the first planning session (three-point, person-days) and replace the AI-proposed numbers.
 - [TEAM TO FILL] Confirm the 75% focus factor (45 pd committable) and the cut order.
 - [TEAM TO FILL] Assign names to the Data/Business lead and UX lead roles.
-- [TEAM TO DECIDE] BL-49 allergen swaps (#54): MVP or pilot? Does a "buy the nut-free version" tip let a recipe pass, or show it with a warning? Who reviews the swap table?
