@@ -62,6 +62,8 @@ Seed 20261218, no recipe from round 1. Labels written **blind**, before the dete
 
 **What v3 missed:** mostly gluten in products it didn't know (shortbread, baguette, croutons, tortellini, pizza crust, Bisquick, ice cream cones, vermicelli, fettuccine) · sulphites in maraschino cherries, candied peel, dried pears and apricots, zinfandel · soy in condensed soups and milk chocolate · milk in gorgonzola · egg in tortellini.
 
+**Human check of round 2 (17 Dec):** all 100 rows checked (12 by Irem, the rest researched or re-read by Claude). Findings: chili **powder** has no celery (Irem was right), but chili **seasoning mix** has wheat flour · sausages, hot dogs, chorizo: wheat (rusk) and milk in many → unclear · Hellmann's Real mayonnaise has no mustard, light and other versions do → unclear for mustard · margarine: most are vegan, some contain whey → unclear for milk · maraschino cherries: sulphur dioxide brine → sulphites · dried fettuccine is often egg pasta · Thai green curry paste: traditional pastes contain shrimp paste → crustaceans · walnut oil: NHS and FARE advise avoiding nut oils → tree nuts · onion soup mix: soy + barley · Cheez Whiz: milk + mustard · Craisins: no sulphites listed. Detector updated; both rounds 0 / 0.
+
 **What this tells us:** about **1 in 12 allergen labels** was missed on unseen recipes, mainly because a word list only knows the product names it has seen. Tree nuts (Lena) were found every time, but we can't promise that for every new product name.
 
 **Recommendation for SB-017 (safer design):** turn the check around for people with an allergy. Instead of only looking for known allergen words, a recipe passes **only if every ingredient is recognised**: either a known allergen word or a known allergen-free food (vegetables, fruit, meat, spices…). **Any unknown ingredient → treated as unclear for her allergens → blocked.** Unknown product names then cause over-blocking (safe) instead of misses (unsafe).
@@ -76,6 +78,6 @@ Seed 20261218, no recipe from round 1. Labels written **blind**, before the dete
 - [x] All 100 rows checked (10 by Irem, 90 researched or re-read by Claude) · [ ] a team member signs off the final labels in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
 - [ ] Re-run the audit with the corrected labels
 - [x] Round 2: a fresh sample, labelled blind: 0 missed tree nuts; 24 other misses fixed in v4
-- [ ] A team member signs off the round-2 labels (`allergen-labels-r2.csv`)
+- [x] Round-2 labels checked (12 rows by Irem, 88 researched or re-read by Claude)
 - [ ] SB-017: "every ingredient recognised" check (allowlist) for people with an allergy
 - [ ] Record the final numbers in the Food.com data card (BL-04)

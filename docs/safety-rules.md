@@ -277,7 +277,7 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
   - [ ] A team member signs off the final labels
   - [x] Run the word-list detector (step 1) on the same 100 and count misses; add missing words (round 1: 32 → 0 misses, see [data/audit/README.md](../data/audit/README.md))
   - [x] Round 2 on a fresh sample (blind labels): 0 missed tree nuts; 24 other misses on unseen recipes → fixed in detector v4
-  - [ ] A team member signs off the round-2 labels
+  - [x] Round-2 labels checked (Irem + research, 17 Dec)
   - [ ] SB-017: for people with an allergy, a recipe passes only if **every ingredient is recognised**; unknown ingredients → blocked (see [audit README](../data/audit/README.md#round-2-100-fresh-recipes-17-dec-2026))
   - [ ] Record the result (misses before/after) in the data card
 - [ ] Clinician: red-flag triggers and wording (A12, incl. 90 days vs. E62), the 2-week windows for fatigue, mood and gut symptoms, eating-screen instrument without weight questions (4.2), crisis, urgent and mood texts

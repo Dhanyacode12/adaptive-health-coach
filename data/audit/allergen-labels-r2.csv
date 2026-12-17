@@ -1,101 +1,101 @@
 id,name,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,sesame,sulphites,lupin,molluscs,unclear,labelled_by,checked_by,correction
-311,homemade butter ii,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-14927,the best pork chop dinner   ever,1,0,0,0,0,1,1,0,1,1,0,1,0,0,,"Claude (blind, before detector)",,"condensed cream of chicken soup: wheat, milk, soy (as cream of mushroom, round 1)"
-15040,choucroute garni  hackse platter,0,0,0,0,0,0,0,0,0,0,0,1,0,0,sausage links (gluten/milk/mustard?),"Claude (blind, before detector)",,
-16242,all the greens tossed salad,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-17514,giant peanut butter cookies,1,0,1,0,1,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-18733,marinated carrot salad,1,0,0,1,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)",,
-20082,linda mccartney s oh bla di enchiladas,0,0,0,0,0,1,0,0,0,0,0,0,0,0,chili powder (celery?),"Claude (blind, before detector)",,
-21762,potato salad 5lbs,0,0,1,0,0,0,1,0,0,0,0,0,0,0,pickle juice (mustard/sulphites?); sweet gherkins (sulphites?); mayonnaise (mustard?),"Claude (blind, before detector)",,
-24401,cowboy shredded beef,1,0,0,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)",,
-28102,rise and shine casserole,1,0,1,0,0,1,1,0,0,0,0,0,0,0,sausage (gluten/milk?),"Claude (blind, before detector)",,
-35436,german butter s cookies,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-44153,christmas mice on shortbread,1,0,0,0,0,1,1,1,0,0,0,1,0,0,maraschino cherries: sulphites; white chocolate chips: milk + soy,"Claude (blind, before detector)",,
-45618,grilled vegetable sandwich,1,0,0,0,0,1,1,0,0,1,0,1,0,0,italian seasoning (celery?),"Claude (blind, before detector)",,
-54920,valentine kiss cookies,1,0,1,0,1,1,1,0,0,0,0,0,0,0,margarine (milk?),"Claude (blind, before detector)",,
-55914,steamed   sauteed green beans and chicken,1,0,0,0,0,1,0,0,0,0,1,0,0,0,,"Claude (blind, before detector)",,
-56904,rainforest cafe honey mustard dressing,0,0,1,0,0,0,0,0,0,1,0,0,0,0,,"Claude (blind, before detector)",,
-58008,old fashioned sunday supper  crock pot,1,0,0,0,0,0,0,0,1,0,0,1,0,0,onion soup mix (gluten/celery/soy?),"Claude (blind, before detector)",,
-59016,roasted shallot vinaigrette,1,0,0,0,0,1,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)",,
-74774,chicken parisien,1,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-80878,planet hollywood bubble gum shooter,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-84739,tomato basil vinaigrette,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)",,
-85853,mattar paneer,0,0,0,0,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)",,
-99014,strawberry dressing,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-101710,ice cream cones party favors,1,0,0,0,0,1,1,0,0,0,0,0,0,0,candy sprinkles,"Claude (blind, before detector)",,
-105303,spinach and chicken casserole,1,0,1,0,0,0,1,0,0,0,0,0,0,0,dried herbs,"Claude (blind, before detector)",,
-106627,caramelized butternut squash,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-115140,low carb ricotta gnocchi,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-116795,herbed chicken and pasta,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-123708,twice  baked potato casserole,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-143172,sweet potato latkes  pancakes,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-146263,award winning chocolate truffle cookies,1,0,1,0,0,1,1,0,0,0,0,0,0,0,unsweetened chocolate squares (milk traces?),"Claude (blind, before detector)",,
-146399,old time chocolate fudge by paula deen,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-159107,italian tomato salad,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-160494,1940s vinegar cake    egg free,1,0,0,0,0,1,1,0,0,0,0,0,0,0,margarine (milk?),"Claude (blind, before detector)",,
-166130,lamb shanks with wine sauce,1,0,0,1,0,1,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)",,
-169022,chicken and pasta frittata,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-170340,ziti with fresh tomato olive sauce,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-172663,baked beef roll,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-174678,apricot swirl cheesecake  light,1,0,1,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-178119,breakfast enchiladas,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot pork sausage (gluten/milk?),"Claude (blind, before detector)",,
-179078,cajun chicken alfredo,1,0,0,0,0,0,1,0,0,0,0,1,0,0,blackening seasoning (celery?); cooked fettuccine (egg?),"Claude (blind, before detector)",,
-181979,scented babana smoothie,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-193955,lemon garlic sprouts,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-194334,saffron potato tagine,0,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)",,
-196166,quickaroni salad,1,0,0,1,0,1,1,0,0,0,0,0,0,0,cheez whiz,"Claude (blind, before detector)",,
-199641,chicken   black pepper dumplings,1,0,0,0,0,1,1,0,0,0,0,0,0,0,bisquick baking mix,"Claude (blind, before detector)",,
-209395,t s quick chicken  noodle soup,1,0,0,0,0,0,0,0,1,0,0,0,0,0,italian seasoning (celery?),"Claude (blind, before detector)",,
-212030,mexican fry bread  mexican fried gorditas,1,0,0,0,0,0,0,0,0,0,0,0,0,0,shortening: refined soybean oil exempt,"Claude (blind, before detector)",,
-214373,quick chicken and corn soup,1,0,0,0,0,0,0,0,1,0,0,0,0,0,creamed corn (milk?),"Claude (blind, before detector)",,
-215931,dried apricot chutney with star anise,0,0,0,0,0,0,0,0,0,0,0,1,0,0,chili powder (celery?),"Claude (blind, before detector)",,
-219895,nyonya prawn shrimp,0,1,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-220248,banana   chocolate chip ice cream,0,0,0,0,0,0,1,0,0,0,0,0,0,0,chocolate (milk/soy?),"Claude (blind, before detector)",,
-223889,portuguese torpedo meat,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage (gluten/milk?),"Claude (blind, before detector)",,
-225292,tuna cheddar and rice slice,1,0,1,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)",,
-225552,vegan butternut squash thai curry crepes with coconut ginger pea,1,0,0,0,1,0,0,0,0,0,0,0,0,0,green curry paste (shrimp paste in traditional pastes?),"Claude (blind, before detector)",,
-236141,maple balsamic dressing,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-238743,cream cheese pesto tortellini,1,0,1,0,0,0,1,1,0,0,0,0,0,0,"pesto: pine nuts or cashews + parmesan; tortellini: wheat, egg, cheese","Claude (blind, before detector)",,
-248867,sticky lemon chicken,1,0,0,0,0,1,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-277430,the best apple pie pancakes  low fat,1,0,1,0,0,0,1,1,0,0,0,1,0,0,cool whip free: milk protein; egg white; bisquick,"Claude (blind, before detector)",,
-277535,raw tomato cilantro soup,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-287405,frijole rabbit  mexican rarebit,1,0,0,1,0,0,1,0,0,0,0,0,0,0,chili powder (celery?),"Claude (blind, before detector)",,
-287533,get your man chicken   the neelys,0,0,0,0,0,0,0,0,1,0,0,1,0,0,lemon-pepper seasoning,"Claude (blind, before detector)",,
-295064,creamed spinach gratin,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-303815,the perfect pork burger recipe   unlike beef it s trans fat free,1,0,1,1,0,0,0,0,0,0,0,0,0,0,corn flake crumbs: barley malt,"Claude (blind, before detector)",,
-304736,risotto with peppers and gorgonzola,0,0,0,0,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)",,
-307234,quick and tangy chinese barbecue sauce,1,0,0,0,0,1,0,0,0,0,1,0,0,0,low-carb barbecue sauce (mustard/fish/gluten?),"Claude (blind, before detector)",,
-317867,sensational chicken breasts with cherry sauce,1,0,1,0,0,1,1,0,0,0,0,0,0,0,"crepes: wheat, egg, milk","Claude (blind, before detector)",,
-327591,cranberry pancakes,1,0,1,0,0,0,1,1,0,0,0,0,0,0,egg substitute = egg whites; walnut oil = tree nut,"Claude (blind, before detector)",,
-330769,red beans and rice with ham and chorizo,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage; sazon goya seasoning,"Claude (blind, before detector)",,
-331248,chamoritamomma s meat juhn,1,0,1,0,0,1,0,0,0,0,1,0,0,0,flavor enhancer,"Claude (blind, before detector)",,
-332235,lemon caesar salad,1,0,0,1,0,0,1,0,0,1,0,1,0,0,,"Claude (blind, before detector)",,
-336385,banana oatmeal chocolate chip cookies,1,0,0,0,0,1,0,1,0,0,0,0,0,0,"vegan chocolate chips: soy lecithin, no milk","Claude (blind, before detector)",,
-341714,sweet   spicy chicken chili,0,0,0,0,0,0,0,0,1,0,0,0,0,0,chili seasoning mix (gluten?),"Claude (blind, before detector)",,
-343831,lebanese red lentil soup,0,0,0,0,0,0,0,0,1,0,0,0,0,0,arabic seven spice,"Claude (blind, before detector)",,
-344829,primal pizza   low carb  no soy,0,0,1,0,0,0,1,1,0,0,0,0,0,0,bacon,"Claude (blind, before detector)",,
-347238,meyer lemon drop martini,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-348750,homemade egg foo yong  w  egg beaters,1,0,1,0,0,1,0,0,1,0,0,0,0,0,egg beaters = egg whites,"Claude (blind, before detector)",,
-351280,basic seven minute frosting and or peanut butter frosting,0,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-352102,chile  n  cheese spirals,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-364860,max and ermas chicken tortilla soup  or enchilada soup,1,0,0,0,0,1,1,0,0,0,0,0,0,0,enchilada sauce (gluten?),"Claude (blind, before detector)",,
-373110,meat lovers  kick off chili,0,0,0,0,0,0,0,0,1,0,0,0,0,0,pork sausage; smoked sausage (gluten/milk?),"Claude (blind, before detector)",,
-380048,simple and easy hot dog sauce,0,0,0,0,0,0,0,0,0,0,0,0,0,0,hot sauce; chili powder (celery?),"Claude (blind, before detector)",,
-380187,boursin cheese and sun dried tomato pizza,1,0,0,0,0,0,1,1,0,0,0,1,0,0,salami; pesto: nuts + cheese,"Claude (blind, before detector)",,
-381602,spicy meatballs and couscous,1,0,0,0,1,0,0,0,0,0,0,0,0,0,frozen meatballs (egg/milk/gluten?),"Claude (blind, before detector)",,
-389705,spinach salad with beets,0,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)",,
-395979,mexican chicken chili  the best,0,0,0,0,0,0,1,0,1,0,0,0,0,0,enchilada sauce (gluten?),"Claude (blind, before detector)",,
-411495,fresco salad,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-413946,engagement roast chicken  barefoot contessa,1,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)",,
-414914,diabetic  zucchini bread  low sugar  low calorie  low fat,1,0,1,0,0,0,0,1,0,0,0,0,0,0,fat-free margarine (milk?),"Claude (blind, before detector)",,
-427805,kirazli dondurma   cherry ice,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-430073,chicken slaw,0,0,1,0,0,0,1,1,0,0,0,0,0,0,craisins (sulphites in some dried cranberries?); mayonnaise (mustard?),"Claude (blind, before detector)",,
-451292,kofta meshweya,0,0,0,0,0,0,0,0,0,0,0,0,0,0,baharat spice mix,"Claude (blind, before detector)",,
-467336,award winning green tomato mincemeat,0,0,0,0,0,0,0,0,0,0,0,1,0,0,"dried pears, candied orange peel: sulphites","Claude (blind, before detector)",,
-468618,yams and apples casserole,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)",,
-480085,hotdog rolls with breadcrumbs,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot dogs (gluten/milk/mustard?),"Claude (blind, before detector)",,
-486481,austrian style potato salad  cook s illustrated,0,0,0,0,0,0,0,0,1,1,0,1,0,0,cornichons (sulphites?),"Claude (blind, before detector)",,
-486593,hazel cocoa prepared coffee,0,0,0,0,0,0,1,1,0,0,0,0,0,0,hazelnut liqueur: made from hazelnuts; hazelnut-flavored coffee (flavour only?),"Claude (blind, before detector)",,
-512482,fermented giardiniera,0,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)",,
-515540,mississippi baked ham,0,0,0,0,0,0,0,0,0,0,0,1,0,0,maraschino cherries: sulphites,"Claude (blind, before detector)",,
-517455,yogurt and dill  crack  sauce,0,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?),"Claude (blind, before detector)",,
+311,homemade butter ii,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+14927,the best pork chop dinner   ever,1,0,0,0,0,1,1,0,1,1,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","condensed cream of chicken soup: wheat, milk, soy (as cream of mushroom, round 1)"
+15040,choucroute garni  hackse platter,0,0,0,0,0,0,0,0,0,0,0,1,0,0,sausage links (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",sausage links = small sausages; sauerkraut + wine: sulphites
+16242,all the greens tossed salad,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+17514,giant peanut butter cookies,1,0,1,0,1,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+18733,marinated carrot salad,1,0,0,1,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+20082,linda mccartney s oh bla di enchiladas,0,0,0,0,0,1,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Irem (17 Dec, with research)",chili powder: no celery found in chili powder blends (Irem was right)
+21762,potato salad 5lbs,0,0,1,0,0,0,1,0,0,0,0,0,0,0,pickle juice (mustard seed in some); sweet gherkins (sulphites in some); mayonnaise (mustard in some),"Claude (blind, before detector)","Irem (17 Dec, with research)","sweet gherkins = small pickled cucumbers; Hellmann's Real mayo: egg, no mustard, but light and other versions have mustard"
+24401,cowboy shredded beef,1,0,0,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+28102,rise and shine casserole,1,0,1,0,0,1,1,0,0,0,0,0,0,0,sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","cream of mushroom soup: wheat, milk, soy"
+35436,german butter s cookies,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+44153,christmas mice on shortbread,1,0,0,0,0,1,1,1,0,0,0,1,0,0,maraschino cherries: sulphites; white chocolate chips: milk + soy,"Claude (blind, before detector)","Irem (17 Dec, with research)",maraschino cherries: bleached in a sulphur dioxide brine → sulphites; white chocolate: milk + soy
+45618,grilled vegetable sandwich,1,0,0,0,0,1,1,0,0,1,0,1,0,0,italian seasoning (celery seed in some blends),"Claude (blind, before detector)","Irem (17 Dec, with research)",cooking spray: soy
+54920,valentine kiss cookies,1,0,1,0,1,1,1,0,0,0,0,0,0,0,"margarine (most are vegan, some contain whey/buttermilk)","Claude (blind, before detector)","Irem (17 Dec, with research)",milk chocolate kisses: milk + soy
+55914,steamed   sauteed green beans and chicken,1,0,0,0,0,1,0,0,0,0,1,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+56904,rainforest cafe honey mustard dressing,0,0,1,0,0,0,0,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+58008,old fashioned sunday supper  crock pot,1,0,0,0,0,1,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",onion soup mix: soy + barley (gluten) in the classic dry mix
+59016,roasted shallot vinaigrette,1,0,0,0,0,1,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+74774,chicken parisien,1,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+80878,planet hollywood bubble gum shooter,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+84739,tomato basil vinaigrette,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+85853,mattar paneer,0,0,0,0,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+99014,strawberry dressing,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+101710,ice cream cones party favors,1,0,0,0,0,1,1,0,0,0,0,0,0,0,candy sprinkles (milk/soy in some brands; optional topping),"Claude (blind, before detector)","Irem (17 Dec, with research)",sprinkles: optional; only blocked for a milk/soy allergy
+105303,spinach and chicken casserole,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",dried herbs: no allergens
+106627,caramelized butternut squash,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+115140,low carb ricotta gnocchi,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+116795,herbed chicken and pasta,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+123708,twice  baked potato casserole,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+143172,sweet potato latkes  pancakes,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+146263,award winning chocolate truffle cookies,1,0,1,0,0,1,1,0,0,0,0,0,0,0,unsweetened chocolate squares (milk traces possible),"Claude (blind, before detector)","Claude (research, 17 Dec)",chocolate chips: milk + soy
+146399,old time chocolate fudge by paula deen,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+159107,italian tomato salad,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+160494,1940s vinegar cake    egg free,1,0,0,0,0,1,1,0,0,0,0,0,0,0,"margarine (most are vegan, some contain whey)","Claude (blind, before detector)","Claude (research, 17 Dec)",self-rising flour: wheat; chocolate chips: milk + soy
+166130,lamb shanks with wine sauce,1,0,0,1,0,1,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+169022,chicken and pasta frittata,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+170340,ziti with fresh tomato olive sauce,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+172663,baked beef roll,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+174678,apricot swirl cheesecake  light,1,0,1,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+178119,breakfast enchiladas,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot pork sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+179078,cajun chicken alfredo,1,0,1,0,0,0,1,0,0,0,0,1,0,0,blackening seasoning (celery seed in some),"Claude (blind, before detector)","Irem (17 Dec, with research)",dried fettuccine is often egg pasta → egg
+181979,scented babana smoothie,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+193955,lemon garlic sprouts,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+194334,saffron potato tagine,0,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+196166,quickaroni salad,1,0,0,1,0,1,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","Cheez Whiz: milk + mustard; mushroom soup: wheat, milk, soy"
+199641,chicken   black pepper dumplings,1,0,0,0,0,1,1,0,0,0,0,0,0,0,bisquick (milk in some versions),"Claude (blind, before detector)","Claude (research, 17 Dec)","Bisquick: wheat; condensed soup: wheat, milk, soy"
+209395,t s quick chicken  noodle soup,1,0,0,0,0,0,0,0,1,0,0,0,0,0,italian seasoning (celery seed in some blends),"Claude (blind, before detector)","Claude (research, 17 Dec)",stock + celery ribs: celery; vermicelli: wheat
+212030,mexican fry bread  mexican fried gorditas,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",shortening: refined soybean oil is exempt
+214373,quick chicken and corn soup,1,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","creamed corn: corn, sugar, starch; no milk in typical canned versions"
+215931,dried apricot chutney with star anise,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",chili powder: no celery found
+219895,nyonya prawn shrimp,0,1,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+220248,banana   chocolate chip ice cream,0,0,0,0,0,0,1,0,0,0,0,0,0,0,chocolate (milk/soy in most),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+223889,portuguese torpedo meat,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+225292,tuna cheddar and rice slice,1,0,1,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+225552,vegan butternut squash thai curry crepes with coconut ginger pea,1,1,0,0,1,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","green curry paste: traditional pastes (e.g. Mae Ploy) contain shrimp paste → crustaceans, even in a 'vegan' recipe"
+236141,maple balsamic dressing,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+238743,cream cheese pesto tortellini,1,0,1,0,0,0,1,1,0,0,0,0,0,0,"pesto: pine nuts or cashews + parmesan; tortellini: wheat, egg, cheese","Claude (blind, before detector)","Claude (research, 17 Dec)","tortellini: wheat, egg, cheese; pesto: pine nuts or cashews + cheese → tree nuts"
+248867,sticky lemon chicken,1,0,0,0,0,1,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+277430,the best apple pie pancakes  low fat,1,0,1,0,0,0,1,1,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",Cool Whip Free: milk; Bisquick: wheat; egg white: egg; raisins: sulphites
+277535,raw tomato cilantro soup,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+287405,frijole rabbit  mexican rarebit,1,0,0,1,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",chili powder: no celery found
+287533,get your man chicken   the neelys,0,0,0,0,0,0,0,0,1,0,0,1,0,0,lemon-pepper seasoning (celery seed in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+295064,creamed spinach gratin,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+303815,the perfect pork burger recipe   unlike beef it s trans fat free,1,0,1,1,0,0,0,0,0,0,0,0,0,0,corn flake crumbs: barley malt,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+304736,risotto with peppers and gorgonzola,0,0,0,0,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+307234,quick and tangy chinese barbecue sauce,1,0,0,0,0,1,0,0,0,0,1,0,0,0,"low-carb barbecue sauce (Worcestershire = fish/gluten, mustard in some)","Claude (blind, before detector)","Claude (research, 17 Dec)",
+317867,sensational chicken breasts with cherry sauce,1,0,1,0,0,1,1,0,0,0,0,0,0,0,"crepes: wheat, egg, milk","Claude (blind, before detector)","Irem (17 Dec, with research)","crepes: wheat, egg, milk (confirmed)"
+327591,cranberry pancakes,1,0,1,0,0,0,1,1,0,0,0,0,0,0,egg substitute = egg whites; walnut oil = tree nut,"Claude (blind, before detector)","Irem (17 Dec, with research)",walnut oil: NHS and FARE advise avoiding nut oils → tree nuts; egg substitute (Egg Beaters) = egg whites
+330769,red beans and rice with ham and chorizo,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","sazon goya: spices + MSG, no EU allergens"
+331248,chamoritamomma s meat juhn,1,0,1,0,0,1,0,0,0,0,1,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","flavor enhancer = MSG, no EU allergen"
+332235,lemon caesar salad,1,0,0,1,0,0,1,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+336385,banana oatmeal chocolate chip cookies,1,0,0,0,0,1,0,1,0,0,0,0,0,0,"vegan chocolate chips: soy lecithin, no milk","Claude (blind, before detector)","Irem (17 Dec, with research)","vegan chocolate chips: soy lecithin, no milk (confirmed)"
+341714,sweet   spicy chicken chili,1,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Irem (17 Dec, with research)",chili seasoning mix (McCormick): enriched wheat flour as thickener → gluten
+343831,lebanese red lentil soup,0,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",arabic seven spice: spices only
+344829,primal pizza   low carb  no soy,0,0,1,0,0,0,1,1,0,0,0,0,0,0,bacon,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+347238,meyer lemon drop martini,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+348750,homemade egg foo yong  w  egg beaters,1,0,1,0,0,1,0,0,1,0,0,0,0,0,egg beaters = egg whites,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+351280,basic seven minute frosting and or peanut butter frosting,0,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+352102,chile  n  cheese spirals,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+364860,max and ermas chicken tortilla soup  or enchilada soup,1,0,0,0,0,1,1,0,0,0,0,0,0,0,enchilada sauce (wheat flour in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","condensed soups: wheat, milk, soy"
+373110,meat lovers  kick off chili,0,0,0,0,0,0,0,0,1,0,0,0,0,0,"pork sausage, smoked sausage (UK/EU sausages often contain rusk = wheat; milk in some)","Claude (blind, before detector)","Claude (research, 17 Dec)",celery seeds: celery
+380048,simple and easy hot dog sauce,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","hot sauce, chili powder: no EU allergens"
+380187,boursin cheese and sun dried tomato pizza,1,0,0,0,0,0,1,1,0,0,0,1,0,0,salami (milk/mustard in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",pesto: pine nuts/cashews + cheese; sun-dried tomatoes: sulphites
+381602,spicy meatballs and couscous,1,0,0,0,1,0,0,0,0,0,0,0,0,0,"frozen meatballs (usually breadcrumbs = wheat, egg, cheese)","Claude (blind, before detector)","Claude (research, 17 Dec)",couscous: wheat
+389705,spinach salad with beets,0,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+395979,mexican chicken chili  the best,0,0,0,0,0,0,1,0,1,0,0,0,0,0,enchilada sauce (wheat flour in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+411495,fresco salad,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+413946,engagement roast chicken  barefoot contessa,1,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+414914,diabetic  zucchini bread  low sugar  low calorie  low fat,1,0,1,0,0,0,0,1,0,0,0,0,0,0,fat-free margarine (whey in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+427805,kirazli dondurma   cherry ice,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+430073,chicken slaw,0,0,1,0,0,0,1,1,0,0,0,0,0,0,mayonnaise (mustard in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",Craisins: no sulphites listed
+451292,kofta meshweya,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",baharat: spices only
+467336,award winning green tomato mincemeat,0,0,0,0,0,0,0,0,0,0,0,1,0,0,"dried pears, candied orange peel: sulphites","Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+468618,yams and apples casserole,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+480085,hotdog rolls with breadcrumbs,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot dogs (UK/EU sausages often contain rusk = wheat; milk in some); mustard in some,"Claude (blind, before detector)","Claude (research, 17 Dec)",
+486481,austrian style potato salad  cook s illustrated,0,0,0,0,0,0,0,0,1,1,0,1,0,0,cornichons (sulphites in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",dijon: mustard + sulphites; vegetable broth: celery
+486593,hazel cocoa prepared coffee,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",hazelnut liqueur (e.g. Frangelico) is made from hazelnuts → tree nuts; hazelnut-flavoured coffee is flavouring only
+512482,fermented giardiniera,0,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+515540,mississippi baked ham,0,0,0,0,0,0,0,0,0,0,0,1,0,0,maraschino cherries: sulphites,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+517455,yogurt and dill  crack  sauce,0,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?),"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
