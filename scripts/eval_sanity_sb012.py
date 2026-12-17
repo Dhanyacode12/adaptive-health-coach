@@ -15,6 +15,9 @@ import pandas as pd
 
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data" / "processed"
 TOP4 = ["north-american", "european", "asian", "italian"]
+# Scope rule: every `indian` recipe counts as `asian` (only ~84% carry the tag). `german` is already 100% `european`.
+CUISINE_ALIASES = {"indian": "asian"}
+EXTRA_SLICES = ["german", "indian"]  # reporting only (G2: German and Indian tested explicitly)
 MEAT_WORDS = ["chicken", "beef", "lamb", "pork", "fish", "shrimp", "prawn", "mutton", "bacon", "ham", "turkey"]
 
 recipes = pd.read_parquet(DATA / "recipes.parquet")
@@ -24,13 +27,13 @@ ratings = ratings[ratings["rating"] > 0]
 
 # Recipes: EDA clean + scope + provisional PCOS preview rules
 clean = recipes[(recipes["calories"] > 0) & (recipes["calories"] <= 3000)].copy()
-tags = clean["tags"].apply(set)
+tags = clean["tags"].apply(lambda t: set(t) | {CUISINE_ALIASES[x] for x in t if x in CUISINE_ALIASES})
 clean["in_scope"] = tags.apply(lambda t: any(c in t for c in TOP4))
 clean["sugar_g"] = clean["sugar_pdv"] * 50 / 100
 clean["preview"] = (clean["protein_g"] >= 15) & (clean["sugar_g"] <= 10) & (clean["salt_g"] <= 2)
 pat = re.compile(r"\b(" + "|".join(MEAT_WORDS) + r")s?\b")
 clean["meat_free"] = ~clean["ingredients"].apply(lambda items: any(pat.search(i) for i in items))
-for c in TOP4:
+for c in TOP4 + EXTRA_SLICES:
     clean[c] = tags.apply(lambda t, c=c: c in t)
 
 scope = clean[clean["in_scope"]]
@@ -40,6 +43,8 @@ out = {}
 out["recipes (all)"] = len(recipes)
 out["recipes after EDA clean"] = len(clean)
 out["recipes in scope"] = len(scope)
+for c in EXTRA_SLICES:
+    out[f"  {c}: in scope / in pool"] = f"{scope[c].sum():,} / {(scope[c] & scope['preview']).sum():,}"
 out["candidate pool (scope + preview rules)"] = len(pool_ids)
 
 # Ratings in scope
@@ -95,8 +100,8 @@ for c in TOP4:
     out[f"  prefers {c}"] = int(cuisine_pref[c].sum())
 
 # Slices: liked test ratings in pool by cuisine of the recipe
-lt = liked_test_pool.merge(clean[["id"] + TOP4], left_on="recipe_id", right_on="id")
-for c in TOP4:
+lt = liked_test_pool.merge(clean[["id"] + TOP4 + EXTRA_SLICES], left_on="recipe_id", right_on="id")
+for c in TOP4 + EXTRA_SLICES:
     out[f"slice {c}: liked test ratings / test users"] = f"{lt[c].sum():,} / {lt.loc[lt[c], 'user_id'].nunique():,}"
 
 # Data date range of the test part

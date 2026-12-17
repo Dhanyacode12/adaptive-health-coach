@@ -10,6 +10,8 @@ We decide **how** the recommender is graded **before** any model is trained, so 
 ## 2. Data
 - **Ratings:** cleaned ratings table from SB-013, rating > 0 only. 0 stars means "review without stars" and is dropped.
 - **Scope:** only ratings on recipes tagged `north-american`, `european`, `asian` or `italian` (team decision, SB-004).
+  - **All `indian` recipes count as `asian`.** Only ~84% of Indian recipes carry the `asian` tag; without this rule 408 Indian recipes (177 main dishes) would drop out, which hurts Anna. SB-013 applies the same rule, so the app and the evaluation use the same recipes.
+  - `german` needs no rule: all German recipes are already tagged `european`.
 - **Liked = 5 stars.** 1–4 stars = not liked. Reason: 72% of ratings are 5 stars, and ~89% are 4 or 5, so "4 or more" would call almost everything liked ([EDA](../notebooks/01_eda_foodcom.ipynb)).
 
 ## 3. Split: per-user temporal hold-out
@@ -70,7 +72,7 @@ Every real app user starts with **no ratings**, so we test this separately.
 - Two team members check each list: in scope · passes the rules · matches her preferences · enough variety (not 10 versions of one dish) · realistic for a weekday.
 
 ## 8. Slices (reporting only)
-Recall@10 is also reported **per cuisine** (`north-american`, `european`, `asian`, `italian`, by the cuisine of the liked test recipe). This supports G2 ("results hold across cuisines"). The win rule stays on the overall number; per-cuisine gaps are reported, not hidden. Further fairness slices (age bands, body-size bands) are done in SB-029.
+Recall@10 is also reported **per cuisine** (`north-american`, `european`, `asian`, `italian`, by the cuisine of the liked test recipe), plus **`german`** and **`indian`** for our personas. This supports G2 ("results hold across cuisines"; German and Indian recipes are tested explicitly). The German and Indian slices are small (about 90 and 130 test users), so their confidence intervals are wide: we report them with the CI and read them as a warning signal, not as proof. The win rule stays on the overall number; per-cuisine gaps are reported, not hidden. Further fairness slices (age bands, body-size bands) are done in SB-029.
 
 ## 9. Known limits
 - **Positive ratings:** most ratings are 5 stars, so "not liked" mostly means 4 stars, not "disliked".
@@ -84,16 +86,16 @@ Computed with [`scripts/eval_sanity_sb012.py`](../scripts/eval_sanity_sb012.py) 
 
 | Step | What remains |
 |---|---|
-| Recipes in scope (top 4, EDA clean) | 81,896 |
-| **Candidate pool** (+ PCOS preview rules) | **11,013** recipes |
-| Star ratings in scope | 422,471 (322,665 liked) |
-| Users with ≥ 5 in-scope ratings | 10,933 |
-| Split: train / validation / test | 306,044 / 51,527 / 64,900 ratings |
-| Users with ≥ 1 liked test recipe | 10,176 |
-| **Test users** (liked test recipe in the pool) | **3,404** (6,702 liked test ratings) |
-| **Cold-start users** (≥ 5 liked in train + validation) | **2,717** |
+| Recipes in scope (top 4 + Indian as Asian, EDA clean) | 82,304 (German 1,339 · Indian 2,695) |
+| **Candidate pool** (+ PCOS preview rules) | **11,064** recipes (German 132 · Indian 299) |
+| Star ratings in scope | 423,416 (323,427 liked) |
+| Users with ≥ 5 in-scope ratings | 10,937 |
+| Split: train / validation / test | 306,708 / 51,657 / 65,051 ratings |
+| Users with ≥ 1 liked test recipe | 10,178 |
+| **Test users** (liked test recipe in the pool) | **3,406** (6,703 liked test ratings) |
+| **Cold-start users** (≥ 5 liked in train + validation) | **2,718** |
 
 - **Recall@10 ≈ hit rate:** 69% of test users have exactly 1 liked test recipe (median 1, mean 2.0). Recall@10 then mostly asks "did her one liked recipe make the top 10?". Absolute values will be low; only the v1-vs-v2 difference matters.
-- **Slices (test users):** north-american 2,507 · european 1,364 · italian 685 · asian 555. All are large enough to report.
-- **Cold-start preferences:** 2,626 of 2,717 users prefer `north-american`, 1,080 `european`, 269 `asian`, 101 `italian` (always together with `european`). 9.5% count as vegetarian. The EDA meat word list is short (no sausage, salmon, tuna …), so this share is probably a little too high; SB-018 uses a longer list.
+- **Slices (test users):** north-american 2,506 · european 1,363 · italian 683 · asian 563 · indian 131 · german 91. The four cuisine slices are large enough; German and Indian are small (see section 8).
+- **Cold-start preferences:** 2,627 of 2,718 users prefer `north-american`, 1,079 `european`, 271 `asian`, 101 `italian` (always together with `european`). 9.6% count as vegetarian. The EDA meat word list is short (no sausage, salmon, tuna …), so this share is probably a little too high; SB-018 uses a longer list.
 - **Test dates** run from 2001 to 2018 (median 2010): with a per-user split, "newest" means newest *for her*, not newest in the dataset.
