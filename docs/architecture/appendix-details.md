@@ -32,7 +32,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | 6 | Cycle tracker | Period start, flow, symptoms, calendar, cycle lengths | Logs (special-category data); rule-defined adaptations; red-flag rules | Must (F8) | ⑤, ⑥ |
 | 7 | Weekly check-in + "How your plan changed" | 3 questions → adapted week; change list | Adaptation agent choosing from allowed adjustments; change log | Must (F9) | ③ |
 | 8 | Profile | Lena's conditions, food, allergy, budget, goals | Profile store; personas Lena and Anna | Must (F3) | ⑤ |
-| 9 | Dish scan | Example result with levels (plenty / some / a little) | Vision model → confirm → nutrient mapping → levels + one tip; nothing saved | Must in this plan (F18, decided 15 Dec) | ⑦ |
+| 9 | Dish scan | Example result with levels (plenty / some / a little) | Vision model → confirm → agent loop with tool calls (nutrients, levels) → one tip; nothing saved | Must in this plan (F18, decided 15 Dec) | ⑦ |
 | 10 | Activity | Today's workout, log, 7-day minutes | Activity log; workout catalogue (free-exercise-db, SB-002); adaptation rule | Should (F14) | ③, ⑤ |
 | 11 | Shopping list | Grouped items, checkboxes, budget | Items from the plan's ingredients; **budget needs price data (open, see [decisions needed](#decisions-needed-soon))** | Should (F11) | ⑤ |
 | 12 | Progress | Minutes, craving days, meals followed, changes | Computed from logs and check-ins (no food diary, D30) | Should | ⑤ |
@@ -49,7 +49,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | Embedding model | Turns chunks and questions into vectors; local, English | Text → vector | config | **Decision needed (SB-035)** |
 | Vector index | Stores guideline chunks with source, page, section | Vector → nearest chunks | config | **Decision needed (SB-035)** |
 | LLM + vision | Router + safety label, answers from chunks, agent tool calls, dish recognition | Prompt (+ photo) → JSON or text | via `AI_MODE` | **Decision needed (SB-035)** |
-| MCP server | Plan tools `swap_meal`, `adapt_meal`, `adapt_workout`; checks plan rules; writes plan changes | Checked tool call → new plan item or "blocked + reason" | `app/mcp/` | Assumed |
+| MCP server | Plan tools `swap_meal`, `adapt_meal`, `adapt_workout` (check plan rules, write plan changes); scan tools `get_nutrients`, `compute_levels` (read-only) | Checked tool call → new plan item, "blocked + reason", or nutrients / levels | `app/mcp/` | Assumed |
 | Recommender | Ranks recipes after the rule filter; baseline and improved versions | Profile + slot → ranked recipes + match score | `src/recommender/` | SB-019, SB-024 |
 | Postgres | Profiles, plans, logs, chat, safety events, traces; fictional data only | — | [mock-db/](mock-db/) | Assumed |
 
@@ -58,7 +58,7 @@ For the team and anyone who wants the full reasoning. The short version is the [
 | Boundary | What crosses it | Required control | Failure impact |
 |---|---|---|---|
 | B1 Phone → backend | User text, taps, photos | HTTPS; treat all input as hostile (prompt injection); size limits; persona token in demo | Injection or bypass attempts reach the LLM |
-| B2 Backend → model | Prompt with guideline chunks, profile summary, recent messages; photo for the scan | `local`: stays on the machine. `api`: EU vendor, no training on inputs, fictional data only; secrets in env vars | Health text exposed to a vendor |
+| B2 Backend → model | Prompt with guideline chunks, profile summary, recent messages; photo for the scan | `local`: stays on the machine. `api`: Groq (US) for the demo, fictional data only; later EU vendors with no training on inputs; secrets in env vars | Health text exposed to a vendor |
 | B3 Backend → MCP server | Tool name + arguments proposed by the LLM | Allowed-tool list, schema check, step cap; MCP reachable only from the backend, with a token; plan rules re-checked inside the tool | The model changes a plan in an unsafe way |
 | B4 Corpus → vector index | Guideline text | Curated, fixed corpus with a manifest (URL, date, licence); no user uploads | Wrong or untrusted text becomes a "source" |
 | B5 Logs → evaluation | Traces | IDs and numbers only, **no message text**; same retention as the data | Health text leaks through telemetry |
@@ -68,16 +68,15 @@ For the team and anyone who wants the full reasoning. The short version is the [
 ## Config
 
 ```text
-AI_MODE   = local | api     # local: open-weight model via Ollama · api: EU API model
+AI_MODE   = local | api     # local: open-weight model via Ollama · api: Groq for the demo, later EU services only
 LLM_MODEL = <set after SB-035>
 ```
 
 | App runs on | `AI_MODE` | Use |
 |---|---|---|
-| Laptop | `local` | Showcase: nothing leaves the laptop |
-| Laptop | `api` | Local model too slow or fails a test |
-| EU cloud | `api` | Always-on link for anyone to try |
-| EU cloud | `local` | Only with a rented GPU server; not planned |
+| Our computer | `local` | Capstone demo with the local LLM |
+| Our computer | `api` | Capstone demo with Groq, fictional data only |
+| Our own local server | `local` | Outlook: used from a real phone |
 
 Secrets (API key, MCP token) live in environment variables, never in the repo.
 
@@ -127,6 +126,13 @@ sequenceDiagram
 | `adapt_meal(day, slot, adjustment)` | Chat, check-in | One adjustment from a fixed list | e.g. `more_protein`, `more_fibre`, `bigger_snack`, `quicker_recipe` (final list: SB-011) |
 | `adapt_workout(day, level)` | Chat, activity "felt hard", cramps log | Gentler or back to standard | `gentler`, `standard` |
 
+**Dish scan tools** (read-only, same MCP server and loop; nothing saved)
+
+| Tool | Triggered by | What it does | Allowed values |
+|---|---|---|---|
+| `get_nutrients(food)` | Dish scan, after Lena confirms | Looks up a dish or ingredient in the nutrient data; returns a match or "not found" | Food name as text |
+| `compute_levels(foods)` | Dish scan, after the lookup | Code computes plenty / some / a little by composition | Only foods that `get_nutrients` found |
+
 ## Options considered
 
 | Segment | Options considered | Chosen | Why the others lost |
@@ -134,27 +140,27 @@ sequenceDiagram
 | ① App and hosting | Streamlit · web app + FastAPI · both | Web app (v2 HTML) + FastAPI | Streamlit fights a phone chat layout; "both" doubles the UI work |
 | ② AI pipeline | Always-RAG · agentic RAG · routed RAG | Routed RAG | Always-RAG can't change the plan; agentic RAG can skip retrieval |
 | ③ Tools | Single-step action · agent loop · MCP server | MCP server + agent loop (max 5) | Single step can't react to a blocked swap; MCP chosen as course showcase |
-| ④ LLM | EU API · US API · self-hosted open-weight · hybrid | Hybrid, local first | API-only loses the showcase; local-only has no quality fallback; US API sends data out of the EU |
+| ④ LLM | EU API · US API · self-hosted open-weight · hybrid | Hybrid: local LLM + Groq for the demo | API-only loses the showcase; local-only has no quality fallback. Groq sends data to the US, so fictional data only; later EU-only services |
 | ④ Embeddings | Local English (course default) · local multilingual · API | Open (SB-035) | App is English only, so a local English model is enough for now; multilingual is the path for later German support; API breaks the local showcase |
 | ④ Vector index | Embedded (e.g. Qdrant local) · pgvector · managed cloud (Pinecone, Weaviate) | Open (SB-035) | Managed cloud: extra vendor, no offline demo, overkill for a few thousand chunks |
 | ⑤ Database | Postgres · SQLite · document DB | Postgres | SQLite weak with parallel evaluation runs; data is relational |
 | ⑤ Memory | None · thread + structured · free-text long-term | Thread + structured | None breaks follow-ups; free text stores health facts nobody chose to save |
 | ⑥ Safety | Keyword rules · LLM classifier · layered | Layered | Rules miss paraphrases; classifier alone fails unsafe on errors |
-| ⑦ Dish scan | Vision LLM · food classifier · type only | Vision LLM + type fallback | Classifier misses German dishes, no ingredients; typing alone isn't a scan |
+| ⑦ Dish scan | Vision LLM · food classifier · type only; after that: fixed code steps · agent loop with tools | Vision LLM + type fallback; agent loop with tools (max 5) | Classifier misses German dishes, no ingredients; typing alone isn't a scan; fixed steps can't react when a food isn't found |
 
 ## Decision table
 
 | # | Proposal (issue #9) | Options | Decision | Reason | Evidence | Source repo |
 |---|---|---|---|---|---|---|
-| 1 | App shape and hosting | Streamlit · web app + FastAPI · both | Web app (v2 HTML) + FastAPI; laptop and EU cloud setups; `AI_MODE` switch | v2 becomes the product; logic in one Python backend | Prototype v2 | aipm-ai-architecture-tim 01 |
+| 1 | App shape and hosting | Streamlit · web app + FastAPI · both | Web app (v2 HTML) + FastAPI; `AI_MODE` switch. Capstone on our computer in a phone preview; later a real phone + our own local server (17 Dec) | v2 becomes the product; logic in one Python backend | Prototype v2 | aipm-ai-architecture-tim 01 |
 | 2 | AI pipeline | Always-RAG · agentic RAG · routed RAG | Routed RAG; LLM router with fixed categories | Every health claim grounded by code; plan changes possible | v2 chat; D13 | ds-rag-pipeline-tim; aipm-ai-architecture-tim 02, 03 |
 | 3 | Tools and MCP | Agent loop · single-step · MCP server | MCP server (showcase) + agent loop, capped at 5; check-in agent picks allowed adjustments | Course showcase; handles blocked swaps; F9 limits | v2 plan changes; F6, F9 | ds-ai-agent-tim; ds-mcp-tim |
-| 4a | LLM | EU API · US API · self-hosted open-weight | Hybrid, local open-weight first, EU API fallback | Showcase + data control, with a quality fallback | Issue #9 | aipm-local-llm-tim; ds-rag-pipeline-tim `llm_config.py` |
+| 4a | LLM | EU API · US API · self-hosted open-weight | Local open-weight LLM + Groq API for the demo (fictional data only); later EU-only services (17 Dec) | Showcase + data control, with a quality fallback | Issue #9 | aipm-local-llm-tim; ds-rag-pipeline-tim `llm_config.py` |
 | 4b | Embedding model | Local English · local multilingual · API | **Decision needed (SB-035)**; requirements set | English, local | — | ds-rag-pipeline-tim |
 | 4c | Vector database | Embedded · pgvector · managed | **Decision needed (SB-035)**; requirements set | Small fixed corpus | — | ds-rag-pipeline-tim |
 | 5 | Data and memory | Postgres · SQLite · document DB; no / thread / free-text memory | Postgres in both setups; thread + structured memory | Same engine everywhere; memory visible and correctable | RAI review | aipm-ai-architecture-tim 02, 05; ds-mcp-tim |
 | 6 | Safety | Rules · classifier · layered | Layered: rules + LLM label in the router call; output and plan checks in code | Best route to 100% stop recall; failures end safe | G1; v2 stop cases | aipm-ai-architecture-tim 03 |
-| 7 | Dish scan | Vision LLM · food classifier · type only | Vision LLM via `AI_MODE` + type fallback; levels by composition; nothing saved | German dishes + ingredients; no portions | F18; v1 review | ds-ai-agent-tim; aipm-local-llm-tim |
+| 7 | Dish scan | Vision LLM · food classifier · type only | Vision LLM via `AI_MODE` + type fallback; agent loop with two read-only MCP tools, capped at 5; levels by composition, in code; nothing saved | German dishes + ingredients; no portions | F18; v1 review | ds-ai-agent-tim; aipm-local-llm-tim |
 
 ## Decisions needed soon
 
@@ -167,7 +173,7 @@ sequenceDiagram
 | Replace Streamlit issues with web-app scope | Rescope SB-022 and SB-028 | Midterm skeleton (S3) | **Mon 28 Dec** (S2 planning) | [#23 SB-022](https://github.com/Dhanyacode12/adaptive-health-coach/issues/23), [#29 SB-028](https://github.com/Dhanyacode12/adaptive-health-coach/issues/29) | ⚠️ none assigned |
 | Level thresholds for the dish scan (by composition) | Fibre per 100 kcal, energy shares, … | Dish scan levels | **Fri 8 Jan** (S3) | [#21 SB-020](https://github.com/Dhanyacode12/adaptive-health-coach/issues/21) | ⚠️ none assigned |
 | Anna's allergy, budget, goals | Team decision | Seed data, demo | **Mon 4 Jan** (S3 start) | no issue yet → [follow-up list](follow-up-issues.md) | team |
-| EU hosting provider for the cloud setup | Any PaaS with an EU region + managed Postgres (not covered by course sources) | Cloud setup, always-on link | **Fri 8 Jan** | no issue yet → [follow-up list](follow-up-issues.md) | ⚠️ none |
+| EU hosting provider for the cloud setup | Any PaaS with an EU region + managed Postgres (not covered by course sources) | Only needed if we use outside hosting after the capstone | **After the capstone** | no issue yet → [follow-up list](follow-up-issues.md) | ⚠️ none |
 | Price data for the shopping budget | Sample price list · remove euro display · real source | Shopping budget display (Should) | **Fri 15 Jan** (feature freeze) | no issue yet → [follow-up list](follow-up-issues.md) | ⚠️ none |
 
 ## What SB-035 must confirm
@@ -178,7 +184,7 @@ sequenceDiagram
 | Tool calls over MCP in a loop | LLM | Valid calls on test messages; stops within the cap |
 | SB-003 test questions | LLM + embeddings | 7 answered with a correct source, 3 refused or referred |
 | Speed on the demo laptop | local LLM | A chat turn fast enough for a live demo (target set by the team) |
-| Data terms | API vendor | EU processing, no training on inputs |
+| Data terms | API vendor | Demo: fictional data only (Groq, US). Later: EU processing, no training on inputs |
 | Dish photos → dish + ingredients JSON | vision model | Valid JSON on a small photo set; "unsure" instead of guessing |
 | Cost per chat turn and per 150-persona run | API model | Fits the team budget (to set) |
 
@@ -238,7 +244,7 @@ erDiagram
 | Plan changes, check-in | plan_item, plan_change, preference, checkin |
 | Today's meals, weekly plan | weekly_plan, plan_item (match score, why, citation), recipe, recipe_nutrient, workout |
 | Cycle tracker | cycle_log, symptom_log |
-| Dish scan | none (reads recipe, recipe_ingredient, recipe_nutrient) |
+| Dish scan | none (the scan tools read recipe, recipe_ingredient, recipe_nutrient) |
 | Activity, progress | activity_log, symptom_log, checkin, plan_change |
 | Shopping list | shopping_item, recipe_ingredient (prices: open) |
 | Demo controls, evaluation | persona.kind, weekly_plan.recommender_version, trace |
@@ -253,7 +259,7 @@ erDiagram
 |---|---|---|
 | Local open-weight model too weak for grounded answers or the MCP agent loop | Wrong or ungrounded answers, broken tool calls | SB-035 tests local vs. API on the same cases; `AI_MODE=api` fallback; loop cap; output checks |
 | Local agent loop too slow for a live demo (several LLM calls per turn) | Demo feels broken | Measure in SB-035; typing indicator; fall back to `api` on the laptop |
-| **Effort:** MCP server, two setups and the dish scan add ~11 pd of new work (see follow-up list) on top of the ~45 pd plan | Sprint overload in S3–S4 | Cut Should features first (activity, shopping, progress); keep the cloud setup minimal; decide at S2 planning |
+| **Effort:** MCP server, laptop setup and the dish scan add ~9.5 pd of new work (see follow-up list) on top of the ~45 pd plan | Sprint overload in S3–S4 | Cut Should features first (activity, shopping, progress); no cloud setup in the capstone; decide at S2 planning |
 | SB-035 has no owner, but blocks the RAG chat and build start | S3 starts without model decisions | Assign at the next planning; decide by Thu 31 Dec |
 | Frontend written only via Claude Code | Nobody can fix JS by hand | Thin frontend; API-level tests; backend works without the UI |
 | Layered safety gives false alarms | Annoying stops in the demo | Tune wording and thresholds on the 150 personas (SB-029) |
@@ -271,7 +277,7 @@ v2 wins; flagged for the team.
 | Dish scan | F18 Should, in the MVP | v2 text says "on the roadmap, not in the capstone" → outdated; team decided it is in the MVP |
 | Activity log, daily symptom log | Icebox (#34) | Working screens in v2 → covered here as Should |
 | Shopping budget | — | €50 on Shopping vs. €60 on Progress; no price data |
-| EU hosting, accounts | "Pilot MVP (Next)" | EU cloud setup with fictional data only; no accounts or consent flow in the capstone |
+| EU hosting, accounts | "Pilot MVP (Next)" | Capstone on our computer with fictional data only, no accounts or consent flow; later our own local server and EU-only services |
 
 ## Sources per decision
 
@@ -281,7 +287,7 @@ Exact course citations behind each segment's "Why".
 - The reviewed prototype becomes the product; build time goes into the graded logic, not into rebuilding 8 screens (prototype v2).
 - Beat Streamlit: a phone chat app with 8 screens fights Streamlit's dashboard layout and rerun model; the logic modules are the same either way.
 - Matches the course reference flow interface → application → context / model / tools → guardrails (aipm-ai-architecture-tim 01:10-40); provider switch from `llm_config.py` (ds-rag-pipeline-tim).
-- Trade-off we accept: JavaScript written only via Claude Code, two setups to keep running, and a scope change for SB-022 and SB-028 (Streamlit). EU hosting provider still open (see [decisions needed](#decisions-needed-soon)).
+- Trade-off we accept: JavaScript written only via Claude Code, and a scope change for SB-022 and SB-028 (Streamlit). No EU cloud setup in the capstone (decision 17 Dec 2026).
 
 **② [AI pipeline](02-ai-pipeline.md)**
 - Keeps RAG as the core: every health claim is retrieved and cited, or the coach says "no source found" (D13; ds-rag-pipeline-tim, solutions/5 cells 8-9).
@@ -317,4 +323,5 @@ Exact course citations behind each segment's "Why".
 - The only option that recognises German dishes and gives ingredients, which F18 needs (v2: Käsespätzle example); a fixed food classifier (~100 classes) misses German food, and typing alone is not a scan.
 - Same `AI_MODE` switch as the chat; schema-checked JSON with an `unsure` option (ds-ai-agent-tim notebook 5; "validation errors are expected application states", aipm-local-llm-tim notebook 05). Vision is outside the course sources.
 - Levels by composition keep F18's "no portion estimates" (pre-MVP v1 review decisions); thresholds to confirm in SB-020.
-- Trade-off we accept: local vision may be weak and slow; worst case, the scan uses the API model even in local mode.
+- The agent loop lets the LLM react to "not found", e.g. with another name for the food. It picks the tools, code computes the levels, so a wrong model answer can't invent a level.
+- Trade-off we accept: each loop step is another LLM call, so the scan is slower than fixed code steps; local vision may be weak and slow; worst case, the scan uses the API model even in local mode.

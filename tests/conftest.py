@@ -5,6 +5,8 @@ import tempfile
 _tmp = tempfile.mkdtemp(prefix="coach-test-")
 os.environ["DATABASE_URL"] = f"sqlite:///{_tmp}/test.db"
 os.environ["QDRANT_PATH"] = f"{_tmp}/qdrant"
+os.environ["AI_MODE"] = "api"
+os.environ["GROQ_API_KEY"] = "test-key-not-real"
 
 import pytest  # noqa: E402
 

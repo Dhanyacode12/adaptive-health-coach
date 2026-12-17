@@ -31,12 +31,13 @@ flowchart LR
   | `adapt_meal(day, slot, adjustment)` | Cravings → breakfast `more_protein` |
   | `adapt_workout(day, level)` | Cramps → today's workout `gentler` |
 
-- The backend checks every proposed call before it reaches the MCP server; the plan rules are checked again inside the tool.
+- The **dish scan** uses the same server and loop with two **read-only** tools, `get_nutrients` and `compute_levels`; they change nothing in the plan and save nothing ([⑦ Dish scan](07-dish-scan.md)).
+- The backend checks every proposed call before it reaches the MCP server; the plan rules are checked again inside the plan tools.
 - After the **weekly check-in**, the same loop runs, but the LLM may only pick **rule-defined adjustments**.
 - Logs (cycle, symptoms, activity) are plain API endpoints, not tools. Retrieval stays a code step, not a tool.
 
 > [!TIP]
-> **Decision (provisional):** plan tools on an MCP server, built in the MVP as a showcase; the LLM calls them in an agent loop, max 5 checked calls.
+> **Decision (provisional):** plan tools and dish scan tools on an MCP server, built in the MVP as a showcase; the LLM calls them in an agent loop, max 5 checked calls.
 
 **Why**
 - Shows a core course technique: tools run as a separate server, cleanly apart from the reasoning (course: MCP, AI agents).

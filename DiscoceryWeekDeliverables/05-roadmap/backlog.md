@@ -68,6 +68,7 @@
 | BL-37 | Daily symptom log extending the period tracker (A-5) | Story | F13, US-6b, WBS-4.6 | Should | 0.5 | BL-17, BL-18 | Data/Business lead | Prototyped |
 | BL-38 | Manual step entry + gentle weekly trend, no target (A-3) | Story | F16, WBS-6.6 | Could | 0.5 | BL-20 | UX lead | Prototyped |
 | BL-39 | In-app reminders + simulated notification banner (A-6) | Story | F17, US-12, WBS-6.7 | Could | 1 | BL-20 | UX lead | Prototyped |
+| BL-48 | Symptom look-back: her own logged symptoms over the last 4 weeks, in words *(team decision D31, 16 Dec; next prototype + MVP)* | Story | extends F13, F9, SB-036 | Should | 1 | BL-37, BL-18, BL-19 | Data/Business lead | To do |
 
 **MVP totals (most likely, AI-proposed):** Must **41 pd** (BL-01 – BL-25) · Should **4 pd** (BL-26, 27, 36, 37) · Could **5 pd** (BL-28, 29, 35, 38, 39), against **45 pd** committable (60 pd raw × 75%). Must + Should = **45 pd**, leaving **0 pd** buffer; on expected value (PERT) Must + Should is about 2 pd over, so at least one Should is likely to be cut. Pessimistic Must = 66 pd, so the cut order in the [prioritised backlog](prioritized-backlog.md#descope-ladder-cut-order-proposed-d23) applies: Coulds → BL-36 → BL-37 → BL-27 → BL-26 → BL-11 content-only → BL-14 fixed questions → BL-19 reduced. *Feature additions ([pivot brief §12](../00-pcos-pivot-brief.md)): the article library was demoted from Should to Could because only 2.5 pd of new Should fits.*
 
@@ -184,6 +185,20 @@ The agent picks only from rule-defined adjustments and shows "What changed and w
 
 **BL-38 · Manual steps** · *F16 · Could · 0.5 pd* — Number per day, gentle 7-day trend, no target line (E50, D27). · **BL-39 · Reminders** · *F17, US-12 · Could · 1 pd* — *Done when:* AC-12 passes.
 
+**BL-48 · Symptom look-back** · *extends F13, F9 · Should · 1 pd · Team decision D31 (16 Dec 2026): part of the next prototype (pre-MVP v3) and the MVP · Issue [#48](https://github.com/Dhanyacode12/adaptive-health-coach/issues/48) (SB-036)*
+*As* Lena, *I want* to see how the symptoms I logged have changed over the last few weeks, *so that* I can tell whether the plan feels like it's helping and have something concrete to bring to my doctor.
+Closes the gap where feedback only flows one way today (symptom → plan change). Shown in the weekly check-in after at least 2 weeks of logs. Built from deterministic templates over her own logs, not LLM text (D22).
+*Example:* "Over the last 4 weeks you logged cravings on 5 days, compared with 9 days in the 4 weeks before. Energy was 'low' on 2 days, down from 4. This summarises what you logged; it doesn't show what caused the change."
+*Done when:*
+- The summary compares only her own logs with her own earlier logs: no scores, no charts, no comparison with other users, no streaks or badges (D5, D28).
+- Every summary carries the note "This summarises what you logged; it doesn't show what caused the change." The app never says the plan *caused* an improvement (no medical or efficacy claim; see the MDR/AI Act intended-purpose view, BL-24).
+- When symptoms get worse, the wording stays neutral and supportive, with no guilt language. A red-flag pattern still triggers the existing "see your doctor" message (BL-07).
+- The look-back never makes the plan stricter and never mentions weight, calories or BMI.
+- In the capstone it runs on BL-19 simulated users only and is labelled as synthetic in the demo.
+- Copy review: 0 strings that claim cause and effect or use progress/achievement framing.
+*Risks:* the eating-disorder trigger (RAI-3) if it reads like a progress tracker; overclaiming effectiveness; meaningless output when logs are sparse. *Assumption A18:* women find a look-back at their logged symptoms useful and reassuring, not stressful. Test in interviews (card sort) and the pilot (BL-33).
+*Capacity:* Must + Should already filled the 45 pd. As a Should, this item brings Must + Should to 46 pd, so the team still has to agree what moves down the cut order.
+
 **BL-26 · Shopping list** · *F11, US-8 · Should · 0.5 pd* · **BL-27 · Comparison mode** · *F12 · Should · 1 pd* · **BL-28 · Expert review** · *Could · 0.5 pd* · **BL-29 · Comprehension test** · *Could · 1.5 pd* — only if the buffer is unused at the end of W3.
 
 ---
@@ -194,3 +209,4 @@ The agent picks only from rule-defined adjustments and shows "What changed and w
 - [TEAM TO FILL] Re-estimate the MVP in the first planning session (three-point, person-days) and replace the AI-proposed numbers.
 - [TEAM TO FILL] Confirm the 75% focus factor (45 pd committable) and the cut order.
 - [TEAM TO FILL] Assign names to the Data/Business lead and UX lead roles.
+- [TEAM TO DECIDE] BL-48 symptom look-back is in (D31, 16 Dec), which puts Must + Should at 46 of 45 pd. Agree what moves down the cut order to make room.

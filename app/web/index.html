@@ -45,7 +45,19 @@ input,select{font-family:inherit}
       <button onClick="{{pb.go}}" aria-pressed="{{pb.on}}" style="border-radius: 10px; height: 32px; padding: 0 12px; font-weight: 700; background: {{pb.bg}}; color: {{pb.fg}}; border: 1px solid #D9A441">{{pb.label}}</button>
     </sc-for>
     <button onClick="{{resetPersona}}" style="border-radius: 10px; height: 32px; padding: 0 12px; font-weight: 600; background: #FFFFFF; color: #6B5320; border: 1px solid #D9A441">Reset demo data</button>
-    <span style="margin-left: auto">{{modelLine}}</span>
+    <span style="margin-left: 8px; font-weight: 700">AI model</span>
+    <sc-for list="{{aiBtns}}" as="ab" hint-placeholder-count="2">
+      <button onClick="{{ab.go}}" aria-pressed="{{ab.on}}" disabled="{{ab.busy}}" style="border-radius: 10px; min-height: 32px; padding: 4px 12px; font-weight: 700; background: {{ab.bg}}; color: {{ab.fg}}; border: 1px solid {{ab.border}}; opacity: {{ab.opacity}}">{{ab.label}}</button>
+    </sc-for>
+    <span style="flex: 1 1 100%; display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center">
+      <sc-for list="{{aiPicks}}" as="ap" hint-placeholder-count="2">
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700">{{ap.label}}
+          <select options="{{ap.options}}" value="{{ap.value}}" onChange="{{ap.pick}}" disabled="{{ap.busy}}" style="height: 34px; border-radius: 10px; border: 1px solid #D9A441; background: #FFFFFF; color: #6B5320; font-size: 13px; font-weight: 600; padding: 0 8px; max-width: 100%"></select>
+        </label>
+      </sc-for>
+    </span>
+    <span role="status" style="flex: 1 1 100%">{{modelLine}}</span>
+    <sc-if value="{{hasAiNote}}" hint-placeholder-val="{{ false }}"><span role="alert" style="flex: 1 1 100%; color: #9B3B2E; font-weight: 700">{{aiNote}}</span></sc-if>
   </div>
   <!-- NAV -->
   <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
@@ -109,6 +121,7 @@ input,select{font-family:inherit}
               </sc-for>
             </div>
           </sc-if>
+          <sc-if value="{{m.hasBy}}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #6B5320; margin: -4px 0 4px 4px">{{m.by}}</div></sc-if>
         </sc-for>
         <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
           <div aria-label="Coach is typing" style="align-self: flex-start; background: #F2F6F0; padding: 14px 16px; border-radius: 14px; display: flex; gap: 5px">
@@ -597,7 +610,8 @@ input,select{font-family:inherit}
 </template>
 <script>
 /* Minimal standalone runtime for the prototype template:
-   {{holes}}, <sc-if value>, <sc-for list as>, on* events, ref, value. */
+   {{holes}}, <sc-if value>, <sc-for list as>, on* events, ref, value,
+   <select options> with [{value, label}] (the HTML parser drops <sc-for> inside a select). */
 (function () {
   var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
   var ONLY = /^\{\{\s*([^}]*?)\s*\}\}$/;
@@ -647,7 +661,8 @@ input,select{font-family:inherit}
       }
       if (name === 'ref') { el.__ref = evalExpr(raw, scope); continue; }
       var val = raw.indexOf('{{') < 0 ? raw : evalExpr(raw, scope);
-      if (name === 'value' && (tag === 'input' || tag === 'textarea')) { el.__value = val == null ? '' : String(val); continue; }
+      if (tag === 'select' && name === 'options') { (val || []).forEach(function (o) { el.appendChild(new Option(o.label, o.value)); }); continue; }
+      if (name === 'value' && (tag === 'input' || tag === 'textarea' || tag === 'select')) { el.__value = val == null ? '' : String(val); continue; }
       if (val === false || val == null) continue;
       el.setAttribute(name, val === true ? '' : String(val));
     }
@@ -686,8 +701,8 @@ input,select{font-family:inherit}
       if (live.getAttribute(at.name) !== at.value) live.setAttribute(at.name, at.value);
     }
     live.__h = fresh.__h; live.__ref = fresh.__ref;
+    morphChildren(live, Array.prototype.slice.call(fresh.childNodes)); // before the value: a select needs its options first
     if ('__value' in fresh) { live.__value = fresh.__value; if (live.value !== fresh.__value) live.value = fresh.__value; }
-    morphChildren(live, Array.prototype.slice.call(fresh.childNodes));
   }
   function same(a, b) { return a.nodeType === b.nodeType && (a.nodeType !== 1 || a.tagName === b.tagName); }
   function morphChildren(parent, freshKids) {
@@ -704,7 +719,7 @@ input,select{font-family:inherit}
     // fresh nodes are real DOM already; set input values on insert
     if (f.nodeType === 1) {
       if ('__value' in f) f.value = f.__value;
-      var ins = f.querySelectorAll('input,textarea');
+      var ins = f.querySelectorAll('input,textarea,select');
       for (var k = 0; k < ins.length; k++) if ('__value' in ins[k]) ins[k].value = ins[k].__value;
     }
     return f;

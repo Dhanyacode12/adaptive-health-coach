@@ -35,7 +35,7 @@ The course asks for one deep data feature on real data, built as a baseline and 
 |---|---|
 | **v1 – baseline** | "Most popular recipes" (count × mean rating), after the deterministic PCOS/PMOS rule filter |
 | **v2 – improved** | Content features (ingredients, tags, nutrients) + collaborative signal + the user's preferences, after the same rule filter |
-| **Comparison** | Same held-out real ratings (per-user temporal hold-out, users with ≥ 5 ratings). Metric fixed **before** training (proposed: Recall@10, NDCG@10). Separate cold-start evaluation with persona preferences. |
+| **Comparison** | Same held-out real ratings: per-user temporal hold-out (newest 20%), users with ≥ 5 ratings, liked = 5 stars, candidates after the rule filter. Metric fixed **before** training: Recall@10 (headline), NDCG@10, catalogue coverage; v2 wins if the 95% bootstrap CI of the Recall@10 gain is above 0. Separate cold-start evaluation. Details: [evaluation protocol](docs/evaluation-protocol.md). |
 
 ## Architecture at a glance
 ```

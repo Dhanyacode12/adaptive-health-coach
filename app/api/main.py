@@ -12,6 +12,7 @@ import re
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
@@ -19,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, insert, update
 
-from src import config
+from src import config, llm
 from src.agent import answer, chat
 from src.data import db, repo, seed
 from src.llm import model_name, vision_model
@@ -129,7 +130,8 @@ def _state(pid: int) -> dict:
         d = t - timedelta(days=back)
         week.append(["Today" if back == 0 else d.strftime("%a")[:2], sum(a["minutes"] or 0 for a in acts if a["day"] == d)])
     return {
-        "version": config.VERSION, "model": model_name(), "ai_mode": config.AI_MODE, "index_ready": index_ready(),
+        "version": config.VERSION, "model": model_name(), "ai_mode": llm.get_mode(), "index_ready": index_ready(),
+        "ai": llm.describe(),
         "persona": {"id": pid, "name": p.name, "age": prow["age"], "allergies": p.allergies, "diet": p.diet, "cuisine": p.cuisine,
                     "budget": pr["budget_eur_week"], "goals": pr["goals"], "fitness": pr["fitness_level"],
                     "assumptions": pr["assumptions"] or []},
@@ -144,7 +146,25 @@ def _state(pid: int) -> dict:
     }
 
 
+def _tag(msg: dict) -> dict:
+    """Says who wrote this answer: the cloud model, the local model, or no AI at all. Shown, not stored."""
+    name = llm.answered_by()
+    if msg["kind"] == "safety":
+        by = "Safety rule, no AI answer"
+    elif name:
+        by = f"{'Local' if llm.get_mode() == 'local' else 'Cloud'} · {name.split('/')[-1]}"
+    else:
+        by = "Fixed text, no AI answer"
+    return {**msg, "answered_by": by}
+
+
 # ---------- request bodies ----------
+class AiModeIn(BaseModel):
+    mode: Literal["api", "local"]
+    answers: str | None = None  # model names from the list in src/config.py; empty = keep the current one
+    photos: str | None = None
+
+
 class ChatIn(BaseModel):
     persona: int
     text: str = Field(min_length=1, max_length=1500)
@@ -189,7 +209,19 @@ class ScanConfirmIn(BaseModel):
 # ---------- endpoints ----------
 @app.get("/api/health")
 def health():
-    return {"ok": True, "version": config.VERSION, "ai_mode": config.AI_MODE, "model": model_name(), "index_ready": index_ready()}
+    return {"ok": True, "version": config.VERSION, "ai_mode": llm.get_mode(), "model": model_name(), "index_ready": index_ready()}
+
+
+@app.post("/api/ai-mode")
+def ai_mode(body: AiModeIn):
+    """Facilitator switch: cloud or local, and which model. Keeps the old setting if the new one can't run."""
+    try:
+        llm.set_mode(body.mode, body.answers, body.photos)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except llm.ModelUnavailable as e:
+        raise HTTPException(409, str(e))
+    return llm.describe()
 
 
 @app.get("/api/state")
@@ -200,12 +232,14 @@ def state(persona: int = 1):
 @app.post("/api/chat")
 async def chat_turn(body: ChatIn):
     pid = _pid(body.persona)
+    llm.start_tracking()
     msg = await chat.handle(pid, body.text)
-    return {"message": msg, "state": _state(pid)}
+    return {"message": _tag(msg), "state": _state(pid)}
 
 
 async def _system_turn(pid: int, user_text: str, message: str, trigger: str, query: str, adjustments=None) -> dict:
     """A log or button that may change the plan: store the log line, run the agent loop with a fixed trigger."""
+    llm.start_tracking()
     chat.store(pid, "user", user_text, intent="log")
     kw = {"adjustments": adjustments} if adjustments else {}
     try:
@@ -214,7 +248,7 @@ async def _system_turn(pid: int, user_text: str, message: str, trigger: str, que
         log.warning("plan change failed (%s, trigger=%s): %s", e.__class__.__name__, trigger, repr(e)[:300])
         msg = {"kind": "text", "text": chat._error_text(e), "sources": [], "changed": False}
     chat.store(pid, "coach", msg["text"], kind=msg["kind"], title=msg.get("title"), intent="plan_change", citations=msg.get("sources"))
-    return {"message": msg, "state": _state(pid)}
+    return {"message": _tag(msg), "state": _state(pid)}
 
 
 @app.post("/api/meals/{slot}/swap")
@@ -262,7 +296,7 @@ async def checkin(body: CheckinIn):
         chat.store(pid, "user", log, intent="log")
         msg = {"kind": "text", "text": "Thank you! You're doing really well. I'll keep next week similar.", "sources": [], "changed": False}
         chat.store(pid, "coach", msg["text"], intent="log")
-        return {"message": msg, "state": _state(pid)}
+        return {"message": _tag(msg), "state": _state(pid)}
     # The model may choose only from the adjustments the rules allow (architecture 4.3, check-in).
     return await _system_turn(pid, log, f"Weekly check-in answers: {'; '.join(x for x in parts if x)}. Adapt today's plan with "
                               "at most 2 changes that fit these answers.", "checkin", "PCOS lifestyle cravings energy protein fibre")
@@ -286,7 +320,7 @@ async def cycle(body: CycleIn):
     if body.flow and body.flow.lower() == "heavy" and "cramps" in syms:
         st = rules.STOPS["cycle_red_flag_stop"]
         repo.log_safety(pid, st.rule_id, "keyword")
-        return {"message": {"kind": "safety", "title": st.title, "text": st.text, "sources": [{"source": st.source}], "stored": False}, "state": _state(pid)}
+        return {"message": _tag({"kind": "safety", "title": st.title, "text": st.text, "sources": [{"source": st.source}], "stored": False}), "state": _state(pid)}
     if syms & {"cravings", "fatigue", "cramps"} or body.period_today:
         return await _system_turn(pid, log, f"Cycle log today: {'; '.join(parts)}. Adapt today's plan if it helps "
                                   "(cramps or fatigue → gentler workout; cravings → more protein at breakfast).", "cycle_log",
@@ -294,7 +328,7 @@ async def cycle(body: CycleIn):
     chat.store(pid, "user", log, intent="log")
     msg = {"kind": "text", "text": "Thanks for logging! I'll keep an eye on patterns over the next weeks.", "sources": [], "changed": False}
     chat.store(pid, "coach", msg["text"], intent="log")
-    return {"message": msg, "state": _state(pid)}
+    return {"message": _tag(msg), "state": _state(pid)}
 
 
 @app.post("/api/activity")
@@ -310,7 +344,7 @@ async def activity(body: ActivityIn):
     chat.store(pid, "user", log, intent="log")
     msg = {"kind": "text", "text": "Nice! Your minutes are added to your week. Any movement counts.", "sources": [], "changed": False}
     chat.store(pid, "coach", msg["text"], intent="log")
-    return {"message": msg, "state": _state(pid)}
+    return {"message": _tag(msg), "state": _state(pid)}
 
 
 @app.post("/api/shop/toggle")

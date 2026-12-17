@@ -15,10 +15,10 @@ flowchart LR
   API["① Backend<br/>FastAPI"]
   SAFE["⑥ Safety guard<br/>rules in code"]
   RAG["② Routed RAG<br/>guideline search + citation"]
-  MCP["③ MCP server<br/>plan tools"]
-  LLM["④ AI model<br/>local or EU API"]
+  MCP["③ MCP server<br/>plan + scan tools"]
+  LLM["④ AI model<br/>local or Groq (demo)"]
   DB[("⑤ Postgres<br/>profile, plan, logs")]
-  SCAN["⑦ Dish scan<br/>vision + levels"]
+  SCAN["⑦ Dish scan<br/>vision + tool loop"]
   WEB --> API
   API <--> SAFE
   API --> RAG
@@ -27,6 +27,7 @@ flowchart LR
   RAG -.-> LLM
   MCP -.-> LLM
   SCAN -.-> LLM
+  SCAN --> MCP
   MCP --> DB
   API --> DB
   classDef s1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -46,19 +47,19 @@ flowchart LR
 ```
 *Every request goes through the backend; the AI model works only inside steps that code opens for it. Dashed = exact model still to be chosen (SB-035).*
 
-**In plain words, like a small restaurant:** the phone app is the **dining room**, the backend the **kitchen**, the AI model the **cook**, the guideline library the **recipe book**, the safety guard the **head chef** who checks every order and every plate, the plan tools the **kitchen assistants**, and the database the **pantry and notebook**.
+**In plain words, like a small restaurant:** the phone app is the **dining room**, the backend the **kitchen**, the AI model the **cook**, the guideline library the **recipe book**, the safety guard the **head chef** who checks every order and every plate, the tools the **kitchen assistants**, and the database the **pantry and notebook**.
 
 ## The 7 segments and our provisional decisions
 
 | # | Segment | In plain words | Provisional decision | Status |
 |---|---|---|---|---|
-| ① | [App and hosting](01-app-and-hosting.md) | Dining room + kitchen | Prototype v2 HTML as a thin web app + one **FastAPI** backend; runs on a **laptop** (fully local) or in an **EU cloud**, same containers | ✅ proposed |
+| ① | [App and hosting](01-app-and-hosting.md) | Dining room + kitchen | Prototype v2 HTML as a thin web app + one **FastAPI** backend; **capstone:** on our computer, shown in a phone preview; **later:** a real phone connected to our own local server | ✅ decided 17 Dec |
 | ② | [AI pipeline](02-ai-pipeline.md) | How an order is handled | **Routed RAG:** safety check → LLM router → guideline search with a "no source found" threshold → output check; every health claim cited | ✅ proposed |
-| ③ | [Tools and MCP](03-tools-and-mcp.md) | Kitchen assistants | Plan tools (`swap_meal`, `adapt_meal`, `adapt_workout`) on an **MCP server**; the LLM calls them in an **agent loop**, max 5 checked calls | ✅ proposed |
-| ④ | [Models](04-models.md) | The cook | **Local open-weight model first** (Ollama), **EU API as fallback**; one switch `AI_MODE=local\|api`. Embeddings + vector index: requirements set, product open | ⏳ pending [SB-035](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40) |
+| ③ | [Tools and MCP](03-tools-and-mcp.md) | Kitchen assistants | Plan tools (`swap_meal`, `adapt_meal`, `adapt_workout`) and read-only scan tools (`get_nutrients`, `compute_levels`) on an **MCP server**; the LLM calls them in an **agent loop**, max 5 checked calls | ✅ proposed |
+| ④ | [Models](04-models.md) | The cook | **Local LLM** (Ollama) plus the **Groq API** for the demo, fictional data only; one switch. **Later:** EU-only services. First models selected: [tool options](tool-options.md) | ⏳ pending [SB-035](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40) |
 | ⑤ | [Data and memory](05-data-and-memory.md) | Pantry and notebook | **Postgres** in both setups; memory = recent chat + visible profile/preferences; safety stops and scans **never stored** | ✅ proposed |
 | ⑥ | [Safety](06-safety.md) | Head chef | **Layered:** keyword rules + LLM safety label (stop if either fires) + output and plan checks, all in code | ✅ proposed (rule content: [SB-011](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11)) |
-| ⑦ | [Dish scan](07-dish-scan.md) | Tasting a plate | **Vision model** names the dish, Lena confirms, code computes *plenty / some / a little*; nothing saved | ✅ proposed |
+| ⑦ | [Dish scan](07-dish-scan.md) | Tasting a plate | **Vision model** names the dish, Lena confirms, then the LLM calls the scan tools in an **agent loop**; code computes *plenty / some / a little*; nothing saved | ✅ proposed |
 
 > [!NOTE]
 > **Tested in practice:** pre-MVP v3 runs this architecture end to end on a laptop. What it proved and what is still to prove: [proof-v3.md](proof-v3.md).
@@ -66,12 +67,12 @@ flowchart LR
 ## Still open
 
 > [!IMPORTANT]
-> - **Models** (LLM, vision, embeddings, vector index): [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec**, ⚠️ no owner yet.
+> - **Models** (LLM, vision, embeddings, vector index): [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec** (Tim, Irem, Dhanya). Free candidates: [tool options](tool-options.md).
 > - **Rule content** (stop cases, plan rules, allowed adjustments): [SB-011 #11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11), by **Thu 31 Dec**.
-> - **EU hosting provider** and **price data** for the shopping budget: no issue yet → [suggested follow-ups](follow-up-issues.md).
+> - **Price data** for the shopping budget: no issue yet → [suggested follow-ups](follow-up-issues.md).
 
 > [!WARNING]
-> **Effort:** MCP server, two setups and the dish scan add about **11 person-days** on top of the plan. The team decides at S2 planning (Mon 28 Dec) what to simplify.
+> **Effort:** MCP server, laptop setup and the dish scan add about **9.5 person-days** on top of the plan. The team decides at S2 planning (Mon 28 Dec) what to simplify.
 
 ## Questions for you
 
@@ -80,7 +81,8 @@ flowchart LR
 3. **MCP with a single client:** worth it as a showcase, or risk without value?
 4. How would you set and validate the **"no source found" threshold** for a few thousand guideline chunks?
 5. What's missing in our **trust boundaries and telemetry** (no message text in traces) for health data in `api` mode?
+6. Which of the **[free tool options](tool-options.md)** would you pick or rule out?
 
 ---
 
-**More detail:** [appendix](appendix-details.md) (feature table, components, trust boundaries, options considered, all decisions, risks) · [suggested follow-up issues](follow-up-issues.md) · [mock database](mock-db/)
+**More detail:** [tool options](tool-options.md) · [appendix](appendix-details.md) (feature table, components, trust boundaries, options considered, all decisions, risks) · [suggested follow-up issues](follow-up-issues.md) · [mock database](mock-db/)

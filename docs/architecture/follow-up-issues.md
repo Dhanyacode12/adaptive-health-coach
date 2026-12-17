@@ -3,13 +3,13 @@
 > **Suggestions. Created on the board after the architecture draft is approved.**
 > Source: [architecture overview](README.md) (SB-009). Format: [working agreement](../working-agreement.md#definition-of-ready). `SB-new-n` numbers are replaced with real issue numbers when created.
 
-**Effort check:** the new issues below add about **11 pd**. Together with the existing plan (~45 committable pd), S3–S4 are over capacity. At S2 planning, decide what to cut first (proposal: Should features activity, shopping and progress keep their v2 look with seed data; cloud setup kept minimal).
+**Effort check:** the new issues below add about **9.5 pd** (without the EU cloud setup, which moved to after the capstone). Together with the existing plan (~45 committable pd), S3–S4 are over capacity. At S2 planning, decide what to cut first (proposal: Should features activity, shopping and progress keep their v2 look with seed data).
 
 ## A. Existing issues: suggested scope changes
 
 | Issue | Today | Suggested change |
 |---|---|---|
-| [#40 SB-035](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40) Spike: test LLMs, embedding model and vector database | Compare API vs. open-weight LLMs, vector DBs, one embedding model | Add: **local (Ollama) vs. EU API** under the `AI_MODE` switch; tool calls **over MCP in a loop**; the SB-003 test questions (English only); speed on the demo laptop; **vision model** on a small dish-photo set. **Assign an owner; decide by Thu 31 Dec.** ([04 Models](04-models.md)) |
+| [#40 SB-035](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40) Spike: test LLMs, embedding model and vector database | Compare API vs. open-weight LLMs, vector DBs, one embedding model | Add: **local (Ollama) vs. Groq API** under the `AI_MODE` switch; tool calls **over MCP in a loop**; the SB-003 test questions (English only); speed on the demo laptop; **vision model** on a small dish-photo set. **Assign an owner; decide by Thu 31 Dec.** ([04 Models](04-models.md)) |
 | [#23 SB-022](https://github.com/Dhanyacode12/adaptive-health-coach/issues/23) Streamlit skeleton | Streamlit skeleton for the midterm | Rename: **"Web app skeleton: prototype v2 wired to the backend"**: split v2 into `index.html` + `app.js`, call `GET /plan/week` and a stub `POST /chat`, loading and error states. (4.1) |
 | [#29 SB-028](https://github.com/Dhanyacode12/adaptive-health-coach/issues/29) Streamlit demo: all screens | All screens in Streamlit | Rename: **"Web app: all v2 screens on the real API for Lena and Anna"**, plus the facilitator panel (persona switch, baseline/improved toggle). (4.1) |
 | [#26 SB-025](https://github.com/Dhanyacode12/adaptive-health-coach/issues/26) Guideline retrieval index + grounded chat coach | Retrieval index + grounded chat | Add: **routed RAG**: router call with intent + safety label (schema), "no source found" threshold in code, citations; **thread memory** (last messages + summary, expiry). (4.2, 4.5) |
@@ -61,21 +61,25 @@ Ordered by sprint and dependency.
 - **Type:** Story · **Estimate:** 1.5 pd · **Sprint:** S4 · **Depends on:** SB-new-4, SB-025 · **Ref:** [03 Tools and MCP](03-tools-and-mcp.md)
 - **Story:** As Lena, when I write "I'm tired and don't like salmon", the coach adapts my plan in one turn and explains why with a source.
 - **Acceptance criteria:**
-  - [ ] The loop runs only for intent `plan_change`; at most 5 tool calls; malformed calls go back to the LLM as errors
+  - [ ] In the chat, the loop runs only for intent `plan_change` (the dish scan reuses it, SB-new-6); at most 5 tool calls; malformed calls go back to the LLM as errors
   - [ ] The backend checks the allowed tool and arguments before every MCP call
   - [ ] After the loop, RAG explains the change with a citation; output checks pass
   - [ ] Works in `AI_MODE=local` and `api` on 5 test messages
 
-### [SB-new-6] Dish scan: vision call, confirm step, levels, tip
-- **Type:** Story · **Estimate:** 2 pd · **Sprint:** S4 · **Depends on:** SB-new-2, SB-020, SB-035 (vision model) · **Ref:** [07 Dish scan](07-dish-scan.md)
+### [SB-new-6] Dish scan: vision call, confirm step, agent loop, tip
+- **Type:** Story · **Estimate:** 2 pd (set before the agent loop was added; re-check at S2 planning) · **Sprint:** S4 · **Depends on:** SB-new-2, SB-new-4, SB-new-5, SB-020, SB-035 (vision model) · **Ref:** [07 Dish scan](07-dish-scan.md)
 - **Story:** As Lena, I photograph my dish, confirm or correct what the coach recognised, and see how balanced it is plus one tip, without anything being saved.
 - **Acceptance criteria:**
   - [ ] Vision call via `AI_MODE` returns schema-checked JSON `{dish, ingredients, confidence, unsure}`
   - [ ] Unsure or not food → "type it instead" search over the recipe table
-  - [ ] Levels (plenty / some / a little) computed in code by composition; no grams, calories or portions shown
+  - [ ] After Lena confirms, the LLM calls `get_nutrients` and `compute_levels` on the MCP server in a loop; at most 5 calls, each checked by the backend
+  - [ ] "Not found" goes back to the LLM, which can try another name; if the loop ends without a result, no levels are shown
+  - [ ] Levels (plenty / some / a little) computed in code by composition, never by the LLM; no grams, calories or portions shown
   - [ ] One tip with a citation passes the output checks; nothing about the scan is stored (test)
 
-### [SB-new-7] EU cloud setup
+### [SB-new-7] EU cloud setup – later, not in the capstone
+> **Moved out on 17 Dec 2026:** the capstone demo runs on our computer. The outlook is a real phone connected to our own local server ([decision](01-app-and-hosting.md)).
+
 - **Type:** Task · **Estimate:** 1.5 pd · **Sprint:** S4 · **Depends on:** SB-new-2 · **Ref:** [01 App and hosting](01-app-and-hosting.md), [appendix: decisions needed](appendix-details.md#decisions-needed-soon)
 - **Story:** As the team, we have an always-on link in an EU region, so that reviewers and the jury can try the app without the laptop.
 - **Acceptance criteria:**
