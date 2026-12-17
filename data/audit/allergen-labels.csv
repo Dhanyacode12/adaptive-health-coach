@@ -1,8 +1,8 @@
 id,name,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,sesame,sulphites,lupin,molluscs,unclear,labelled_by,checked_by,correction
-15586,pine nut crusted chicken with garlic and white wine,1,0,0,0,0,0,0,0,0,0,0,1,0,0,pine nuts (not an EU-listed tree nut); dry breadcrumbs,Claude (draft),,
+15586,pine nut crusted chicken with garlic and white wine,1,0,0,0,0,0,0,1,0,0,0,1,0,0,dry breadcrumbs,Claude (draft),"Irem (17 Dec, with research)","pine nuts → tree nuts: not on the EU list, but on the FDA list and proposed for the EU; blocked for tree-nut allergy to be safe"
 19027,ice cream,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
 29446,meatloaf with a bite,1,0,1,1,0,0,1,0,1,0,0,0,0,0,worcestershire sauce (fish; may contain gluten/sulphites),Claude (draft),,
-36103,cookies   cream banana pie,1,0,0,0,0,1,1,0,0,0,0,0,0,0,oreo cookies; cookies & cream ice cream (egg?); hot fudge,Claude (draft),,
+36103,cookies   cream banana pie,1,0,0,0,0,1,1,0,0,0,0,0,0,0,cookies & cream ice cream (egg?),Claude (draft),"Irem (17 Dec, with research)","checked: Oreo has wheat + soy, no milk ingredient (but milk cross-contact per Oreo UK); hot fudge has milk, no egg found"
 38538,salmon with cucumber sauce,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
 41073,on the go breakfast,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
 43327,angel food delight,1,0,1,0,0,0,1,0,0,0,0,0,0,0,angel food cake; pie filling,Claude (draft),,
@@ -10,25 +10,25 @@ id,name,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,s
 54911,irish cream cake,1,0,1,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (soy?); instant chocolate pudding mix (milk?),Claude (draft),,
 59972,family style french toast,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
 61918,laham ajeen  flat lamb pies,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),,
-64423,fresh cauliflower salad,1,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?),Claude (draft),,
-81721,pay day candy,0,0,0,0,1,0,0,0,0,0,0,0,0,0,crispix cereal (barley malt?),Claude (draft),,
+64423,fresh cauliflower salad,1,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?),Claude (draft),"Irem (17 Dec, with research)","checked: breadcrumbs gluten, mayonnaise egg (mustard varies → unclear)"
+81721,pay day candy,1,0,0,0,1,0,0,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","Crispix (corn + rice cereal): Kellogg's says not gluten-free (barley malt, wheat starch); sources conflict → gluten to be safe"
 81869,cinnamon latte,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
-84704,asparagus   peppers pasta toss,1,0,0,0,0,0,1,0,0,0,0,0,0,0,bow tie pasta (egg?); alfredo sauce,Claude (draft),,
+84704,asparagus   peppers pasta toss,1,0,0,0,0,0,1,0,0,0,0,0,0,0,bow tie pasta (egg?); alfredo sauce,Claude (draft),"Irem (17 Dec, with research)",checked: alfredo sauce milk
 94485,dutch mashed potatoes,1,0,1,0,0,0,1,0,1,0,0,0,0,0,instant mashed potatoes (milk/sulphites?),Claude (draft),,
 94983,bbq d trout by a true oregonian,0,0,1,1,0,0,0,0,0,0,0,0,0,0,,Claude (draft),,
 96246,fay s one pot macaroni and mince,1,0,0,0,0,0,1,0,0,0,1,0,0,0,tomato ketchup,Claude (draft),,
-100948,colby hash browns casserole,0,0,0,0,0,0,1,0,0,0,0,0,0,0,beef broth (celery/gluten?); frozen hash brown potatoes,Claude (draft),,
+100948,colby hash browns casserole,0,0,0,0,0,0,1,0,0,0,0,0,0,0,beef broth (celery/gluten?); frozen hash brown potatoes,Claude (draft),"Irem (17 Dec, with research)","checked: beef broth varies by brand (celery common, wheat in some cubes) → stays unclear, blocked for allergies"
 104476,brussels sprouts with bacon  pistachios and balsamic vinegar,0,0,0,0,0,0,0,1,0,0,0,1,0,0,,Claude (draft),,
 107945,spicy salmon cakes   sweet red pepper sauce,1,0,1,1,0,0,0,0,1,1,0,0,0,0,seasoned bread crumbs,Claude (draft),,
 126108,awesome lentil barley salad,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),,
-129703,coconut lime bars,1,0,1,0,0,0,1,0,0,0,0,0,0,0,coconut (not an EU-listed tree nut),Claude (draft),,
-135504,frushi,0,0,0,0,0,0,0,0,0,0,0,0,0,0,light coconut milk (coconut not EU-listed); cooking spray (soy lecithin?),Claude (draft),,
+129703,coconut lime bars,1,0,1,0,0,0,1,0,0,0,0,0,0,0,coconut (not an EU-listed tree nut),Claude (draft),"Irem (17 Dec, with research)",checked: coconut is not a tree nut (EU and FDA since 2025)
+135504,frushi,0,0,0,0,0,0,0,0,0,0,0,0,0,0,light coconut milk (coconut not EU-listed); cooking spray (soy lecithin?),Claude (draft),"Irem (17 Dec, with research)",checked: coconut milk is not a tree nut
 136814,applesauce dump cake,1,0,0,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (egg/soy?),Claude (draft),,
 146639,root beer barbecue sauce,0,0,0,1,0,0,0,0,0,0,0,0,0,0,worcestershire sauce; root beer,Claude (draft),,
 148000,chocolate and peanut butter fudge cheesecake,1,0,1,0,1,1,1,0,0,0,0,0,0,0,"vanilla wafer crumbs; semi-sweet chocolate chips (soy lecithin, milk?); peanut butter chips",Claude (draft),,
 148946,finnish salmon pasties lohipasteijat,1,0,1,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),,
 157647,awesome hot fudge sauce,0,0,0,0,0,0,1,0,0,0,0,0,0,0,unsweetened chocolate squares,Claude (draft),,
-159907,tuna sandwich  simple and delicious,1,0,1,1,0,0,0,0,0,1,0,0,0,0,"miracle whip (egg, mustard); relish (sulphites?)",Claude (draft),,
+159907,tuna sandwich  simple and delicious,1,0,1,1,0,0,0,0,0,1,0,0,0,0,"miracle whip (egg, mustard); relish (sulphites?)",Claude (draft),"Irem (17 Dec, with research)",checked: Miracle Whip = egg + mustard flour (not wheat); relish: sulphites only in some brands → stays unclear
 161850,no roux white sauce,0,0,0,0,0,0,1,0,0,0,0,0,0,0,"cornflour (UK = corn starch, gluten-free; US meaning differs)",Claude (draft),,
 163931,provencal seasoning salt,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),,
 169886,cajun chicken sandwich,1,0,1,0,0,0,1,0,0,0,0,0,0,0,cajun seasoning (celery?); thousand island dressing (egg); kaiser rolls,Claude (draft),,
@@ -56,7 +56,7 @@ id,name,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,s
 257172,tuna spook sandwiches  halloween lunch box surprise,1,0,1,1,0,0,0,0,1,0,0,0,0,0,raisins (sulphites?),Claude (draft),,
 261657,del monte  fruit cocktail cake,1,0,1,0,0,0,0,1,0,0,0,0,0,0,fruit cocktail in light syrup,Claude (draft),,
 269941,mom s vegetable soup,1,0,0,0,0,0,0,0,0,0,0,0,0,0,tomato soup (milk/gluten?); beef bouillon (celery/gluten?); frozen mixed vegetables (celery?),Claude (draft),,
-272740,rice krispies ice cream dessert,0,0,0,0,0,0,1,1,0,0,0,0,0,0,rice krispies (barley malt?); nuts (unspecified); vanilla ice cream (egg?),Claude (draft),,
+272740,rice krispies ice cream dessert,1,0,0,0,0,0,1,1,0,0,0,0,0,0,nuts (unspecified); vanilla ice cream (egg?),Claude (draft),Claude (research),Rice Krispies contain barley malt → gluten
 277508,chilli butternut squash  pumpkin  with quinoa,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),,
 281254,chicken vegetable barley soup,1,0,0,0,0,0,1,0,1,0,0,0,0,0,chicken stock (celery?),Claude (draft),,
 289010,chocolate chip zucchini cake,1,0,1,0,0,0,1,1,0,0,0,0,0,0,semi-sweet chocolate chips (soy/milk?),Claude (draft),,

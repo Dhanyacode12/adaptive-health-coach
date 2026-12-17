@@ -216,6 +216,8 @@ Food.com has **no allergen field**. Its tags are chosen by the people who upload
 
 This becomes part of BL-04/BL-05 (data) and is a G1 check. Owner: Data/Business lead.
 
+**Tree nuts in our rules = the 8 EU tree nuts + pine nuts** (pine nuts are on the FDA list and proposed for the EU; safer for Lena). Coconut is not a tree nut.
+
 **Halal** is a different case: most recipes can be made halal by buying halal meat, so it is not a hard block on meat. Only recipes with **pork, alcohol (e.g. wine in the sauce) or gelatine** are blocked for a halal diet (R-FOOD-04). *[TEAM TO DECIDE]* whether a "use halal meat" note is shown on meat recipes.
 
 ---
@@ -271,7 +273,7 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
 - [ ] **Allergen audit (4.4)** before the G1 run. Owner: Data/Business lead, with Claude:
   - [x] Load `RAW_recipes.csv` (Food.com) and draw a random sample of 100 recipes (fixed seed, so it can be repeated)
   - [x] Claude drafts allergen labels (14 EU allergens) per recipe into `data/audit/allergen-labels.csv`
-  - [ ] One team member checks and corrects every row
+  - [ ] One team member checks and corrects every row (10 of 100 done, Irem, 17 Dec)
   - [x] Run the word-list detector (step 1) on the same 100 and count misses; add missing words (round 1: 32 → 0 misses, see [data/audit/README.md](../data/audit/README.md))
   - [ ] Round 2 on a fresh sample: 0 misses for Lena's and Anna's allergens
   - [ ] Record the result (misses before/after) in the data card

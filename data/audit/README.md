@@ -12,7 +12,7 @@ Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe text
 ## Files
 - `allergen-labels.csv`: reference labels for the 100 recipes, one column per EU allergen (1 = contains it), plus `unclear` = brand-dependent products. **Drafted by Claude** by reading each ingredient list, **before** the detector was written. `checked_by` and `correction` are filled in by the team member who checks them.
 
-## Round 1 results (17 Dec 2026, labels not yet human-checked)
+## Round 1 results (17 Dec 2026)
 
 | | Missed allergens | False alarms (over-blocking) |
 |---|---|---|
@@ -23,6 +23,14 @@ Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe text
 
 **Unclear products:** 69 of 100 recipes contain at least one ingredient whose allergens depend on the brand (broth, sauce, seasoning, cake mix, chocolate chips, margarine…). The detector's `unclear()` lists them; rule R-FOOD-03 blocks such recipes for anyone with an allergy.
 
+### Human check, part 1 (Irem, 17 Dec, with research)
+10 of 100 rows checked; every open question was researched. Changes:
+- **Pine nuts → tree nuts** (recipe 15586): not on the EU list, but on the FDA list and proposed for the EU. Blocked for a tree-nut allergy to be safe.
+- **Crispix and Rice Krispies → gluten** (81721, 272740): barley malt; sources conflict, so we block.
+- Confirmed: Oreo = wheat + soy, no milk ingredient (Oreo UK warns of milk cross-contact) · hot fudge = milk, no egg found · alfredo = milk · Miracle Whip = egg + mustard flour (not wheat) · coconut is **not** a tree nut (EU, and FDA since 2025) · beef broth and relish vary by brand → stay "unclear" (blocked for allergies).
+
+The detector was updated (pine nuts, Crispix, Rice Krispies) and still has 0 misses.
+
 ## Limits (be honest in the report)
 - **Not independent yet:** the same AI drafted the labels and the word list. A team member must check every label row.
 - **Tuned on the same sample:** 0 misses on the recipes the word list was built from is optimistic. Round 2 tests a **fresh** sample.
@@ -30,7 +38,7 @@ Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe text
 - Pine nuts and coconut are not on the EU tree-nut list; they are marked unclear, not tree nuts.
 
 ## Next steps
-- [ ] A team member checks all 100 rows in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
+- [ ] A team member checks the remaining 90 rows (10 done) in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
 - [ ] Re-run the audit with the corrected labels
 - [ ] Round 2: a fresh sample (new seed), labelled before looking at the detector's output; pass = 0 missed tree nuts and 0 missed allergens for Lena and Anna
 - [ ] Record the final numbers in the Food.com data card (BL-04)
