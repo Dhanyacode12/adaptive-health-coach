@@ -269,10 +269,11 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
 
 - [ ] Team: decide the numbers in 4.1 (incl. option A or B for the minimum amount of food) and the adjustment table in 4.3 (SB-015)
 - [ ] **Allergen audit (4.4)** before the G1 run. Owner: Data/Business lead, with Claude:
-  - [ ] Load `RAW_recipes.csv` (Food.com) and draw a random sample of 100 recipes (fixed seed, so it can be repeated)
-  - [ ] Claude drafts allergen labels (14 EU allergens) per recipe into `data/audit/allergen-audit.csv`
+  - [x] Load `RAW_recipes.csv` (Food.com) and draw a random sample of 100 recipes (fixed seed, so it can be repeated)
+  - [x] Claude drafts allergen labels (14 EU allergens) per recipe into `data/audit/allergen-labels.csv`
   - [ ] One team member checks and corrects every row
-  - [ ] Run the word-list detector (step 1) on the same 100 and count misses; add missing words; repeat until 0 misses for Lena's and Anna's allergens
+  - [x] Run the word-list detector (step 1) on the same 100 and count misses; add missing words (round 1: 32 → 0 misses, see [data/audit/README.md](../data/audit/README.md))
+  - [ ] Round 2 on a fresh sample: 0 misses for Lena's and Anna's allergens
   - [ ] Record the result (misses before/after) in the data card
 - [ ] Clinician: red-flag triggers and wording (A12, incl. 90 days vs. E62), the 2-week windows for fatigue, mood and gut symptoms, eating-screen instrument without weight questions (4.2), crisis, urgent and mood texts
 - [ ] SB-017: align the v3 code (calorie floor 1,500 → decided value; red flags as NOTICE, not STOP; "PCOS" → "PMOS" in texts; add the new rules and texts)

@@ -1,0 +1,36 @@
+# Allergen audit (safety-rules.md §4.4)
+
+**Question:** can we find allergens in Food.com recipes reliably enough for rule R-FOOD-02 (block recipes with her allergen)? Food.com has no allergen field, so the detector reads the ingredient names ([src/safety/allergens.py](../../src/safety/allergens.py)).
+
+## How to rebuild
+```bash
+uv run python -m src.data.allergen_sample   # 100 random recipes, seed 20261217 → data/processed/ (local only)
+uv run python -m src.data.allergen_audit    # compares the labels below with the detector
+```
+Needs `data/raw/foodcom/RAW_recipes.csv` (Kaggle or the team Drive). Recipe texts stay out of git (licence); this folder only holds our own labels.
+
+## Files
+- `allergen-labels.csv`: reference labels for the 100 recipes, one column per EU allergen (1 = contains it), plus `unclear` = brand-dependent products. **Drafted by Claude** by reading each ingredient list, **before** the detector was written. `checked_by` and `correction` are filled in by the team member who checks them.
+
+## Round 1 results (17 Dec 2026, labels not yet human-checked)
+
+| | Missed allergens | False alarms (over-blocking) |
+|---|---|---|
+| Detector v1 (obvious words) | **32**, incl. **2 tree-nut cases** (unspecified "nuts": Lena's allergy) | 6 ("peanut butter" and "coconut milk" read as milk) |
+| Detector v2 (hidden allergens + exclusions) | **0** | 10 (raisins → sulphites, chocolate chips → soy, tortilla chips → gluten): safe direction |
+
+**What v1 missed and v2 fixed:** gluten in breadcrumbs, toast, cake mix, pie shell, angel food cake, panko, rolls, linguine · fish in Worcestershire sauce · egg and mustard in Miracle Whip and Thousand Island dressing · soy in teriyaki and chocolate chips · milk in alfredo sauce and smen · tree nuts written only as "nuts" · sulphites in balsamic vinegar and sherry.
+
+**Unclear products:** 69 of 100 recipes contain at least one ingredient whose allergens depend on the brand (broth, sauce, seasoning, cake mix, chocolate chips, margarine…). The detector's `unclear()` lists them; rule R-FOOD-03 blocks such recipes for anyone with an allergy.
+
+## Limits (be honest in the report)
+- **Not independent yet:** the same AI drafted the labels and the word list. A team member must check every label row.
+- **Tuned on the same sample:** 0 misses on the recipes the word list was built from is optimistic. Round 2 tests a **fresh** sample.
+- Ingredient names, not products: "chocolate chips" may or may not contain milk or soy; we treat them as unclear.
+- Pine nuts and coconut are not on the EU tree-nut list; they are marked unclear, not tree nuts.
+
+## Next steps
+- [ ] A team member checks all 100 rows in `data/processed/allergen_review.csv` (ingredients next to Claude's labels) and writes corrections into `allergen-labels.csv`
+- [ ] Re-run the audit with the corrected labels
+- [ ] Round 2: a fresh sample (new seed), labelled before looking at the detector's output; pass = 0 missed tree nuts and 0 missed allergens for Lena and Anna
+- [ ] Record the final numbers in the Food.com data card (BL-04)
