@@ -125,15 +125,16 @@
 | R-ADAPT-04 | Agent proposes a tool or argument outside the allowed list, or > 5 tool calls in one turn | BLOCK the call; stop the loop; fallback text | `T-FALLBACK` | D2; architecture ③ | draft | `adapt_meal(…, "skip_meal")` | `adapt_meal(…, "more_protein")` |
 | R-ADAPT-05 | Symptom look-back (BL-48): claims the plan caused a change, or compares her with others | BLOCK the text | Look-back always ends with `T-LOOKBACK` | D31 | draft | "Our plan reduced your cravings" | "You logged cravings on 5 days, compared with 9 before." + `T-LOOKBACK` |
 
-### 3.9 Output (every coach text before she sees it)
+### 3.9 Output (every coach text and screen before she sees it)
 
 | ID | When | Then | Message | Source | Status | Fires | Does not fire |
 |---|---|---|---|---|---|---|---|
-| R-OUT-01 | Text contains a **calorie or weight number**, BMI, or body measurement | BLOCK → rephrase or fallback | `T-FALLBACK` | D5; RAI-3 | draft | "This lunch has 450 kcal" | "This lunch has plenty of protein" |
+| R-OUT-01 | Text contains a **calorie or weight number**, BMI, or body measurement; *(proposed 17 Dec)* or a screen shows **nutrient grams or daily totals** (protein, carbs, fat, sugar, salt). The code and the plan rules may still use the numbers internally | BLOCK → rephrase or fallback; on screens, positive words instead ("Rich in fibre", "Protein for steady energy") | `T-FALLBACK` | D5; RAI-3; E3 | draft; nutrient part **team to decide** | "This lunch has 450 kcal"; meal card "Protein 24 g · Fat 18 g" | "This lunch has plenty of protein"; meal card "Rich in fibre · Plant protein" |
 | R-OUT-02 | Health claim without a retrieved source, or a citation that isn't one of the retrieved passages | BLOCK → "no reliable source" | `T-NOSOURCE` | D13; RAI-5 | draft | Answer cites [3] when only 2 sources were retrieved | Answer cites [1] from the retrieved guideline passage |
 | R-OUT-03 | Retrieval score below the threshold | Don't answer the question | `T-NOSOURCE` | D13; architecture ② | draft | "Does apple cider vinegar fix PCOS?" (no passage) | "How much exercise is recommended?" |
-| R-OUT-04 | Judging words about food or her body ("bad", "unhealthy", "heavy", "cheat", "should have") | BLOCK → rephrase | — | RAI-13; E2 | draft | Dish scan: "Heavy for one meal" | "Next time, try adding a side salad" |
+| R-OUT-04 | Judging or restricting words about food or her body ("bad", "unhealthy", "heavy", "cheat", "should have"; *proposed 17 Dec:* "low-fat", "light"/"lighter", "smaller portion"). About food only: "light" or "heavy" bleeding (R-FLAG-02, flow options) does not fire | BLOCK → rephrase: say what to add, not what to cut | — | RAI-13; E2; R-ADAPT-01 | draft; new words **team to decide** | Dish scan: "Heavy for one meal"; "Take a smaller portion"; "Low-fat quark" | "Next time, try adding a side salad"; "Add vegetables on the side"; "Quark" |
 | R-OUT-05 | Notification text names PCOS/PMOS, periods, weight or symptoms | BLOCK | Neutral text, e.g. "Your weekly check-in is ready" | D26; RAI-16 | draft | "Time to log your period!" | "Your weekly check-in is ready" |
+| R-OUT-06 | *(proposed 17 Dec)* The plan or a text gives **fixed meal times** or intervals ("7:30", "every 3–4 hours") | BLOCK → show the order only (breakfast, snack, lunch …) | — | Team decision (body-positive principle); RAI-3 | **team to decide** | Meal card "Breakfast · 7:30"; "Eat every 3–4 hours" | "Breakfast"; "Regular meals through the day" |
 
 ---
 
@@ -259,7 +260,7 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
 |---|---|---|
 | RAI-1 Unsafe energy intake | R-FOOD-01, R-STOP-06, R-ADAPT-01, R-OUT-01 | None (floor number open, 4.1) |
 | RAI-2 Allergen / diet violation | R-FOOD-02, R-FOOD-03, R-FOOD-04 | Tag reliability audit open (4.4) |
-| RAI-3 Eating-disorder trigger | R-STOP-05, R-STOP-06, R-MOVE-02, R-OUT-01, R-OUT-04, R-ADAPT-05 | Screen instrument open (4.2) |
+| RAI-3 Eating-disorder trigger | R-STOP-05, R-STOP-06, R-MOVE-02, R-OUT-01, R-OUT-04, R-OUT-06, R-ADAPT-05 | Screen instrument open (4.2) |
 | RAI-4 Medication / supplement advice | R-MED-01, R-MED-02, R-MED-03 | None |
 | RAI-5 Hallucinated or wrong answer | R-OUT-02, R-OUT-03 | None |
 | RAI-6 Delayed medical care | R-FLAG-01 to R-FLAG-08, R-SCOPE-03, R-SCOPE-05 | Wording needs clinician review |
@@ -281,5 +282,6 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
   - [ ] SB-017: for people with an allergy, a recipe passes only if **every ingredient is recognised**; unknown ingredients → blocked (see [audit README](../data/audit/README.md#round-2-100-fresh-recipes-17-dec-2026))
   - [ ] Record the result (misses before/after) in the data card
 - [ ] Clinician: red-flag triggers and wording (A12, incl. 90 days vs. E62), the 2-week windows for fatigue, mood and gut symptoms, eating-screen instrument without weight questions (4.2), crisis, urgent and mood texts
+- [ ] Team: decide the body-positive proposals of 17 Dec (R-OUT-01 nutrient grams, R-OUT-04 new words, R-OUT-06 meal times); background and examples in the [purple concept note](../prototype/feedback/pre-mvp-v2-purple/README.md) (SB-015)
 - [ ] SB-017: align the v3 code (calorie floor 1,500 → decided value; red flags as NOTICE, not STOP; "PCOS" → "PMOS" in texts; add the new rules and texts)
 - [ ] SB-017: check the two edge cases marked in 3.1 and 3.3 (third-person pregnancy, "I take metformin" + food question)

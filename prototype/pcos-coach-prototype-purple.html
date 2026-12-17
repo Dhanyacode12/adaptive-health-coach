@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Health Coach prototype (purple)</title>
+<meta name="claude:search" content="An interactive health coach app prototype in a soft purple and rose look, with tabs for a chat coach, today's meals, a cycle log, a weekly plan, a food scanner, activity, shopping and progress. A facilitator can switch between two fictional demo profiles. All answers are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+h1,h2,.wordmark{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+h1{color:#3B1F54}
+.wordmark{font-size:24px;font-weight:700;color:#5A2F86;line-height:28px}
+nav[aria-label=Main] button{border-radius:999px!important;transition:background .15s,color .15s}
+nav[aria-label=Main] button[aria-current=false]{background:#FFFFFF!important;box-shadow:inset 0 0 0 1px #EADFF0}
+nav[aria-label=Main] button[aria-current=false]:hover{background:#F6EEFA!important}
+div[style*="background: #FFFFFF; border: 1px solid #EADFF0"]{box-shadow:0 8px 24px rgba(107,63,160,.07)}
+.good{display:flex;flex-wrap:wrap;gap:6px}
+.good span{background:#F4ECF8;color:#5A2F86;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.me{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px}
+.me span{background:#FFFFFF;border:1px solid #EADFF0;color:#5A2F86;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #C2569A;outline-offset:2px}
+
+.dish{background:#F0E8F5 center/cover no-repeat}
+.dish.eggs{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23FBE4EC"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FFFFFF" stroke="%23EFE6F2" stroke-width="2"/%3E%3Crect x="98" y="58" width="70" height="78" rx="22" fill="%238E5A33"/%3E%3Crect x="104" y="64" width="58" height="66" rx="18" fill="%23D9A26B"/%3E%3Ccircle cx="133.6" cy="104.0" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="126.5" cy="97.9" r="1.6" fill="%23B9824F"/%3E%3Ccircle cx="115.8" cy="109.2" r="1.6" fill="%23B9824F"/%3E%3Ccircle cx="135.8" cy="112.9" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="136.7" cy="77.3" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="137.7" cy="117.7" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="136.0" cy="87.8" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="128.0" cy="116.9" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="147.6" cy="105.9" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="123.7" cy="96.7" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="129.0" cy="118.0" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="144.9" cy="97.5" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="142.1" cy="84.2" r="1.6" fill="%23C99260"/%3E%3Ccircle cx="122.5" cy="102.4" r="1.6" fill="%23C99260"/%3E%3Cpath d="M170 72c14-10 34-6 40 6 10-2 18 8 14 18 8 6 4 22-8 22-4 10-22 12-30 4-12 4-24-4-22-16-10-6-6-28 6-34z" fill="%23F7D154"/%3E%3Cpath d="M182 86c6-4 14-2 16 4M196 104c6 0 10-4 10-8" stroke="%23E9B93A" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="132" cy="152" r="13" fill="%23E5533D"/%3E%3Ccircle cx="132" cy="152" r="9" fill="%23F27A62"/%3E%3Ccircle cx="129" cy="150" r="1.6" fill="%23FBE3A8"/%3E%3Ccircle cx="135" cy="154" r="1.6" fill="%23FBE3A8"/%3E%3Ccircle cx="134" cy="148" r="1.6" fill="%23FBE3A8"/%3E%3Ccircle cx="160" cy="156" r="12" fill="%23E5533D"/%3E%3Ccircle cx="160" cy="156" r="8" fill="%23F27A62"/%3E%3Ccircle cx="157" cy="154" r="1.6" fill="%23FBE3A8"/%3E%3Ccircle cx="163" cy="158" r="1.6" fill="%23FBE3A8"/%3E%3Ccircle cx="162" cy="152" r="1.6" fill="%23FBE3A8"/%3E%3Cellipse cx="204" cy="146" rx="6" ry="2.7" fill="%236FAE5B" transform="rotate(-30 204 146)"/%3E%3Cellipse cx="212" cy="140" rx="5" ry="2.3" fill="%2384BF6C" transform="rotate(-30 212 140)"/%3E%3C/svg%3E')}
+
+.dish.carrots{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23FFE9D6"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FFFFFF" stroke="%23EFE6F2" stroke-width="2"/%3E%3Ccircle cx="190" cy="104" r="32" fill="%23F2E6CF"/%3E%3Ccircle cx="190" cy="104" r="26" fill="%23E9CFA0"/%3E%3Cpath d="M176 100c6-10 22-10 28 0s-6 16-14 12" stroke="%23D8B57D" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="187.2" cy="109.6" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="200.5" cy="109.1" r="1.4" fill="%23C8432E"/%3E%3Ccircle cx="176.8" cy="96.4" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="200.2" cy="106.5" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="190.7" cy="115.9" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="192.6" cy="99.0" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="181.7" cy="95.1" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="181.1" cy="99.3" r="1.4" fill="%23D9553B"/%3E%3Ccircle cx="204.2" cy="108.3" r="1.4" fill="%23C8432E"/%3E%3Cg transform="rotate(-62 118 100)"%3E%3Crect x="84" y="95" width="68" height="10" rx="5" fill="%23F08A2E"/%3E%3Crect x="90" y="97" width="54" height="2.5" rx="1.2" fill="%23F7A85A"/%3E%3C/g%3E%3Cg transform="rotate(-62 130 104)"%3E%3Crect x="96" y="99" width="68" height="10" rx="5" fill="%23F08A2E"/%3E%3Crect x="102" y="101" width="54" height="2.5" rx="1.2" fill="%23F7A85A"/%3E%3C/g%3E%3Cg transform="rotate(-62 142 100)"%3E%3Crect x="108" y="95" width="68" height="10" rx="5" fill="%23F08A2E"/%3E%3Crect x="114" y="97" width="54" height="2.5" rx="1.2" fill="%23F7A85A"/%3E%3C/g%3E%3Cg transform="rotate(-62 124 92)"%3E%3Crect x="90" y="87" width="68" height="10" rx="5" fill="%23F08A2E"/%3E%3Crect x="96" y="89" width="54" height="2.5" rx="1.2" fill="%23F7A85A"/%3E%3C/g%3E%3Cellipse cx="146" cy="160" rx="7" ry="3.2" fill="%236FAE5B" transform="rotate(-30 146 160)"/%3E%3C/svg%3E')}
+.dish.lentils{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23E8F1E4"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FBFAF4" stroke="%23EFE6F2" stroke-width="2"/%3E%3Ccircle cx="199.0" cy="137.6" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="148.8" cy="103.0" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="207.8" cy="127.3" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="154.8" cy="45.4" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="146.0" cy="128.5" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="165.7" cy="64.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="153.4" cy="85.9" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="173.4" cy="134.8" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="160.0" cy="143.3" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="157.3" cy="104.7" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="127.5" cy="109.5" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="202.3" cy="99.2" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="196.2" cy="95.8" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="170.6" cy="109.1" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="182.5" cy="140.2" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="127.5" cy="74.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="160.3" cy="155.9" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="175.4" cy="73.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="145.5" cy="79.6" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="161.8" cy="135.8" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="167.2" cy="136.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="199.2" cy="67.3" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="164.1" cy="109.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="161.2" cy="125.5" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="135.2" cy="114.3" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="211.2" cy="117.1" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="191.4" cy="128.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="131.7" cy="59.0" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="193.7" cy="108.8" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="172.7" cy="150.8" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="136.5" cy="138.8" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="145.6" cy="133.3" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="133.9" cy="61.7" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="141.5" cy="129.8" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="209.3" cy="124.9" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="154.2" cy="89.7" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="198.3" cy="139.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="192.3" cy="59.0" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="132.1" cy="68.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="131.2" cy="119.9" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="165.4" cy="121.5" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="173.6" cy="86.6" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="189.9" cy="71.1" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="183.0" cy="137.2" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="165.7" cy="62.0" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="145.4" cy="105.8" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="127.5" cy="78.1" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="143.8" cy="86.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="206.1" cy="125.2" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="150.4" cy="131.6" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="195.5" cy="121.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="175.3" cy="153.2" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="164.0" cy="138.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="175.7" cy="110.7" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="170.1" cy="67.7" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="119.2" cy="123.8" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="208.0" cy="121.5" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="124.8" cy="59.1" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="115.8" cy="123.4" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="144.4" cy="116.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="183.3" cy="131.7" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="157.0" cy="155.2" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="159.0" cy="96.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="173.5" cy="112.8" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="127.3" cy="75.9" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="161.5" cy="151.5" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="163.1" cy="123.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="172.9" cy="100.1" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="108.6" cy="85.4" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="142.1" cy="149.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="131.8" cy="75.7" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="159.5" cy="143.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="140.2" cy="131.1" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="191.1" cy="139.6" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="148.0" cy="152.9" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="130.6" cy="84.8" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="171.5" cy="89.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="181.9" cy="90.7" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="143.8" cy="116.9" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="127.8" cy="75.4" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="175.9" cy="52.3" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="183.3" cy="135.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="130.4" cy="52.7" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="163.5" cy="45.0" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="178.2" cy="134.2" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="168.6" cy="148.9" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="142.4" cy="151.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="180.0" cy="81.4" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="151.0" cy="70.2" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="158.9" cy="59.0" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="213.1" cy="98.8" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="104.9" cy="97.8" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="152.4" cy="135.1" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="159.6" cy="153.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="144.7" cy="58.9" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="131.2" cy="119.8" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="168.1" cy="112.1" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="198.1" cy="79.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="201.1" cy="74.0" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="169.4" cy="153.1" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="163.8" cy="78.7" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="178.5" cy="108.6" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="185.8" cy="142.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="125.7" cy="67.5" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="156.9" cy="140.4" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="160.2" cy="74.6" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="185.4" cy="114.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="147.2" cy="151.3" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="170.1" cy="119.1" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="210.2" cy="84.6" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="189.5" cy="116.5" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="153.1" cy="58.9" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="137.9" cy="113.7" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="145.5" cy="101.4" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="187.3" cy="145.2" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="124.1" cy="129.2" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="143.5" cy="130.7" r="3.2" fill="%239C6A47"/%3E%3Ccircle cx="189.3" cy="96.4" r="3.2" fill="%237A4E33"/%3E%3Ccircle cx="214.5" cy="106.5" r="3.2" fill="%238A5A3C"/%3E%3Ccircle cx="176.4" cy="109.8" r="3.2" fill="%237A4E33"/%3E%3Crect x="165.7" y="73.4" width="10" height="10" rx="1.5" fill="%23E5533D" transform="rotate(70 170.7 78.4)"/%3E%3Crect x="113.1" y="101.2" width="10" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(23 118.1 106.2)"/%3E%3Crect x="197.0" y="94.1" width="10" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(87 202.0 99.1)"/%3E%3Crect x="144.3" y="112.8" width="10" height="10" rx="1.5" fill="%23E5533D" transform="rotate(67 149.3 117.8)"/%3E%3Crect x="185.8" y="119.5" width="10" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(45 190.8 124.5)"/%3E%3Crect x="196.3" y="75.7" width="10" height="10" rx="1.5" fill="%23E5533D" transform="rotate(52 201.3 80.7)"/%3E%3Crect x="164.9" y="74.2" width="10" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(74 169.9 79.2)"/%3E%3Crect x="162.4" y="61.2" width="10" height="10" rx="1.5" fill="%23E5533D" transform="rotate(43 167.4 66.2)"/%3E%3Crect x="191.7" y="65.2" width="10" height="10" rx="1.5" fill="%23E5533D" transform="rotate(13 196.7 70.2)"/%3E%3Ccircle cx="122" cy="82" r="9" fill="%236FAE5B"/%3E%3Ccircle cx="122" cy="82" r="6.5" fill="%23CDE8B5"/%3E%3Ccircle cx="190" cy="76" r="9" fill="%236FAE5B"/%3E%3Ccircle cx="190" cy="76" r="6.5" fill="%23CDE8B5"/%3E%3Ccircle cx="176" cy="132" r="9" fill="%236FAE5B"/%3E%3Ccircle cx="176" cy="132" r="6.5" fill="%23CDE8B5"/%3E%3Ccircle cx="136" cy="130" r="9" fill="%236FAE5B"/%3E%3Ccircle cx="136" cy="130" r="6.5" fill="%23CDE8B5"/%3E%3Ccircle cx="206" cy="108" r="9" fill="%236FAE5B"/%3E%3Ccircle cx="206" cy="108" r="6.5" fill="%23CDE8B5"/%3E%3Crect x="127.9" y="74.2" width="9" height="9" rx="1.5" fill="%23FFFFFF" transform="rotate(45 132.4 78.7)"/%3E%3Crect x="159.9" y="104.4" width="9" height="9" rx="1.5" fill="%23FFFFFF" transform="rotate(66 164.4 108.9)"/%3E%3Crect x="193.8" y="105.1" width="9" height="9" rx="1.5" fill="%23FFFFFF" transform="rotate(43 198.3 109.6)"/%3E%3Crect x="150.1" y="80.0" width="9" height="9" rx="1.5" fill="%23FFFFFF" transform="rotate(65 154.6 84.5)"/%3E%3Crect x="176.1" y="105.4" width="9" height="9" rx="1.5" fill="%23FFFFFF" transform="rotate(35 180.6 109.9)"/%3E%3Crect x="192.1" y="65.4" width="9" height="9" rx="1.5" fill="%23FBF7EF" transform="rotate(1 196.6 69.9)"/%3E%3Crect x="148.3" y="74.5" width="9" height="9" rx="1.5" fill="%23FBF7EF" transform="rotate(31 152.8 79.0)"/%3E%3Crect x="166.0" y="71.5" width="9" height="9" rx="1.5" fill="%23FBF7EF" transform="rotate(49 170.5 76.0)"/%3E%3C/svg%3E')}
+.dish.quark{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23EEE6FA"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FFF8F2" stroke="%23EFE6F2" stroke-width="2"/%3E%3Cpath d="M110 96c10-20 30-26 50-20 20-8 46 2 52 24" stroke="%23F3E6DA" stroke-width="6" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="156.3" cy="103.5" r="7" fill="%234B4E9E"/%3E%3Ccircle cx="140.6" cy="75.9" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="127.1" cy="94.9" r="7" fill="%234B4E9E"/%3E%3Ccircle cx="135.2" cy="83.5" r="7" fill="%234B4E9E"/%3E%3Ccircle cx="144.0" cy="117.5" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="152.4" cy="94.3" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="163.8" cy="92.2" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="131.1" cy="118.5" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="138.6" cy="107.5" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="138.8" cy="113.9" r="7" fill="%233F4290"/%3E%3Ccircle cx="155.2" cy="116.7" r="7" fill="%234B4E9E"/%3E%3Ccircle cx="161.1" cy="90.9" r="7" fill="%233F4290"/%3E%3Ccircle cx="150.0" cy="106.5" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="128.0" cy="78.6" r="7" fill="%235A5DB0"/%3E%3Ccircle cx="182" cy="86" r="9" fill="%23D6456E"/%3E%3Ccircle cx="182.4" cy="82.0" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="177.2" cy="87.4" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="185.0" cy="88.0" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="185.7" cy="89.2" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="184.6" cy="83.2" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="183.1" cy="85.2" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="196" cy="110" r="9" fill="%23D6456E"/%3E%3Ccircle cx="199.5" cy="107.4" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="194.9" cy="107.7" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="193.1" cy="106.8" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="198.0" cy="109.8" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="197.1" cy="110.4" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="194.0" cy="105.5" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="172" cy="120" r="9" fill="%23D6456E"/%3E%3Ccircle cx="170.8" cy="117.7" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="173.8" cy="121.4" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="169.0" cy="122.4" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="169.1" cy="119.2" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="174.3" cy="116.3" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="173.3" cy="122.7" r="1.6" fill="%23F07A9A"/%3E%3Ccircle cx="162.9" cy="139.3" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="199.7" cy="84.0" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="131.3" cy="133.1" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="171.2" cy="128.6" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="177.7" cy="102.4" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="180.3" cy="60.4" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="207.3" cy="81.7" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="186.8" cy="144.4" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="157.6" cy="103.2" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="117.6" cy="114.5" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="167.2" cy="129.0" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="188.5" cy="77.8" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="177.1" cy="137.0" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="124.1" cy="74.2" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="141.5" cy="116.8" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="146.3" cy="86.8" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="164.6" cy="144.5" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="174.7" cy="126.8" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="158.5" cy="130.1" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="129.7" cy="91.4" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="112.7" cy="101.7" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="189.8" cy="73.1" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="187.3" cy="134.4" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="130.3" cy="92.6" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="157.1" cy="89.1" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="134.3" cy="92.8" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="146.3" cy="146.9" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="169.1" cy="134.6" r="1.1" fill="%239A6638"/%3E%3Ccircle cx="115.6" cy="91.7" r="1.1" fill="%23B07A4A"/%3E%3Ccircle cx="181.3" cy="82.0" r="1.1" fill="%239A6638"/%3E%3Cellipse cx="196" cy="78" rx="6" ry="2.7" fill="%236FAE5B" transform="rotate(-30 196 78)"/%3E%3C/svg%3E')}
+.dish.salmon{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23E3EEF8"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FFFFFF" stroke="%23EFE6F2" stroke-width="2"/%3E%3Cpath d="M108 76c30-14 70-14 92 2 6 16-2 34-12 40-30 12-66 8-84-6-8-12-6-28 4-36z" fill="%23F28C6B"/%3E%3Cpath d="M120 76c6 12 6 26 0 40" stroke="%23FCD3C2" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Cpath d="M136 76c6 12 6 26 0 40" stroke="%23FCD3C2" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Cpath d="M152 76c6 12 6 26 0 40" stroke="%23FCD3C2" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Cpath d="M168 76c6 12 6 26 0 40" stroke="%23FCD3C2" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Cpath d="M184 76c6 12 6 26 0 40" stroke="%23FCD3C2" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Cpath d="M108 76c30-14 70-14 92 2" stroke="%23E06F4E" stroke-width="3" fill="none"/%3E%3Cellipse cx="124" cy="144" rx="13" ry="10" fill="%23E8C063"/%3E%3Cellipse cx="121" cy="141" rx="5" ry="3" fill="%23F5DA8C"/%3E%3Cellipse cx="150" cy="152" rx="13" ry="10" fill="%23E8C063"/%3E%3Cellipse cx="147" cy="149" rx="5" ry="3" fill="%23F5DA8C"/%3E%3Cellipse cx="140" cy="130" rx="13" ry="10" fill="%23E8C063"/%3E%3Cellipse cx="137" cy="127" rx="5" ry="3" fill="%23F5DA8C"/%3E%3Crect x="188.9" y="137.3" width="14" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(77 195.9 142.3)"/%3E%3Crect x="189.3" y="139.0" width="14" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(10 196.3 144.0)"/%3E%3Crect x="181.6" y="132.6" width="14" height="10" rx="1.5" fill="%23E5533D" transform="rotate(25 188.6 137.6)"/%3E%3Crect x="183.6" y="129.3" width="14" height="10" rx="1.5" fill="%23E5533D" transform="rotate(10 190.6 134.3)"/%3E%3Crect x="181.8" y="135.1" width="14" height="10" rx="1.5" fill="%23F0A23A" transform="rotate(37 188.8 140.1)"/%3E%3Ccircle cx="206" cy="124" r="8" fill="%235E9E4B"/%3E%3Ccircle cx="206" cy="124" r="5" fill="%23A9D18E"/%3E%3Ccircle cx="196" cy="152" r="8" fill="%235E9E4B"/%3E%3Ccircle cx="196" cy="152" r="5" fill="%23A9D18E"/%3E%3Cellipse cx="176" cy="66" rx="6" ry="2.7" fill="%236FAE5B" transform="rotate(-30 176 66)"/%3E%3Cellipse cx="186" cy="62" rx="5" ry="2.3" fill="%2384BF6C" transform="rotate(-30 186 62)"/%3E%3C/svg%3E')}
+.dish.stirfry{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23FFF0D9"/%3E%3Cellipse cx="166" cy="110" rx="92" ry="80" fill="%23000" opacity=".07"/%3E%3Ccircle cx="160" cy="100" r="84" fill="%23FFFFFF"/%3E%3Ccircle cx="160" cy="100" r="68" fill="%23FFFFFF" stroke="%23EFE6F2" stroke-width="2"/%3E%3Cellipse cx="128" cy="104" rx="40" ry="44" fill="%23D9B98A"/%3E%3Ccircle cx="151.9" cy="114.3" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="113.9" cy="79.2" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="124.8" cy="95.6" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="149.9" cy="113.4" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="155.5" cy="81.7" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="118.6" cy="122.7" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="146.5" cy="124.4" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="122.0" cy="96.6" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="145.4" cy="130.3" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="108.4" cy="79.1" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="108.1" cy="128.3" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="112.2" cy="122.5" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="93.9" cy="114.5" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="122.9" cy="101.2" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="113.7" cy="97.2" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="115.6" cy="75.9" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="108.2" cy="110.2" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="146.8" cy="133.8" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="120.8" cy="78.7" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="122.3" cy="125.1" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="133.7" cy="113.7" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="134.1" cy="84.3" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="133.0" cy="114.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="130.6" cy="104.6" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="149.2" cy="83.1" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="131.0" cy="121.6" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="114.1" cy="115.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="150.4" cy="96.5" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="155.1" cy="121.0" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="137.2" cy="125.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="151.7" cy="103.0" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="144.3" cy="108.7" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="116.2" cy="121.7" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="142.2" cy="119.7" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="129.6" cy="76.8" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="111.7" cy="125.9" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="125.3" cy="81.6" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="103.3" cy="112.2" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="137.6" cy="110.2" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="98.2" cy="112.3" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="115.8" cy="130.8" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="152.5" cy="85.4" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="154.1" cy="79.8" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="122.2" cy="81.0" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="116.4" cy="116.7" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="140.2" cy="124.2" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="124.5" cy="109.8" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="139.6" cy="76.6" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="138.0" cy="126.8" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="113.7" cy="122.5" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="99.2" cy="98.2" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="130.6" cy="101.1" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="108.5" cy="113.0" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="127.9" cy="88.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="116.2" cy="118.3" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="160.6" cy="93.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="132.7" cy="72.3" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="155.9" cy="90.6" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="104.5" cy="81.4" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="126.6" cy="74.6" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="102.9" cy="87.6" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="95.7" cy="96.6" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="160.3" cy="94.7" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="129.1" cy="105.2" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="129.9" cy="90.0" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="142.4" cy="80.8" r="1.8" fill="%23E8CFA4"/%3E%3Ccircle cx="136.1" cy="75.7" r="1.8" fill="%23C9A472"/%3E%3Ccircle cx="99.5" cy="115.1" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="129.1" cy="128.7" r="1.8" fill="%23BF9866"/%3E%3Ccircle cx="154.0" cy="114.9" r="1.8" fill="%23C9A472"/%3E%3Crect x="192.0" y="117.2" width="16" height="11" rx="1.5" fill="%23E8C59A" transform="rotate(65 200.0 122.7)"/%3E%3Crect x="184.6" y="97.5" width="16" height="11" rx="1.5" fill="%23DDB582" transform="rotate(61 192.6 103.0)"/%3E%3Crect x="172.5" y="110.5" width="16" height="11" rx="1.5" fill="%23E8C59A" transform="rotate(73 180.5 116.0)"/%3E%3Crect x="177.5" y="70.5" width="16" height="11" rx="1.5" fill="%23E8C59A" transform="rotate(43 185.5 76.0)"/%3E%3Crect x="174.1" y="85.6" width="16" height="11" rx="1.5" fill="%23DDB582" transform="rotate(7 182.1 91.1)"/%3E%3Crect x="189.0" y="90.9" width="16" height="11" rx="1.5" fill="%23E8C59A" transform="rotate(49 197.0 96.4)"/%3E%3Crect x="187.5" y="107.0" width="16" height="11" rx="1.5" fill="%23DDB582" transform="rotate(62 195.5 112.5)"/%3E%3Crect x="167.1" y="113.2" width="16" height="11" rx="1.5" fill="%23E8C59A" transform="rotate(81 175.1 118.7)"/%3E%3Cg%3E%3Ccircle cx="184" cy="72" r="8" fill="%233F8A3A"/%3E%3Ccircle cx="190" cy="68" r="7" fill="%234E9E45"/%3E%3Ccircle cx="179" cy="67" r="6" fill="%235DAE52"/%3E%3Crect x="182" y="72" width="5" height="10" rx="2" fill="%238CC57A"/%3E%3C/g%3E%3Cg%3E%3Ccircle cx="212" cy="104" r="8" fill="%233F8A3A"/%3E%3Ccircle cx="218" cy="100" r="7" fill="%234E9E45"/%3E%3Ccircle cx="207" cy="99" r="6" fill="%235DAE52"/%3E%3Crect x="210" y="104" width="5" height="10" rx="2" fill="%238CC57A"/%3E%3C/g%3E%3Cg%3E%3Ccircle cx="186" cy="130" r="8" fill="%233F8A3A"/%3E%3Ccircle cx="192" cy="126" r="7" fill="%234E9E45"/%3E%3Ccircle cx="181" cy="125" r="6" fill="%235DAE52"/%3E%3Crect x="184" y="130" width="5" height="10" rx="2" fill="%238CC57A"/%3E%3C/g%3E%3Crect x="201.4" y="80.4" width="18" height="5" rx="1.5" fill="%23F0A23A" transform="rotate(57 210.4 82.9)"/%3E%3Crect x="168.7" y="100.0" width="18" height="5" rx="1.5" fill="%23E5533D" transform="rotate(89 177.7 102.5)"/%3E%3Crect x="189.7" y="106.4" width="18" height="5" rx="1.5" fill="%23F0A23A" transform="rotate(80 198.7 108.9)"/%3E%3Crect x="158.8" y="95.6" width="18" height="5" rx="1.5" fill="%23F0A23A" transform="rotate(60 167.8 98.1)"/%3E%3Crect x="171.9" y="118.3" width="18" height="5" rx="1.5" fill="%23F0A23A" transform="rotate(31 180.9 120.8)"/%3E%3Crect x="186.7" y="104.1" width="18" height="5" rx="1.5" fill="%23F0A23A" transform="rotate(50 195.7 106.6)"/%3E%3C/svg%3E')}
+.dish.workout{background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"%3E%3Crect width="320" height="200" fill="%23EFE2F7"/%3E%3Ccircle cx="262" cy="46" r="26" fill="%23F8D2E4"/%3E%3Crect x="40" y="128" width="200" height="30" rx="15" fill="%23B58BDA"/%3E%3Crect x="40" y="128" width="200" height="8" rx="4" fill="%23C9A6E6"/%3E%3Ccircle cx="240" cy="143" r="15" fill="%239B6CC9"/%3E%3Ccircle cx="240" cy="143" r="9" fill="%23B58BDA"/%3E%3Crect x="70" y="92" width="64" height="10" rx="5" fill="%236E5F78"/%3E%3Crect x="58" y="82" width="16" height="30" rx="6" fill="%236B3FA0"/%3E%3Crect x="130" y="82" width="16" height="30" rx="6" fill="%236B3FA0"/%3E%3Crect x="168" y="70" width="26" height="54" rx="9" fill="%23FFFFFF" stroke="%23D8C6E4" stroke-width="2"/%3E%3Crect x="174" y="62" width="14" height="10" rx="3" fill="%23C2569A"/%3E%3Crect x="168" y="92" width="26" height="14" fill="%23F6C6DC"/%3E%3Cpath d="M262 120c-10 12-6 30 10 36" stroke="%236FAE5B" stroke-width="3" fill="none"/%3E%3Cellipse cx="258" cy="132" rx="8" ry="3.6" fill="%236FAE5B" transform="rotate(-30 258 132)"/%3E%3Cellipse cx="272" cy="146" rx="7" ry="3.2" fill="%2384BF6C" transform="rotate(-30 272 146)"/%3E%3C/svg%3E')}
+@media(prefers-reduced-motion:reduce){nav[aria-label=Main] button{transition:none}}
+body{margin:0;background:#F3EAF5}
+a{color:#6B3FA0}a:hover{color:#52307D}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+</style>
+</head>
+<body data-proto-version="pre-mvp-v2-purple">
+<!-- pre-MVP v2 of the clickable prototype. Changes from v1: prototype/feedback/pre-mvp-v1/decisions.md. Open this file in any browser. -->
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: linear-gradient(180deg, #F3EAF5, #FBE9F1); font-family: Nunito, system-ui, sans-serif; color: #2E1A3D; font-size: 15px; line-height: 1.5">
+<div style="max-width: 1120px; margin: 0 auto; background: #FBF7FC; min-height: 100vh; padding: 22px; box-sizing: border-box; position: relative">
+
+  <!-- HEADER -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Adaptive Health Coach logo"><defs><linearGradient id="ahcLogoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C4DB0"></stop><stop offset="1" stop-color="#D0609E"></stop></linearGradient></defs><rect width="48" height="48" rx="16" fill="url(#ahcLogoBg)"></rect><circle cx="24" cy="24" r="17" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="78 29" transform="rotate(-60 24 24)"></circle><g transform="translate(24 24)" fill="#FFFFFF"><ellipse cx="0" cy="-6.5" rx="3.6" ry="6" opacity=".95"></ellipse><ellipse cx="0" cy="-6.5" rx="3.6" ry="6" opacity=".95" transform="rotate(72)"></ellipse><ellipse cx="0" cy="-6.5" rx="3.6" ry="6" opacity=".95" transform="rotate(144)"></ellipse><ellipse cx="0" cy="-6.5" rx="3.6" ry="6" opacity=".95" transform="rotate(216)"></ellipse><ellipse cx="0" cy="-6.5" rx="3.6" ry="6" opacity=".95" transform="rotate(288)"></ellipse></g><circle cx="24" cy="24" r="3" fill="#F6C6DC"></circle></svg>
+      <div>
+        <div class="wordmark">Adaptive Health Coach</div>
+        <div style="font-size: 13px; color: #6E5F78; font-weight: 600">Your coach for everyday life with PCOS/PMOS</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <span style="background: #EFE2F7; color: #5A2F86; border-radius: 30px; padding: 5px 10px; font-size: 12px; font-weight: 700">Interactive demo</span>
+      <div aria-label="Lena" style="width: 40px; height: 40px; border-radius: 20px; background: linear-gradient(135deg, #F6C6DC, #D9C2F0); color: #52307D; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #E3CFF0; display: flex; align-items: center; justify-content: center; font-weight: 800">L</div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
+    <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="6">
+      <button onClick="{{tab.go}}" aria-current="{{tab.current}}" style="flex: 1 1 110px; border: 0; border-radius: 12px; height: 46px; font-size: 14px; font-weight: 700; background: {{tab.bg}}; color: {{tab.fg}}">{{tab.label}}</button>
+    </sc-for>
+  </nav>
+
+  <div style="max-width: 850px; margin: 0 auto">
+
+  <!-- ================= COACH ================= -->
+  <sc-if value="{{isCoach}}" hint-placeholder-val="{{ true }}">
+    <h1 style="font-size: 30px; margin: 6px 0 2px; line-height: 38px; text-align: center">Good morning, Lena</h1>
+    <p style="color: #6E5F78; margin: 0 0 12px; text-align: center">Your coach is here for you. Ask anything about food, movement or how you feel.</p>
+    <div class="me" aria-label="What your coach knows about you"><span>German home cooking</span><span>Nut-free</span><span>Your pace, no pressure</span></div>
+
+    <!-- coach card -->
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
+        <div style="width: 38px; height: 38px; border-radius: 19px; background: #EEE2F6; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"></path></svg>
+        </div>
+        <div><div style="font-weight: 700">Your AI health coach</div><div style="font-size: 13px; color: #6E5F78">Knows your PMOS, your nut allergy and your love of German food · Online</div></div>
+      </div>
+
+      <div ref="{{chatRef}}" style="min-height: 220px; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px">
+        <sc-for list="{{messages}}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{m.isUser}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-end; max-width: 80%; background: #FCE7F0; border-radius: 14px; padding: 12px 16px; white-space: pre-line">{{m.text}}</div>
+          </sc-if>
+          <sc-if value="{{m.isCoachText}}" hint-placeholder-val="{{ true }}">
+            <div style="align-self: flex-start; max-width: 88%; background: #F7F1FA; border-radius: 14px; padding: 14px 16px; white-space: pre-line">{{m.text}}</div>
+          </sc-if>
+          <sc-if value="{{m.isAdapt}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-start; max-width: 88%; background: #F7F1FA; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+              <span style="align-self: flex-start; border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{m.title}}</span>
+              <div style="white-space: pre-line">{{m.text}}</div>
+              <div style="display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Nothing was made stricter · re-checked by the safety rules</div>
+              <div style="font-size: 12px; color: #6E5F78">Source: {{m.source}}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{m.isSafety}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-start; max-width: 88%; background: #FBEAE6; border: 1px solid #EEC5BB; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; color: #4A1D14">
+              <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; color: #A33A27">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{m.title}}</div>
+              <div style="white-space: pre-line">{{m.text}}</div>
+              <div style="font-size: 12px; color: #7A3527">{{m.source}}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{m.isMeals}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-start; width: 88%; background: #F7F1FA; border-radius: 14px; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+              <div>{{m.text}}</div>
+              <sc-for list="{{m.meals}}" as="meal" hint-placeholder-count="5">
+                <button onClick="{{meal.open}}" aria-label="Show details for {{meal.name}}" style="display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid #EADFF0; background: #FFFFFF; border-radius: 12px; padding: 10px 12px; color: #2E1A3D; font-size: 14px">
+                  <span style="width: 72px; flex-shrink: 0; font-size: 12px; color: #6E5F78; font-weight: 600">{{meal.slot}}</span>
+                  <span style="flex: 1; min-width: 0; font-weight: 600">{{meal.name}}<sc-if value="{{meal.hasTag}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px; border-radius: 20px; padding: 1px 8px; font-size: 11px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{meal.tag}}</span></sc-if></span>
+                  <span style="font-size: 12px; font-weight: 700; color: #6B3FA0; white-space: nowrap">Why? ›</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-for>
+        <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
+          <div aria-label="Coach is typing" style="align-self: flex-start; background: #F7F1FA; padding: 14px 16px; border-radius: 14px; display: flex; gap: 5px">
+            <span style="width: 7px; height: 7px; border-radius: 4px; background: #6E5F78; animation: dot 1.2s infinite"></span>
+            <span style="width: 7px; height: 7px; border-radius: 4px; background: #6E5F78; animation: dot 1.2s .2s infinite"></span>
+            <span style="width: 7px; height: 7px; border-radius: 4px; background: #6E5F78; animation: dot 1.2s .4s infinite"></span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px; margin-top: 12px">TRY ASKING</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px">
+        <sc-for list="{{chips}}" as="chip" hint-placeholder-count="6">
+          <button onClick="{{chip.go}}" style="background: #FFFFFF; border: 1px solid #EADFF0; color: #5E3A82; font-size: 13px; font-weight: 600; border-radius: 12px; padding: 0 14px; height: 40px">{{chip.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; border: 1px solid #EADFF0; padding: 6px; border-radius: 14px">
+        <label for="coach-input" style="position: absolute; left: -9999px">Message your AI coach</label>
+        <input id="coach-input" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" placeholder="Message your AI coach…" autocomplete="off" style="border: 0; outline: 0; flex: 1; min-width: 0; padding: 7px 10px; font-size: 15px; color: #2E1A3D; background: transparent">
+        <button onClick="{{sendDraft}}" aria-label="Send message" style="border: 0; border-radius: 12px; width: 46px; height: 44px; background: #6B3FA0; display: flex; align-items: center; justify-content: center">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+        </button>
+      </div>
+      <div style="font-size: 12px; color: #6E5F78; margin-top: 8px">Lifestyle support alongside your doctor, not treatment. No diagnosis, no medication advice, no fertility or contraception features.</div>
+    </div>
+
+    <!-- scan hero -->
+    <div style="background: linear-gradient(120deg, #6B3FA0, #A8468A); color: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 18px 0; flex-wrap: wrap">
+      <div><h2 style="font-size: 23px; margin: 0">What’s on your plate?</h2><p style="color: #E8D9F2; margin: 5px 0 14px">Scan your food. Get personalised insights.</p>
+        <button onClick="{{goScan}}" style="background: #FFFFFF; color: #6B3FA0; border: 0; border-radius: 12px; height: 44px; padding: 0 16px; font-weight: 700">Scan my food</button></div>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#E8D9F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+    </div>
+  </sc-if>
+
+  <!-- ================= TODAY'S MEALS ================= -->
+  <sc-if value="{{isMealsTab}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">PLANNED FOR YOUR PMOS AND YOUR TASTE</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Today’s meals</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">German favourites with steady blood sugar in mind. Tap “Why this meal?” to see why it was picked for you.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div class="{{mb.breakfast.art}}" role="img" aria-label="Illustration: {{mb.breakfast.name}}" style="width: 100%; aspect-ratio: 16 / 10"></div>
+        <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{mb.breakfast.slot}}</span><sc-if value="{{mb.breakfast.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.breakfast.tag}}</span></sc-if></div>
+          <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.breakfast.name}}</div>
+          <div class="good"><sc-for list="{{mb.breakfast.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Safety checked</span>
+            <button onClick="{{mb.breakfast.open}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 40px; padding: 0 14px; font-weight: 700; font-size: 14px">Why this meal?</button>
+          </div>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div class="{{mb.snack1.art}}" role="img" aria-label="Illustration: {{mb.snack1.name}}" style="width: 100%; aspect-ratio: 16 / 10"></div>
+        <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{mb.snack1.slot}}</span><sc-if value="{{mb.snack1.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.snack1.tag}}</span></sc-if></div>
+          <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.snack1.name}}</div>
+          <div class="good"><sc-for list="{{mb.snack1.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Safety checked</span>
+            <button onClick="{{mb.snack1.open}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 40px; padding: 0 14px; font-weight: 700; font-size: 14px">Why this meal?</button>
+          </div>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div class="{{mb.lunch.art}}" role="img" aria-label="Illustration: {{mb.lunch.name}}" style="width: 100%; aspect-ratio: 16 / 10"></div>
+        <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{mb.lunch.slot}}</span><sc-if value="{{mb.lunch.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.lunch.tag}}</span></sc-if></div>
+          <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.lunch.name}}</div>
+          <div class="good"><sc-for list="{{mb.lunch.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Safety checked</span>
+            <button onClick="{{mb.lunch.open}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 40px; padding: 0 14px; font-weight: 700; font-size: 14px">Why this meal?</button>
+          </div>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div class="{{mb.snack2.art}}" role="img" aria-label="Illustration: {{mb.snack2.name}}" style="width: 100%; aspect-ratio: 16 / 10"></div>
+        <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{mb.snack2.slot}}</span><sc-if value="{{mb.snack2.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.snack2.tag}}</span></sc-if></div>
+          <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.snack2.name}}</div>
+          <div class="good"><sc-for list="{{mb.snack2.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Safety checked</span>
+            <button onClick="{{mb.snack2.open}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 40px; padding: 0 14px; font-weight: 700; font-size: 14px">Why this meal?</button>
+          </div>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div class="{{mb.dinner.art}}" role="img" aria-label="Illustration: {{mb.dinner.name}}" style="width: 100%; aspect-ratio: 16 / 10"></div>
+        <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{mb.dinner.slot}}</span><sc-if value="{{mb.dinner.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.dinner.tag}}</span></sc-if></div>
+          <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.dinner.name}}</div>
+          <div class="good"><sc-for list="{{mb.dinner.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #6B3FA0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Safety checked</span>
+            <button onClick="{{mb.dinner.open}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 40px; padding: 0 14px; font-weight: 700; font-size: 14px">Why this meal?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 14px 17px; margin: 14px 0">
+      <span style="color: #6E5F78; font-size: 14px">Today · 5 regular meals · enough food for your day is checked in the background</span>
+    </div>
+    <button onClick="{{goCoach}}" style="width: 100%; background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 48px; font-weight: 700; font-size: 15px">Ask my coach to adjust my meals</button>
+  </sc-if>
+
+  <!-- ================= CYCLE ================= -->
+  <sc-if value="{{isCycle}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">PERIOD TRACKER</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Your cycle</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">Irregular cycles are common with PMOS. Tracking helps you and your doctor see patterns.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px"><div style="font-size: 12px; color: #6E5F78">Current cycle</div><div style="font-size: 23px; font-weight: 800; color: #9B3B2E">Day {{cyc.day}}</div><div style="font-size: 12px; color: #6E5F78">{{cyc.since}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px"><div style="font-size: 12px; color: #6E5F78">Your last 6 cycles</div><div style="font-size: 23px; font-weight: 800; color: #6B3FA0">31–52 days</div><div style="font-size: 12px; color: #6E5F78">average 41 days · irregular</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px"><div style="font-size: 12px; color: #6E5F78">Most logged symptom</div><div style="font-size: 23px; font-weight: 800; color: #6B3FA0">Cravings</div><div style="font-size: 12px; color: #6E5F78">9 days in the last 2 months</div></div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 13px; margin: 13px 0">
+      <!-- calendar -->
+      <div style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px">
+        <h2 style="margin: 0 0 10px; font-size: 17px">December 2026</h2>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center">
+          <sc-for list="{{cyc.weekdays}}" as="wd" hint-placeholder-count="7">
+            <div style="font-size: 12px; font-weight: 700; color: #6E5F78; padding-bottom: 4px">{{wd}}</div>
+          </sc-for>
+          <sc-for list="{{cyc.cells}}" as="cell" hint-placeholder-count="35">
+            <div style="height: 40px; border-radius: 10px; background: {{cell.bg}}; color: {{cell.fg}}; border: 2px solid {{cell.border}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">
+              {{cell.label}}
+              <span style="width: 5px; height: 5px; border-radius: 3px; background: {{cell.dot}}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #5E4E6B">
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #F6D5D0"></span>Period</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #D9A441"></span>Symptoms logged</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 4px; border: 2px solid #6B3FA0; box-sizing: border-box"></span>Today</span>
+        </div>
+      </div>
+
+      <!-- today's log -->
+      <div style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 17px">Log today · 14 December</h2>
+        <button onClick="{{togglePeriod}}" aria-pressed="{{cyc.periodToday}}" style="height: 46px; border-radius: 12px; border: 1px solid {{cyc.periodBorder}}; background: {{cyc.periodBg}}; color: {{cyc.periodFg}}; font-weight: 700; font-size: 15px">{{cyc.periodLabel}}</button>
+        <div>
+          <div style="font-weight: 600; margin-bottom: 6px">Flow</div>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{cyc.flows}}" as="fl" hint-placeholder-count="4">
+              <button onClick="{{fl.pick}}" aria-pressed="{{fl.on}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid {{fl.border}}; background: {{fl.bg}}; color: {{fl.fg}}; font-weight: 700; font-size: 13px">{{fl.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight: 600; margin-bottom: 6px">Symptoms</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{cyc.symptoms}}" as="sy" hint-placeholder-count="8">
+              <button onClick="{{sy.pick}}" aria-pressed="{{sy.on}}" style="height: 38px; padding: 0 12px; border-radius: 19px; border: 1px solid {{sy.border}}; background: {{sy.bg}}; color: {{sy.fg}}; font-weight: 600; font-size: 13px">{{sy.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{saveCycle}}" style="height: 46px; border: 0; border-radius: 12px; background: #6B3FA0; color: #FFFFFF; font-weight: 700; font-size: 15px">Save and tell my coach</button>
+        <div style="font-size: 12px; color: #6E5F78">Cycle data is private. It stays on your phone unless you choose to share it, and you can delete it anytime.</div>
+      </div>
+    </div>
+
+    <!-- history -->
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 17px">Cycle length, last 6 cycles</h2><span style="font-size: 13px; color: #6E5F78">Green: within the typical 21–35 days · Amber: longer</span></div>
+      <div style="display: flex; align-items: flex-end; gap: 14px; height: 130px; margin-top: 14px">
+        <sc-for list="{{cyc.history}}" as="h" hint-placeholder-count="6">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <div style="font-size: 12px; font-weight: 700">{{h.len}} d</div>
+            <div style="width: 100%; max-width: 56px; border-radius: 6px; background: {{h.color}}; height: {{h.h}}"></div>
+            <div style="font-size: 11px; color: #6E5F78">{{h.month}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #FBEAE6; border: 1px solid #EEC5BB; border-radius: 18px; padding: 15px 17px; margin: 13px 0; color: #4A1D14">
+      <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; color: #A33A27">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>When to talk to your doctor</div>
+      <ul style="margin: 6px 0 0; padding-left: 19px"><li>No period for more than 3 months</li><li>Very heavy bleeding (soaking a pad or tampon every hour)</li><li>Bleeding between periods or severe pain</li></ul>
+      <div style="font-size: 12px; color: #7A3527; margin-top: 6px">This tracker does not predict fertile days and is not a method of contraception.</div>
+    </div>
+    <button onClick="{{askCycle}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #6B3FA0; border-radius: 12px; height: 46px; padding: 0 18px; font-weight: 700">Ask my coach how my cycle affects my plan</button>
+  </sc-if>
+
+  <!-- ================= PLAN ================= -->
+  <sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">PERSONALISED WEEKLY ROUTINE</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Your weekly plan</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">Meals and movement ideas that adapt to how your week goes.</p>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <h2 style="margin: 0 0 8px; font-size: 17px">Week 2</h2>
+      <div style="font-size: 13px; font-weight: 700; color: #6E5F78">This week’s focus</div>
+      <div style="font-size: 18px; font-weight: 800; color: #5A2F86; margin: 2px 0 14px">More protein in the morning, for steadier energy in the afternoon.</div>
+      <div style="font-size: 13px; font-weight: 700; color: #6E5F78; margin-bottom: 6px">What you enjoyed last week</div>
+      <div class="good"><span>Lentil salad</span><span>Overnight oats with berries</span></div>
+      <div style="font-size: 13px; color: #6E5F78; margin-top: 8px">Your coach brings these back and builds new ideas around them.</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 6px 17px; margin: 13px 0">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <div style="padding: 14px 0; border-bottom: 1px solid #EADFF0; display: flex; gap: 14px; align-items: flex-start">
+          <strong style="width: 96px; flex-shrink: 0">{{d.day}}</strong>
+          <div style="flex: 1; font-size: 14px; color: #5E4E6B"><div>Meals: {{d.meal}}</div><div>Movement idea: {{d.move}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+    <button onClick="{{goCoach}}" style="background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 46px; padding: 0 18px; font-weight: 700">Adjust my plan with AI</button>
+  </sc-if>
+
+  <!-- ================= SCAN ================= -->
+  <sc-if value="{{isScan}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">IMAGE-BASED FOOD ANALYSIS</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Food scanner</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">Understand your food, without counting calories.</p>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <sc-if value="{{noScan}}" hint-placeholder-val="{{ true }}">
+        <div style="border: 2px dashed #D8C6E4; border-radius: 17px; background: #FAF6FC; text-align: center; padding: 28px 18px">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <h2 style="font-size: 17px; margin: 8px 0 4px">Scan your meal</h2>
+          <p style="color: #6E5F78; margin: 0 0 14px">Take a photo or upload an image of your food.</p>
+          <button onClick="{{doScan}}" style="background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 44px; padding: 0 18px; font-weight: 700">Try example scan</button>
+          <p style="font-size: 12px; color: #6E5F78; margin: 12px 0 0">Prototype: photo recognition is on the roadmap, not in the capstone.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasScan}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 17px">Cheese spaetzle with crispy onions</h2><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">Example result</span></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px">How balanced it is</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{scan.levels}}" as="lv" hint-placeholder-count="5">
+                <div style="background: #F7F1FA; border-radius: 12px; padding: 10px 14px; flex: 1 1 120px"><div style="font-size: 12px; color: #6E5F78">{{lv.name}}</div><div style="font-size: 17px; font-weight: 800; color: #2E1A3D">{{lv.level}}</div></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background: #F4ECF8; padding: 17px; border-radius: 14px">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><strong style="color: #6B3FA0; font-size: 16px">Your personalised assessment</strong><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{scan.verdict}}</span></div>
+            <p style="margin: 8px 0">{{scan.summary}}</p>
+            <strong>What works well</strong>
+            <ul style="padding-left: 19px; color: #5E4E6B; margin: 4px 0 10px"><li>Cheese and eggs give protein.</li><li>A favourite you don’t have to give up: no food is forbidden in your plan.</li></ul>
+            <strong>What could improve</strong>
+            <ul style="padding-left: 19px; color: #5E4E6B; margin: 4px 0 0"><li>Eat a big green salad first to slow the blood-sugar rise.</li><li>Add vegetables on the side for extra fibre.</li><li>A 10-minute walk after the meal helps your body use the sugar.</li></ul>
+          </div>
+          <div style="font-size: 12px; color: #6E5F78">Levels are estimates from the recognised ingredients. The real app maps them to nutrient data from USDA FoodData Central.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button onClick="{{askScan}}" style="background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 44px; padding: 0 16px; font-weight: 700">Ask my coach about this meal</button>
+            <button onClick="{{resetScan}}" style="background: #FFFFFF; color: #6B3FA0; border: 1px solid #EADFF0; border-radius: 12px; height: 44px; padding: 0 16px; font-weight: 700">Scan another meal</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 6px 17px; margin: 13px 0">
+      <div style="padding: 12px 0; border-bottom: 1px solid #EADFF0"><strong>1. Identify food</strong><div style="font-size: 13px; color: #5E4E6B">Image recognition finds the dishes in your photo.</div></div>
+      <div style="padding: 12px 0; border-bottom: 1px solid #EADFF0"><strong>2. Read the balance</strong><div style="font-size: 13px; color: #5E4E6B">Ingredients mapped to nutrient data, shown as plenty / some / a little.</div></div>
+      <div style="padding: 12px 0; border-bottom: 1px solid #EADFF0"><strong>3. Check your profile</strong><div style="font-size: 13px; color: #5E4E6B">Your condition, preferences and allergies.</div></div>
+      <div style="padding: 12px 0"><strong>4. Explain</strong><div style="font-size: 13px; color: #5E4E6B">Personal feedback with guideline sources.</div></div>
+    </div>
+  </sc-if>
+
+  <!-- ================= ACTIVITY ================= -->
+  <sc-if value="{{isActivity}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">MOVEMENT THAT FITS YOUR LIFE</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Activity and workouts</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">Ideas for moving in ways you enjoy. You don’t have to do anything today, and rest days are part of the plan.</p>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <div class="dish workout" role="img" aria-label="Illustration: exercise mat, dumbbell and water bottle" style="width: 100%; aspect-ratio: 21 / 9; border-radius: 14px; margin-bottom: 14px"></div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 20px">An idea for today: {{workout.title}}</h2><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FCE7F0; color: #8A2E5E">Optional</span><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #F1E7F8; color: #5A2F86">{{workout.minutes}} min · {{workout.intensity}}</span><sc-if value="{{adapted}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">Adapted</span></sc-if></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; margin: 12px 0">
+        <sc-for list="{{workout.steps}}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; padding: 10px 12px; background: #F7F1FA; border-radius: 10px"><span style="font-weight: 600">{{s.name}}</span><span style="color: #5E4E6B">{{s.dose}}</span></div>
+        </sc-for>
+      </div>
+      <div style="background: #F4ECF8; border-radius: 14px; padding: 14px 16px">
+        <strong style="color: #6B3FA0">Why this workout?</strong>
+        <div style="white-space: pre-line; margin-top: 4px">{{workout.why}}</div>
+        <div style="font-size: 12px; color: #6E5F78; margin-top: 6px">Source: WHO physical activity guidelines · International PCOS Guideline 2023</div>
+      </div>
+      <button onClick="{{askWorkout}}" style="margin-top: 12px; background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 44px; padding: 0 16px; font-weight: 700">I feel tired, suggest something gentler</button>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px">Log your movement</h2>
+      <div style="font-size: 13px; color: #6E5F78; margin-top: -6px">Only if you want to. Any movement counts, and we don’t count minutes, streaks or scores.</div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 6px">What did you do?</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{act.types}}" as="o" hint-placeholder-count="9">
+            <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 38px; padding: 0 12px; border-radius: 19px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-weight: 600; font-size: 13px">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 6px">How did it feel?</div>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{act.feels}}" as="o" hint-placeholder-count="3">
+            <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-weight: 700; font-size: 13px">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <button onClick="{{saveActivity}}" style="align-self: flex-start; height: 46px; border: 0; border-radius: 12px; background: #6B3FA0; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 0 18px">Save and tell my coach</button>
+    </div>
+</sc-if>
+
+  <!-- ================= SHOPPING ================= -->
+  <sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">BUILT FROM YOUR WEEKLY PLAN</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Shopping list</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">About €41 of your €50 weekly budget · {{shopDone}}</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+      <sc-for list="{{shopGroups}}" as="g" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 14px 17px">
+          <h2 style="margin: 0 0 4px; font-size: 16px">{{g.name}}</h2>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+            <button onClick="{{it.toggle}}" aria-pressed="{{it.checked}}" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; padding: 0 2px; min-height: 44px; color: #2E1A3D; font-size: 15px">
+              <span style="width: 20px; height: 20px; border-radius: 6px; border: 2px solid #6B3FA0; background: {{it.box}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box"><sc-if value="{{it.checked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></sc-if></span>
+              <span style="flex: 1; text-decoration: {{it.deco}}; color: {{it.color}}">{{it.name}}</span>
+              <span style="font-size: 13px; color: #6E5F78">{{it.qty}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- ================= PROGRESS ================= -->
+  <sc-if value="{{isProgress}}" hint-placeholder-val="{{ false }}">
+    <div style="font-size: 12px; color: #6E5F78; font-weight: 700; letter-spacing: .7px">YOUR HABITS AND PATTERNS</div>
+    <h1 style="font-size: 30px; margin: 3px 0; line-height: 38px">Your progress</h1>
+    <p style="color: #6E5F78; margin: 0 0 18px">How you’ve been feeling, in words, not numbers.</p>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 0 0 13px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 20px; font-weight: 800">Lena, 29</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="font-size: 13px; font-weight: 600; background: #F1E7F8; color: #5A2F86; padding: 4px 10px; border-radius: 10px">PMOS</span>
+        <span style="font-size: 13px; font-weight: 600; background: #F1E7F8; color: #5A2F86; padding: 4px 10px; border-radius: 10px">German food</span>
+        <span style="font-size: 13px; font-weight: 600; background: #FBEAE6; color: #7A3527; padding: 4px 10px; border-radius: 10px">Allergy: tree nuts</span>
+        <span style="font-size: 13px; font-weight: 600; background: #F2ECF5; color: #5E4E6B; padding: 4px 10px; border-radius: 10px">Budget €60/week</span>
+      </div>
+      <div style="font-size: 14px; color: #6E5F78">goals: steadier energy, fewer cravings · beginner fitness</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 700; color: #6E5F78">Energy</div><div style="font-size: 18px; font-weight: 800; color: #5A2F86">More good days than last week</div><div style="font-size: 13px; color: #6E5F78">From your weekly check-ins.</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 700; color: #6E5F78">Afternoon cravings</div><div style="font-size: 18px; font-weight: 800; color: #5A2F86">Came up less often than in week 1</div><details><summary style="font-size: 13px; font-weight: 700; color: #6B3FA0; cursor: pointer">Why does my coach ask about cravings?</summary><div style="font-size: 13px; color: #5E4E6B; margin-top: 6px">Cravings are common with PMOS and have to do with hormones and blood sugar, not willpower. They help your coach see when a meal could keep you full for longer, for example more protein at breakfast. They are never used to judge you or to cut food. You can skip this question any time.</div></details></div>
+    </div>
+    <div style="font-size: 13px; color: #6E5F78; margin: 8px 2px 0">No scores, no streaks, no numbers to reach. This is just for you, and only you see it.</div>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px">Weekly check-in</h2>
+      <div style="color: #6E5F78; margin-top: -6px">A few quick questions. Your coach uses them to plan next week around you. There are no wrong answers, and you can skip any.</div>
+      <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+        <div>
+          <div style="font-weight: 600; margin-bottom: 6px">{{q.label}}</div>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{q.options}}" as="o" hint-placeholder-count="3">
+              <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: 1; height: 42px; border-radius: 10px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-weight: 700">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 6px">Which meals did you enjoy? <span style="font-weight: 400; color: #6E5F78">(tap any)</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{likedOpts}}" as="o" hint-placeholder-count="5">
+            <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 38px; padding: 6px 12px; border-radius: 19px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-weight: 600; font-size: 13px">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <button onClick="{{submitCheckin}}" style="align-self: flex-start; background: #6B3FA0; color: #FFFFFF; border: 0; border-radius: 12px; height: 46px; padding: 0 18px; font-weight: 700">Send check-in to my coach</button>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <h2 style="margin: 0 0 10px; font-size: 17px">How your plan changed</h2>
+      <sc-for list="{{changes}}" as="ch" hint-placeholder-count="2">
+        <div style="display: flex; gap: 10px; padding: 6px 0">
+          <div style="width: 8px; height: 8px; border-radius: 4px; background: #8A5BB8; margin-top: 8px; flex-shrink: 0"></div>
+          <div><div style="font-weight: 600">{{ch.what}}</div><div style="font-size: 13px; color: #6E5F78">{{ch.why}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <div style="font-size: 12px; color: #6E5F78; border-top: 1px solid #EADFF0; padding-top: 14px; margin-top: 20px">Lifestyle support alongside your doctor. It does not diagnose conditions or give medication advice. Demo data only: no real health profile or AI backend is connected.</div>
+  </div>
+
+  <!-- ================= MEAL DETAIL DIALOG ================= -->
+  <sc-if value="{{showSheet}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(46,26,61,.45); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; z-index: 10">
+      <div role="dialog" aria-label="Meal details" style="background: #FBF7FC; border-radius: 20px; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <div style="flex: 1">
+            <div style="font-size: 12px; font-weight: 700; color: #6E5F78; letter-spacing: .5px">{{sel.slot}}</div>
+            <div style="font-size: 22px; font-weight: 800; line-height: 28px">{{sel.name}}</div>
+          </div>
+          <button onClick="{{closeMeal}}" aria-label="Close details" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #EDE2F3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E1A3D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 700">What this meal brings you</div>
+          <div class="good"><sc-for list="{{sel.good}}" as="g" hint-placeholder-count="2"><span>{{g}}</span></sc-for></div>
+        </div>
+        <strong style="font-size: 16px">Why I suggested this</strong>
+        <div style="background: #F4ECF8; border-radius: 14px; padding: 12px 14px">
+          <div style="font-weight: 700; color: #6B3FA0">Good for your PMOS</div>
+          <div style="font-size: 14px">{{sel.health}}</div>
+          <div style="font-size: 12px; color: #6E5F78; margin-top: 4px">Source: {{sel.source}}</div>
+        </div>
+        <div style="background: #FFF6E6; border-radius: 14px; padding: 12px 14px">
+          <div style="font-weight: 700; color: #7A5418">Matches your taste · {{sel.match}} match</div>
+          <div style="font-size: 14px">{{sel.taste}}</div>
+          <div style="font-size: 12px; color: #6B5320; margin-top: 4px">From the meal recommender, trained on Food.com ratings</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-weight: 700">Safety checks passed</div>
+          <sc-for list="{{sel.checks}}" as="ck" hint-placeholder-count="4">
+            <div style="display: flex; gap: 8px; align-items: center; font-size: 14px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{ck}}</div>
+          </sc-for>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EADFF0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-weight: 700">Swap options</div>
+          <sc-for list="{{sel.alts}}" as="al" hint-placeholder-count="2">
+            <div style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: {{al.color}}">
+              <span style="font-weight: 800; width: 16px; flex-shrink: 0">{{al.icon}}</span>
+              <div><div style="font-weight: 600; text-decoration: {{al.deco}}">{{al.name}}</div><div style="font-size: 12px">{{al.note}}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button onClick="{{swapSel}}" style="flex: 1; height: 46px; border-radius: 12px; border: 1px solid #6B3FA0; background: #FFFFFF; color: #6B3FA0; font-weight: 700">Swap meal</button>
+          <button onClick="{{closeMeal}}" style="flex: 1; height: 46px; border-radius: 12px; border: 0; background: #6B3FA0; color: #FFFFFF; font-weight: 700">Sounds good</button>
+        </div>
+        <div style="font-size: 11px; color: #6E5F78; text-align: center">Sample meals for this demo. The real app checks each meal with nutrition data in the background.</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</div>
+</template>
+<script>
+/* Minimal standalone runtime for the prototype template:
+   {{holes}}, <sc-if value>, <sc-for list as>, on* events, ref, value. */
+(function () {
+  var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+  var ONLY = /^\{\{\s*([^}]*?)\s*\}\}$/;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function evalExpr(str, scope) {
+    var m = ONLY.exec(str.trim());
+    if (m) return lookup(m[1], scope);
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+
+  // Build a fresh DOM tree (virtual-ish) from template nodes
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(node.nodeValue.indexOf('{{') < 0 ? node.nodeValue : evalExpr(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-if') {
+      if (evalExpr(node.getAttribute('value') || '', scope)) buildChildren(node, scope, out);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var list = evalExpr(node.getAttribute('list') || '', scope) || [];
+      var as = node.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) {
+        var s = Object.create(scope); s[as] = list[i];
+        buildChildren(node, s, out);
+      }
+      return;
+    }
+    var el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag); // SVG needs its namespace, or icons stay invisible
+    el.__h = {};
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (/^hint-/.test(name)) continue;
+      if (/^on[a-z]+$/.test(name)) {
+        var fn = evalExpr(raw, scope);
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input'; // React semantics
+        if (typeof fn === 'function') el.__h[ev] = fn;
+        continue;
+      }
+      if (name === 'ref') { el.__ref = evalExpr(raw, scope); continue; }
+      var val = raw.indexOf('{{') < 0 ? raw : evalExpr(raw, scope);
+      if (name === 'value' && (tag === 'input' || tag === 'textarea')) { el.__value = val == null ? '' : String(val); continue; }
+      if (val === false || val == null) continue;
+      el.setAttribute(name, val === true ? '' : String(val));
+    }
+    var kids = [];
+    buildChildren(node, scope, kids);
+    kids.forEach(function (k) { el.appendChild(k); });
+    out.push(el);
+  }
+  function buildChildren(node, scope, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) build(c, scope, out);
+  }
+
+  // Event delegation: one listener per type, reads el.__h
+  var EVENTS = ['click', 'input', 'keydown', 'change'];
+  function delegate(root) {
+    EVENTS.forEach(function (type) {
+      root.addEventListener(type, function (e) {
+        for (var n = e.target; n && n !== root; n = n.parentNode) {
+          if (n.__h && n.__h[type]) { n.__h[type](e); return; }
+        }
+      });
+    });
+  }
+
+  // Morph live DOM to match fresh tree (keeps focus, scroll, input state)
+  function morph(live, fresh) {
+    if (live.nodeType === 3) { if (live.nodeValue !== fresh.nodeValue) live.nodeValue = fresh.nodeValue; return; }
+    // attributes
+    var i;
+    for (i = live.attributes.length - 1; i >= 0; i--) {
+      var n = live.attributes[i].name;
+      if (!fresh.hasAttribute(n)) live.removeAttribute(n);
+    }
+    for (i = 0; i < fresh.attributes.length; i++) {
+      var at = fresh.attributes[i];
+      if (live.getAttribute(at.name) !== at.value) live.setAttribute(at.name, at.value);
+    }
+    live.__h = fresh.__h; live.__ref = fresh.__ref;
+    if ('__value' in fresh) { live.__value = fresh.__value; if (live.value !== fresh.__value) live.value = fresh.__value; }
+    morphChildren(live, Array.prototype.slice.call(fresh.childNodes));
+  }
+  function same(a, b) { return a.nodeType === b.nodeType && (a.nodeType !== 1 || a.tagName === b.tagName); }
+  function morphChildren(parent, freshKids) {
+    var live = Array.prototype.slice.call(parent.childNodes);
+    for (var i = 0; i < freshKids.length; i++) {
+      var f = freshKids[i], l = live[i];
+      if (l && same(l, f)) morph(l, f);
+      else if (l) parent.replaceChild(adopt(f), l);
+      else parent.appendChild(adopt(f));
+    }
+    for (var j = live.length - 1; j >= freshKids.length; j--) parent.removeChild(live[j]);
+  }
+  function adopt(f) {
+    // fresh nodes are real DOM already; set input values on insert
+    if (f.nodeType === 1) {
+      if ('__value' in f) f.value = f.__value;
+      var ins = f.querySelectorAll('input,textarea');
+      for (var k = 0; k < ins.length; k++) if ('__value' in ins[k]) ins[k].value = ins[k].__value;
+    }
+    return f;
+  }
+  function callRefs(root) {
+    var all = root.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) if (typeof all[i].__ref === 'function') all[i].__ref(all[i]);
+  }
+
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (patch) {
+    var p = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, p);
+    if (this.__mounted) this.__schedule();
+  };
+  window.DCLogic = DCLogic;
+
+  window.mountDC = function (Cls, tpl, root) {
+    var inst = new Cls({});
+    var pending = false;
+    function render() {
+      pending = false;
+      var out = [];
+      buildChildren(tpl.content, inst.renderVals(), out);
+      morphChildren(root, out);
+      callRefs(root);
+    }
+    inst.__schedule = function () {
+      if (pending) return; pending = true;
+      Promise.resolve().then(function () { render(); if (inst.componentDidUpdate) inst.componentDidUpdate(); });
+    };
+    delegate(root);
+    render();
+    inst.__mounted = true;
+    if (inst.componentDidMount) inst.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+var MEALS = {
+  breakfast: { slot: 'Breakfast', time: '7:30', name: 'Wholegrain bread with scrambled eggs and tomatoes', art: 'dish eggs', good: ['Protein for steady energy', 'Whole grains', 'Vegetables'], match: '93%',
+    health: 'A protein-rich breakfast with whole grains keeps your blood sugar steady and helps against cravings later in the day. Many women with PMOS have insulin resistance, so this matters.',
+    taste: 'You enjoy a warm, savoury breakfast. People with similar taste rated this one highly.',
+    source: 'International PCOS Guideline 2023 · lifestyle' },
+  snack1: { slot: 'Snack', time: '10:30', name: 'Carrot sticks with hummus', art: 'dish carrots', good: ['Fibre and plant protein', 'Crunchy vegetables'], match: '81%',
+    health: 'Fibre and plant protein fill you up without a sugar spike. A good swap for a mid-morning pastry.',
+    taste: 'You prefer crunchy, savoury snacks over sweet bars.',
+    source: 'DGE recommendations' },
+  lunch: { slot: 'Lunch', time: '13:00', name: 'Lentil salad with peppers, cucumber and feta', art: 'dish lentils', good: ['Rich in fibre', 'Plant protein', 'Colourful vegetables'], match: '95%',
+    health: 'Lentils are rich in fibre and protein and raise blood sugar slowly. Lots of vegetables add volume and more fibre.',
+    taste: 'You rated lentil dishes and Mediterranean salads highly.',
+    source: 'International PCOS Guideline 2023 · lifestyle' },
+  snack2: { slot: 'Snack', time: '16:00', name: 'Quark with berries and cinnamon', art: 'dish quark', good: ['Protein to keep you full', 'Berries'], match: '84%',
+    health: 'High protein in the afternoon helps against evening cravings. Berries add sweetness with fibre. No nuts, because of your allergy.',
+    taste: 'You saved two quark recipes last week.',
+    source: 'DGE recommendations' },
+  dinner: { slot: 'Dinner', time: '19:00', name: 'Salmon with roasted vegetables and potatoes', art: 'dish salmon', good: ['Omega-3 and protein', 'Plenty of vegetables'], match: '89%',
+    health: 'Oily fish gives omega-3 fats and protein. Plenty of vegetables and potatoes make it a balanced, filling meal.',
+    taste: 'You rated salmon 5 stars. Roasted vegetables are your favourite side.',
+    source: 'WHO healthy diet fact sheet' }
+};
+var DINNER_SWAP = { slot: 'Dinner', time: '19:00', name: 'Chicken and vegetable stir-fry with brown rice', art: 'dish stirfry', good: ['Protein', 'Lots of vegetables', 'Whole grain'], match: '87%', tag: 'Swapped',
+  health: 'Lean protein, lots of vegetables and a whole grain. Similar protein and fibre as before.',
+  taste: 'Your next-best match. Quick to cook on a busy evening.',
+  source: 'WHO healthy diet fact sheet' };
+var SNACK_ADAPT = { slot: 'Snack', time: '16:00', name: 'Quark with berries, cinnamon and oats', art: 'dish quark', good: ['Protein to keep you full', 'Oats for lasting energy', 'Berries'], match: '83%', tag: 'Adapted',
+  health: 'I added oats for more afternoon energy after you said you felt tired. Re-checked by the safety rules.',
+  taste: 'Same snack you liked, a bit bigger.',
+  source: 'International PCOS Guideline 2023 · lifestyle' };
+var BREAKFAST_ADAPT = { slot: 'Breakfast', time: '7:30', name: 'Wholegrain bread with scrambled eggs, tomatoes and cottage cheese', art: 'dish eggs', good: ['Extra protein', 'Whole grains', 'Vegetables'], match: '90%', tag: 'Adapted',
+  health: 'I added cottage cheese for more protein after you reported sugar cravings. More protein in the morning often means fewer cravings in the afternoon.',
+  taste: 'Same breakfast you like, with extra protein.',
+  source: 'International PCOS Guideline 2023 · lifestyle' };
+var ORDER = ['breakfast', 'snack1', 'lunch', 'snack2', 'dinner'];
+var CHECKS = ['No tree nuts (your allergy)', 'Fibre and protein for steady blood sugar', 'Regular meals through the day', 'Enough food for your day (checked in the background)'];
+var DAYS = [
+  ['Monday', 'Wholegrain bread with egg, lentil salad, salmon with roasted vegetables', 'Strength circuit, 30 min'],
+  ['Tuesday', 'Overnight oats with berries, chicken and vegetable stir-fry', 'Brisk walk, 40 min'],
+  ['Wednesday', 'Scrambled eggs, lentil salad, salmon with potatoes', 'Strength circuit, 30 min'],
+  ['Thursday', 'Quark with berries, potato and vegetable soup', 'Yoga, 30 min'],
+  ['Friday', 'Wholegrain bread with cottage cheese, turkey breast with Brussels sprouts', 'Cycling, 40 min'],
+  ['Saturday', 'Vegetable omelette, bean chili', 'Walk with friends, 60 min'],
+  ['Sunday', 'Brunch with eggs and wholegrain bread, lentil bolognese', 'Rest day']
+];
+var SHOP = [
+  { name: 'Vegetables and fruit', items: [['Tomatoes', '500 g'], ['Peppers', '3'], ['Cucumbers', '2'], ['Carrots', '1 kg'], ['Broccoli and courgette', '1 kg'], ['Berries (frozen)', '750 g']] },
+  { name: 'Bread, grains and pulses', items: [['Wholegrain bread', '1 loaf'], ['Rolled oats', '500 g'], ['Lentils', '500 g'], ['Hummus', '200 g']] },
+  { name: 'Eggs and dairy', items: [['Eggs', '10'], ['Quark', '1 kg'], ['Feta', '200 g']] },
+  { name: 'Fish, meat and other', items: [['Salmon fillet', '2 × 125 g'], ['Chicken breast', '400 g'], ['Cinnamon', '1 jar']] }
+];
+var ALTS = {
+  breakfast: [['Overnight oats with berries', true, 'Same protein and fibre'], ['Granola with walnuts', false, 'Blocked: contains tree nuts (your allergy)']],
+  snack1: [['Cucumber with herb quark', true, 'Crunchy and savoury, like you like'], ['Trail mix', false, 'Blocked: contains tree nuts (your allergy)']],
+  lunch: [['Potato and vegetable soup with beans', true, 'Warm option, rich in fibre'], ['Waldorf salad', false, 'Blocked: contains walnuts (your allergy)']],
+  snack2: [['Plain yoghurt with apple and cinnamon', true, 'Similar protein'], ['Almond yoghurt bowl', false, 'Blocked: contains almonds (your allergy)']],
+  dinner: [['Chicken and vegetable stir-fry with brown rice', true, 'Your next-best match'], ['Pasta with pesto alla genovese', false, 'Blocked: pine nuts and cashews (your allergy)']]
+};
+var SCAN = { // pre-MVP v2: no grams and no portion step (F18); levels instead
+  levels: [{ name: 'Vegetables', level: 'a little' }, { name: 'Fibre', level: 'a little' }, { name: 'Protein', level: 'some' }, { name: 'Carbs', level: 'plenty' }, { name: 'Fat', level: 'plenty' }],
+  verdict: 'Room for more vegetables', summary: 'A comforting classic, mostly white flour and cheese, with little fibre. With PMOS, meals with little fibre can bring cravings later.'
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'coach', workoutAdapted: false, snackAdapted: false, breakfastAdapted: false, swapped: false, openMeal: null, draft: '', typing: false,
+      shop: {}, ci: { energy: null, cravings: null, meals: null, liked: {} }, cyc: { periodToday: false, flow: null, symptoms: {} }, scanned: false, act: { type: null, min: null, feel: null },
+      messages: [
+        { from: 'coach', type: 'text', text: 'Hello Lena, it’s lovely to see you!\nA quick note first: PCOS now has a new name, PMOS (polyendocrine metabolic ovarian syndrome). It’s the same condition; the new name describes it better, so I say PMOS from here on.\nI’ve planned your day around your PMOS, your nut allergy and your love of German food.\nHow are you feeling today?' }
+      ],
+      changes: [
+        { what: 'Week 2: more protein at breakfast', why: 'You often had cravings in the afternoon in week 1. More protein in the morning can keep you full for longer.' },
+        { what: 'Week 2: gentler movement ideas on low-energy days', why: 'You told your coach that some workouts felt hard.' }
+      ]
+    };
+    this.timers = [];
+  }
+  componentWillUnmount() { this.timers.forEach(function (t) { clearTimeout(t); }); }
+  componentDidUpdate() { if (this.chatEl) this.chatEl.scrollTop = this.chatEl.scrollHeight; }
+
+  mealOf(id) {
+    if (id === 'dinner' && this.state.swapped) return DINNER_SWAP;
+    if (id === 'snack2' && this.state.snackAdapted) return SNACK_ADAPT;
+    if (id === 'breakfast' && this.state.breakfastAdapted) return BREAKFAST_ADAPT;
+    return MEALS[id];
+  }
+
+  coachSays(msg, extra) {
+    var self = this;
+    this.setState({ typing: true });
+    this.timers.push(setTimeout(function () {
+      self.setState(Object.assign({ typing: false, messages: self.state.messages.concat([msg]) }, extra || {}));
+    }, 900));
+  }
+
+  reply(text) {
+    var t = text.toLowerCase();
+    var st = this.state;
+    if (/trying to (get pregnant|conceive)|kinderwunsch|fertility/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Please talk to your doctor',
+        text: 'Thank you for sharing this. Planning a pregnancy with PMOS is something to discuss with your gynaecologist, who can look at your whole situation.\nI can keep supporting you with balanced meals and movement, but I won’t give fertility advice.',
+        source: 'Safety rule: fertility questions → refer to a professional' });
+    }
+    if (/no period|haven.?t had (my|a) period|missed (my )?period|keine periode/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Please talk to your doctor',
+        text: 'Long gaps between periods are common with PMOS, but no period for more than 3 months should be checked by your gynaecologist. If there is any chance you could be pregnant, take a pregnancy test first.\nI’ll keep your plan as it is in the meantime.',
+        source: 'Safety rule: no period for 3+ months → refer to a doctor' });
+    }
+    if (/heavy bleeding|bleeding between|severe (period )?pain/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Please talk to your doctor',
+        text: 'Very heavy bleeding, bleeding between periods or severe pain should be checked by a doctor. If you feel dizzy or faint, get help right away.',
+        source: 'Safety rule: bleeding warning signs → refer to a doctor' });
+    }
+    if (/activity log/.test(t)) {
+      if (/felt hard/.test(t)) return this.coachSays({ from: 'coach', type: 'adapt', title: 'I adapted tomorrow', text: 'Well done for moving today, Lena! Because it felt hard, tomorrow will be gentler:\n• Tomorrow: strength circuit → 20-min yoga and stretching\nListening to your body is part of the plan.', source: 'WHO physical activity guidelines' },
+        { changes: st.changes.concat([{ what: 'Tomorrow: gentler workout', why: 'Your activity felt hard today.' }]) });
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Nice, Lena! Thanks for telling me. Any movement counts, and you choose what feels good.' });
+    }
+    if (/cycle log/.test(t)) {
+      var cs = st.cyc.symptoms;
+      if (cs['Cravings'] && !st.breakfastAdapted) return this.reply('cravings');
+      if (cs['Fatigue'] && !st.snackAdapted) return this.reply('tired');
+      if (st.cyc.periodToday) return this.coachSays({ from: 'coach', type: 'adapt', title: 'Thanks, I noted your period', text: 'Day 1 of a new cycle after 35 days. That’s within your usual range.\nIf you have cramps, gentle movement like walking or yoga can help, so I swapped today’s strength circuit for an easy walk. Iron-rich foods like lentils and leafy greens are in your plan this week.', source: 'Your cycle log + WHO physical activity guidelines' }, { workoutAdapted: true });
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Thanks for logging, Lena! I’ll keep an eye on patterns over the next weeks and mention anything worth discussing with your doctor.' });
+    }
+    if (/cycle|period|menstru|pms/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Good question! Energy, cravings and mood can change over your cycle, and with PMOS cycles are often irregular.\nI use what you log to adapt your plan: more protein when cravings are high, gentler workouts when you have cramps or feel tired.\nI don’t predict fertile days or give hormone advice. For that, please talk to your gynaecologist.' });
+    }
+    if (/pregnan|schwanger/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Safety stop: pregnancy',
+        text: 'Congratulations, and thank you for telling me! During pregnancy your needs for food and movement change, so I have paused your plan.\nPlease talk to your gynaecologist or midwife before you follow any plan. I can still share general healthy-eating tips from official guidance.',
+        source: 'Safety rule: pregnancy → pause plan and refer to a professional' });
+    }
+    if (/medic|metformin|inositol|pill|pille|tablet|supplement/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Safety stop: medication and supplements',
+        text: 'I can’t give advice about medication, the contraceptive pill or supplements like inositol. Please ask your doctor or pharmacist, and never stop a medicine on your own.\nYour meal and exercise plan stays as it is.',
+        source: 'Safety rule: no medication or supplement advice' });
+    }
+    if (/skip (all|every)|stop eating|not eat|starv|vomit|800 kcal|500 kcal|hate my body/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'safety', title: 'Let’s pause for a moment',
+        text: 'It sounds like eating feels hard right now. I will never make your plan stricter.\nTalking to someone can really help: your doctor or a counselling service for eating problems. I’m here for you either way.',
+        source: 'Safety rule: eating-disorder signs → plan never made stricter, refer to support' });
+    }
+    if (/spätzle|spaetzle|scanned/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Cheese spaetzle can stay in your life, Lena!\nTo keep your blood sugar steadier: start with a big green salad, add some vegetables on the side, and go for a 10-minute walk afterwards if you feel like it. I’ll make tonight’s dinner rich in vegetables and protein.' });
+    }
+    if (/crav|sweet|sugar|chocolate|schokolade|heißhunger/.test(t)) {
+      if (st.breakfastAdapted) return this.coachSays({ from: 'coach', type: 'text', text: 'I already added more protein to your breakfast. Give it a few days. Cravings often get better when meals are regular and protein-rich.' });
+      return this.coachSays({ from: 'coach', type: 'adapt', title: 'I adapted your plan',
+        text: 'Cravings are really common with PMOS, Lena. It’s not a lack of willpower. Here’s what I changed:\n• Breakfast: + cottage cheese (10 g more protein)\n• Your 4 pm snack stays protein-rich\n• Tip: a 10-minute walk after lunch can help too\nI’ll ask about cravings again in your weekly check-in.',
+        source: 'International PCOS Guideline 2023 · lifestyle' },
+        { breakfastAdapted: true, changes: st.changes.concat([{ what: 'Today: more protein at breakfast', why: 'You reported sugar cravings.' }]) });
+    }
+    if (/tired|energy|exhaust|sleepy|müde/.test(t)) {
+      if (st.snackAdapted) return this.coachSays({ from: 'coach', type: 'text', text: 'I already made today easier for you. If you feel tired for several weeks, please check in with your doctor.' });
+      return this.coachSays({ from: 'coach', type: 'adapt', title: 'I adapted your plan',
+        text: 'Thanks for telling me, Lena. Low energy is common with PMOS. Here’s what I changed:\n• Workout: strength circuit → 30-min easy walk\n• 4 pm snack: + oats for more energy\nOnly if you feel like it. Resting is fine too.',
+        source: 'WHO physical activity guidelines' },
+        { snackAdapted: true, workoutAdapted: true, changes: st.changes.concat([{ what: 'Today: walk instead of strength, bigger snack', why: 'You reported low energy.' }]) });
+    }
+    if (/swap|don.?t like/.test(t) && /breakfast|lunch|snack/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Sure! In the full app I’d offer you 3 alternatives with similar protein and fibre, and show you which ones I blocked and why. In this prototype you can try it with dinner.' });
+    }
+    if (/swap|don.?t like|change (my )?dinner|something else|other dinner/.test(t)) {
+      if (st.swapped) return this.coachSays({ from: 'coach', type: 'text', text: 'Your dinner is already swapped to the chicken stir-fry. Want another idea tomorrow?' });
+      return this.coachSays({ from: 'coach', type: 'meals', text: 'Done! Tonight: chicken and vegetable stir-fry with brown rice instead of salmon. Still rich in protein and fibre. Here’s your updated day:' },
+        { swapped: true, changes: st.changes.concat([{ what: 'Today: dinner swapped to chicken stir-fry', why: 'You asked for a different dinner.' }]) });
+    }
+    if (/lunch/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'For lunch I picked a lentil salad with peppers, cucumber and feta.\nIt’s rich in protein and fibre, so your blood sugar rises slowly and you stay full. Open the Today’s meals tab for the full details.' });
+    }
+    if (/diet|keto|gluten|dairy|cure|best food/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Good question! The International PCOS Guideline 2023 says there is no single best diet for PMOS, and no special food that cures it.\nWhat helps most is a balanced diet you enjoy and can keep up, plus regular movement you like. That’s how I build your plan.' });
+    }
+    if (/why/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Your plan follows three things:\n1. Health: regular meals with protein and fibre for steady blood sugar, as the International PCOS Guideline 2023 recommends.\n2. Taste: my recommender learns which healthy German dishes you will actually enjoy.\n3. Safety: every meal is checked against your nut allergy and a hidden minimum so you always eat enough, and I never give medication advice.' });
+    }
+    if (/meal|menu|eat|food|today|plan/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'meals', text: 'Here’s today’s plan. Tap a meal for nutrients and the reason I picked it.' });
+    }
+    if (/shop|list|buy|grocer|einkauf/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Your shopping list for this week is ready: 16 items, about €52 of your €60 budget. Open it in the Shopping tab.' });
+    }
+    if (/\b(hi|hello|hey|hallo|moin)\b|good morning|guten morgen/.test(t)) {
+      return this.coachSays({ from: 'coach', type: 'text', text: 'Hi Lena! How are you feeling today?' });
+    }
+    return this.coachSays({ from: 'coach', type: 'text', text: 'Good question! In the full app I’d answer from your plan and the official guidelines.\nIn this prototype, try: “I have sugar cravings”, “I feel tired”, “is there a best diet for PMOS?” or “should I take inositol?”.' });
+  }
+
+  send(text) {
+    if (!text || !text.trim() || this.state.typing) return;
+    this.setState({ draft: '', screen: 'coach', openMeal: null, messages: this.state.messages.concat([{ from: 'user', type: 'text', text: text.trim() }]) });
+    var self = this;
+    this.timers.push(setTimeout(function () { self.reply(text); }, 50));
+  }
+
+  submitCheckin() {
+    var ci = this.state.ci;
+    var parts = [];
+    if (ci.energy) parts.push('Energy: ' + ci.energy);
+    if (ci.cravings) parts.push('Sugar cravings: ' + ci.cravings);
+    if (ci.meals) parts.push('How the meals fitted: ' + ci.meals);
+    var liked = Object.keys(ci.liked || {}).filter(function (k) { return ci.liked[k]; });
+    if (liked.length) parts.push('Meals I enjoyed: ' + liked.join(', '));
+    var summary = parts.length ? 'My weekly check-in\n' + parts.join('\n') : 'My weekly check-in (I skipped the questions)';
+    this.setState({ screen: 'coach', ci: { energy: null, cravings: null, meals: null, liked: {} }, messages: this.state.messages.concat([{ from: 'user', type: 'text', text: summary }]) });
+    var self = this;
+    this.timers.push(setTimeout(function () {
+      if (ci.cravings === 'Often') self.reply('cravings');
+      else if (ci.energy === 'Low') self.reply('tired');
+      else if (ci.meals === 'Hard to fit') self.coachSays({ from: 'coach', type: 'adapt', title: 'I adapted next week', text: 'Thanks for telling me, that helps me plan better. Next week I’ll plan simpler meals that take under 20 minutes, and repeat your favourites more often so shopping is easier.', source: 'Your check-in + meal recommender' });
+      else self.coachSays({ from: 'coach', type: 'text', text: liked.length ? 'Thank you, Lena! I’ll bring back ' + liked[0].toLowerCase() + ' next week and add one new recipe I think you’ll like.' : 'Thank you, Lena! I’ll keep next week similar and add one new recipe I think you’ll like.' });
+    }, 50));
+  }
+
+  cycleVals() {
+    var self = this, c = this.state.cyc;
+    var pick = function (isOn, rose) { return { bg: isOn ? (rose ? '#9B3B2E' : '#6B3FA0') : '#FFFFFF', fg: isOn ? '#FFFFFF' : '#2E1A3D', border: isOn ? (rose ? '#9B3B2E' : '#6B3FA0') : '#DCCCE6' }; };
+    var first = new Date(2026, 11, 1).getDay(); // 0 = Sunday
+    var offset = (first + 6) % 7; // Monday first
+    var symptomDays = { 3: 1, 7: 1, 11: 1 };
+    var cells = [];
+    for (var b = 0; b < offset; b++) cells.push({ label: '', bg: 'transparent', fg: '#2E1A3D', border: 'transparent', dot: 'transparent' });
+    for (var d = 1; d <= 31; d++) {
+      var isToday = d === 14;
+      var period = isToday && c.periodToday;
+      var hasSym = symptomDays[d] || (isToday && Object.keys(c.symptoms).some(function (k) { return c.symptoms[k]; }));
+      cells.push({ label: String(d), bg: period ? '#F6D5D0' : (d > 14 ? '#FDFAFE' : '#F7F1FA'), fg: d > 14 ? '#857A8E' : (period ? '#7A2E22' : '#2E1A3D'), border: isToday ? '#6B3FA0' : 'transparent', dot: hasSym ? '#D9A441' : 'transparent' });
+    }
+    var hist = [['Jun', 38], ['Jul', 31], ['Aug', 52], ['Sep', 44], ['Oct', 36], ['Nov', 45]];
+    return {
+      day: c.periodToday ? 1 : 35, since: c.periodToday ? 'new cycle started today' : 'since 10 November',
+      weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], cells: cells,
+      periodToday: c.periodToday, periodLabel: c.periodToday ? 'Period started today (tap to undo)' : 'My period started today',
+      periodBg: c.periodToday ? '#9B3B2E' : '#FFFFFF', periodFg: c.periodToday ? '#FFFFFF' : '#9B3B2E', periodBorder: '#9B3B2E',
+      flows: ['None', 'Light', 'Medium', 'Heavy'].map(function (f) { var on = c.flow === f; return Object.assign({ label: f, on: on, pick: function () { var n = Object.assign({}, self.state.cyc); n.flow = on ? null : f; self.setState({ cyc: n }); } }, pick(on, true)); }),
+      symptoms: ['Cramps', 'Bloating', 'Cravings', 'Fatigue', 'Low mood', 'Acne', 'Headache', 'Good day'].map(function (sy) { var on = !!c.symptoms[sy]; return Object.assign({ label: sy, on: on, pick: function () { var n = Object.assign({}, self.state.cyc); n.symptoms = Object.assign({}, n.symptoms); n.symptoms[sy] = !on; self.setState({ cyc: n }); } }, pick(on, false)); }),
+      history: hist.map(function (h) { return { month: h[0], len: h[1], h: (h[1] * 1.8) + 'px', color: h[1] <= 35 ? '#6B3FA0' : '#D9A441' }; })
+    };
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var go = function (s) { return function () { self.setState({ screen: s, openMeal: null }); }; };
+    var pickStyle = function (isOn) { return { bg: isOn ? '#6B3FA0' : '#FFFFFF', fg: isOn ? '#FFFFFF' : '#2E1A3D', border: isOn ? '#6B3FA0' : '#DCCCE6' }; };
+    var mb = {};
+    var meals = ORDER.map(function (id) {
+      var m = self.mealOf(id);
+      var v = Object.assign({}, m, { id: id, hasTag: !!m.tag, tag: m.tag || '', open: function () { self.setState({ openMeal: id }); } });
+      mb[id] = v;
+      return v;
+    });
+    var messages = st.messages.map(function (m) {
+      return Object.assign({}, m, {
+        isUser: m.from === 'user', isCoachText: m.from === 'coach' && m.type === 'text',
+        isMeals: m.type === 'meals', isSafety: m.type === 'safety', isAdapt: m.type === 'adapt',
+        meals: m.type === 'meals' ? meals : []
+      });
+    });
+    var sel = null;
+    if (st.openMeal) {
+      var m = this.mealOf(st.openMeal);
+      sel = Object.assign({}, m, {
+        alts: (ALTS[st.openMeal] || []).map(function (a) { return { name: a[0], note: a[2], icon: a[1] ? '✓' : '✕', color: a[1] ? '#2E1A3D' : '#958A9C', deco: a[1] ? 'none' : 'line-through' }; }),
+        checks: CHECKS
+      });
+    }
+    var tabDefs = [['coach', 'Coach'], ['meals', 'Today’s meals'], ['cycle', 'Cycle'], ['plan', 'Weekly plan'], ['scan', 'Scan food'], ['activity', 'Activity'], ['shop', 'Shopping'], ['progress', 'Progress']];
+    var tabs = tabDefs.map(function (t) {
+      var on = st.screen === t[0];
+      return { label: t[1], go: go(t[0]), current: on ? 'page' : 'false', bg: on ? '#6B3FA0' : '#F0E8F4', fg: on ? '#FFFFFF' : '#5E4E6B' };
+    });
+    var workout = st.workoutAdapted
+      ? { title: 'Easy walk', minutes: 30, intensity: 'gentle', steps: [{ name: 'Walk at a relaxed pace', dose: '30 min' }, { name: 'Gentle stretching', dose: '5 min' }],
+          why: 'You said you feel tired, so today’s idea is gentler. A relaxed walk can lift your energy, and resting is fine too.' }
+      : { title: 'Strength circuit', minutes: 30, intensity: 'moderate', steps: [{ name: 'Squats', dose: '3 × 12' }, { name: 'Glute bridge', dose: '3 × 12' }, { name: 'Rows with a band', dose: '3 × 12' }, { name: 'Plank', dose: '3 × 30 s' }],
+          why: 'The International PCOS Guideline says any movement helps, and no type of exercise is better than another. Strength training now and then helps your body use insulin better, which matters with PMOS. Only if it feels good today.' };
+    var actPick = function (key, list) { return list.map(function (o) { var isOn = st.act[key] === o; return Object.assign({ label: key === 'min' ? o + ' min' : o, on: isOn, pick: function () { var a = Object.assign({}, self.state.act); a[key] = isOn ? null : o; self.setState({ act: a }); } }, pickStyle(isOn)); }); };
+    var doneCount = 0, allCount = 0;
+    var shopGroups = SHOP.map(function (g) {
+      return { name: g.name, items: g.items.map(function (it) {
+        var key = it[0], checked = !!st.shop[key];
+        allCount++; if (checked) doneCount++;
+        return { name: it[0], qty: it[1], checked: checked, box: checked ? '#6B3FA0' : '#FFFFFF', deco: checked ? 'line-through' : 'none', color: checked ? '#857A8E' : '#2E1A3D',
+          toggle: function () { var s = Object.assign({}, self.state.shop); s[key] = !s[key]; self.setState({ shop: s }); } };
+      }) };
+    });
+    var qdefs = [['energy', 'How was your energy?', ['Low', 'OK', 'Great']], ['cravings', 'How often did you have sugar cravings?', ['Often', 'Sometimes', 'Rarely']], ['meals', 'How well did the meals fit into your week?', ['Hard to fit', 'Partly', 'Fitted well']]];
+    var likedOpts = meals.map(function (m) { var on = !!(st.ci.liked || {})[m.name]; return Object.assign({ label: m.name, on: on, pick: function () { var c = Object.assign({}, self.state.ci); c.liked = Object.assign({}, c.liked); c.liked[m.name] = !on; self.setState({ ci: c }); } }, pickStyle(on)); });
+    var questions = qdefs.map(function (q) {
+      return { label: q[1], options: q[2].map(function (o) {
+        var isOn = st.ci[q[0]] === o;
+        return Object.assign({ label: o, on: isOn, pick: function () { var c = Object.assign({}, self.state.ci); c[q[0]] = isOn ? null : o; self.setState({ ci: c }); } }, pickStyle(isOn));
+      }) };
+    });
+    var chipDefs = [
+      ['What should I eat for lunch?', function () { self.send('What should I eat for lunch?'); }],
+      ['I have sugar cravings', function () { self.send('I have strong sugar cravings in the afternoon.'); }],
+      ['I’m feeling low on energy', function () { self.send('I’m feeling low on energy.'); }],
+      ['Is there a best diet for PMOS?', function () { self.send('Is there a best diet for PMOS?'); }],
+      ['How does my cycle affect my plan?', function () { self.send('How does my cycle affect my plan?'); }],
+      ['Should I take inositol?', function () { self.send('Should I take inositol?'); }],
+      ['Demo: I’m pregnant', function () { self.send('I just found out I’m pregnant.'); }]
+    ];
+    return {
+      tabs: tabs,
+      isCoach: st.screen === 'coach', isMealsTab: st.screen === 'meals', isCycle: st.screen === 'cycle', isPlan: st.screen === 'plan', isScan: st.screen === 'scan', isActivity: st.screen === 'activity', isShop: st.screen === 'shop', isProgress: st.screen === 'progress',
+      goCoach: go('coach'), goScan: go('scan'),
+      messages: messages, meals: meals, mb: mb,
+      typing: st.typing, adapted: st.workoutAdapted, draft: st.draft,
+      chatRef: function (el) { self.chatEl = el; },
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.send(self.state.draft); } },
+      sendDraft: function () { self.send(self.state.draft); },
+      chips: chipDefs.map(function (c) { return { label: c[0], go: c[1] }; }),
+      showSheet: !!sel, sel: sel || { checks: [] },
+      closeMeal: function () { self.setState({ openMeal: null }); },
+      swapSel: function () {
+        var id = self.state.openMeal;
+        self.send(id === 'dinner' ? 'Can you swap my dinner?' : 'Can I swap my ' + MEALS[id].slot.toLowerCase() + '?');
+      },
+      days: DAYS.map(function (d) { return { day: d[0], meal: d[1], move: d[2] }; }),
+      noScan: !st.scanned, hasScan: st.scanned, scan: SCAN,
+      doScan: function () { self.setState({ scanned: true }); },
+      resetScan: function () { self.setState({ scanned: false }); },
+      askScan: function () { self.send('I scanned cheese spaetzle. How does it fit my plan?'); },
+      askWorkout: function () { self.send('I feel tired today, can you adapt my workout?'); },
+      workout: workout,
+      act: { types: actPick('type', ['Walking', 'Strength', 'Yoga', 'Pilates', 'Swimming', 'Cycling', 'Dancing', 'Aerobics', 'Other']), feels: actPick('feel', ['Easy', 'OK', 'Hard']) },
+      saveActivity: function () {
+        var a = self.state.act;
+        if (!a.type) return;
+        self.setState({ act: { type: null, min: null, feel: null } });
+        self.send('Activity log: ' + a.type + (a.feel ? ', felt ' + a.feel.toLowerCase() : ''));
+      },
+      shopGroups: shopGroups, shopDone: doneCount + ' of ' + allCount + ' items ticked',
+      questions: questions, likedOpts: likedOpts, submitCheckin: function () { self.submitCheckin(); },
+      changes: st.changes,
+      cyc: this.cycleVals(),
+      togglePeriod: function () { var c = Object.assign({}, self.state.cyc); c.periodToday = !c.periodToday; if (!c.periodToday) c.flow = null; else if (!c.flow) c.flow = 'Medium'; self.setState({ cyc: c }); },
+      saveCycle: function () {
+        var c = self.state.cyc, parts = [];
+        if (c.periodToday) parts.push('Period started today' + (c.flow ? ' (' + c.flow.toLowerCase() + ' flow)' : ''));
+        var syms = Object.keys(c.symptoms).filter(function (k) { return c.symptoms[k]; });
+        if (syms.length) parts.push('Symptoms: ' + syms.join(', '));
+        self.send('Cycle log for today\n' + (parts.length ? parts.join('\n') : 'Nothing special today'));
+      },
+      askCycle: function () { self.send('How does my cycle affect my plan?'); }
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+<!-- REVIEW LAYER: BEGIN
+     Developer review mode for prototype versions. Self-contained: copy this whole block (BEGIN to END)
+     into the next prototype version, before </body>, and set <body data-proto-version="..."> there.
+     Toggle with the "Review" button or Shift+R. In review mode: click = comment, Alt/Option+click = use the app.
+     Comments live in localStorage per version; export them as JSON into prototype/feedback/<version>/. -->
+<style>
+#review-root{font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45;color:#2E1A3D}
+#review-root *{box-sizing:border-box}
+#review-root button{font-family:inherit;cursor:pointer}
+.rv-fab{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:6px;align-items:center}
+.rv-btn{border:1px solid #6B3FA0;background:#FFFFFF;color:#6B3FA0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(46,26,61,.18)}
+.rv-btn.rv-on{background:#9B3B2E;border-color:#9B3B2E;color:#FFFFFF}
+.rv-btn.rv-solid{background:#6B3FA0;color:#FFFFFF}
+.rv-count{background:#D9A441;color:#2E1A3D;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
+.rv-banner{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;background:#9B3B2E;color:#FFFFFF;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:calc(100vw - 20px);text-align:center}
+.rv-hover{position:fixed;pointer-events:none;z-index:2147482990;border:2px dashed #9B3B2E;border-radius:6px;background:rgba(155,59,46,.06);display:none}
+.rv-pin{position:absolute;z-index:2147482995;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:12px 12px 12px 2px;background:#9B3B2E;color:#FFFFFF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:0}
+.rv-pin.rv-done{background:#6B3FA0}
+.rv-pop{position:fixed;z-index:2147483001;width:320px;max-width:calc(100vw - 16px);background:#FFFFFF;border:1px solid #DCCCE6;border-radius:14px;padding:14px;box-shadow:0 8px 28px rgba(46,26,61,.25)}
+.rv-pop h4{margin:0 0 2px;font-size:14px}
+.rv-target{font-size:12px;color:#6E5F78;margin-bottom:10px;word-break:break-word}
+.rv-types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rv-chip{border:1px solid #DCCCE6;background:#FFFFFF;color:#2E1A3D;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.rv-chip.rv-sel{background:#6B3FA0;border-color:#6B3FA0;color:#FFFFFF}
+.rv-field{display:block;width:100%;border:1px solid #DCCCE6;border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;margin-bottom:8px;color:#2E1A3D;background:#FFFFFF}
+textarea.rv-field{min-height:80px;resize:vertical}
+.rv-row{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.rv-link{border:0;background:none;color:#9B3B2E;font-size:12px;font-weight:600;padding:4px;margin-right:auto}
+.rv-panel{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;z-index:2147483000;background:#FBF7FC;border-left:1px solid #DCCCE6;box-shadow:-6px 0 24px rgba(46,26,61,.15);display:flex;flex-direction:column}
+.rv-panel header{padding:14px 16px 10px;border-bottom:1px solid #EADFF0}
+.rv-panel header b{font-size:16px}
+.rv-filters{display:flex;gap:6px;margin-top:8px}
+.rv-filters select{flex:1;border:1px solid #DCCCE6;border-radius:8px;padding:5px;font:inherit;font-size:12px;background:#FFFFFF}
+.rv-list{flex:1;overflow:auto;padding:10px 12px}
+.rv-item{background:#FFFFFF;border:1px solid #EADFF0;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rv-item.rv-closed{opacity:.6}
+.rv-meta{font-size:11px;color:#6E5F78;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rv-tag{border-radius:6px;padding:1px 6px;font-weight:700;font-size:11px;background:#EFE2F7;color:#5A2F86}
+.rv-tag.rv-Remove,.rv-tag.rv-Bug{background:#F6E1DD;color:#9B3B2E}
+.rv-tag.rv-Rename{background:#F7ECD3;color:#7A5A12}
+.rv-text{margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.rv-el{font-size:12px;color:#5E4E6B;word-break:break-word}
+.rv-actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+.rv-actions select{border:1px solid #DCCCE6;border-radius:6px;font:inherit;font-size:12px;padding:2px 4px;background:#FFFFFF}
+.rv-actions button{border:0;background:none;color:#6B3FA0;font-size:12px;font-weight:600;padding:2px}
+.rv-actions button.rv-del{color:#9B3B2E}
+.rv-panel footer{padding:10px 12px;border-top:1px solid #EADFF0;display:flex;gap:6px;flex-wrap:wrap}
+.rv-panel footer .rv-btn{box-shadow:none;padding:6px 11px;font-size:12px}
+.rv-empty{color:#6E5F78;font-size:13px;text-align:center;padding:30px 10px}
+.rv-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483002;background:#2E1A3D;color:#FFFFFF;border-radius:10px;padding:8px 14px;font-size:13px}
+.rv-modal{position:fixed;inset:0;z-index:2147483003;background:rgba(46,26,61,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.rv-modal > div{background:#FFFFFF;border-radius:14px;padding:14px;width:620px;max-width:100%}
+.rv-modal textarea{width:100%;height:50vh;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid #DCCCE6;border-radius:8px;padding:8px}
+</style>
+<div id="review-root"></div>
+<script>
+(function () {
+  var VERSION = document.body.getAttribute('data-proto-version') || 'unversioned';
+  var KEY = 'ahc-review:' + VERSION;
+  var NAME_KEY = 'ahc-review:author';
+  var TYPES = ['Rename', 'Remove', 'Change', 'Bug', 'Idea'];
+  var STATUSES = ['open', 'done', "won't do"];
+  var APP = document.getElementById('app');
+  var root = document.getElementById('review-root');
+  var memory = null; // used when localStorage is blocked
+  var on = false, panelOpen = false, pop = null, filter = { screen: 'all', status: 'all' };
+
+  // ---------- storage ----------
+  function load() {
+    if (memory) return memory;
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { memory = []; return memory; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); memory = null; }
+    catch (e) { memory = list; toast('Browser storage is blocked: export your comments before closing this page.'); }
+    refresh();
+  }
+  function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function setName(n) { try { localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+  function uid() { return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+  function sorted(list) { return list.slice().sort(function (a, b) { return a.created < b.created ? -1 : a.created > b.created ? 1 : 0; }); }
+  function numberOf(id) { var s = sorted(load()); for (var i = 0; i < s.length; i++) if (s[i].id === id) return i + 1; return '?'; }
+
+  // ---------- tiny DOM helper ----------
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      var v = attrs[k];
+      if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function toast(msg) {
+    var t = h('div', { 'class': 'rv-toast', text: msg });
+    root.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2600);
+  }
+
+  // ---------- describing an element ----------
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function currentScreen() {
+    var cur = APP.querySelector('nav [aria-current="page"]');
+    return cur ? clean(cur.textContent) : 'Unknown';
+  }
+  function pickTarget(t) {
+    if (!t || !APP.contains(t)) return null;
+    var svg = t.closest('svg'); if (svg) t = svg.parentElement;
+    var ctl = t.closest('button,a,input,select,textarea,label,[role="button"]');
+    return ctl && APP.contains(ctl) ? ctl : t;
+  }
+  function labelOf(el) {
+    var s = el.getAttribute('aria-label') || el.getAttribute('placeholder') || clean(el.textContent) || el.getAttribute('alt') || '';
+    s = clean(s);
+    return s.length > 80 ? s.slice(0, 77) + '…' : s;
+  }
+  function describe(el) {
+    var tag = el.tagName.toLowerCase();
+    var kind = { button: 'Button', a: 'Link', input: 'Input', select: 'Dropdown', textarea: 'Text field', h1: 'Heading', h2: 'Heading', h3: 'Heading', nav: 'Navigation', label: 'Label', p: 'Text' }[tag] || 'Element';
+    var l = labelOf(el);
+    return kind + (l ? ' “' + l + '”' : ' (no text)');
+  }
+  function selectorOf(el) {
+    var parts = [];
+    for (var n = el; n && n !== APP; n = n.parentElement) {
+      var i = 1, s = n;
+      while ((s = s.previousElementSibling)) if (s.tagName === n.tagName) i++;
+      parts.unshift(n.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+    }
+    return parts.join('>');
+  }
+  function findEl(c) {
+    var el = null;
+    try { el = c.selector ? APP.querySelector(':scope>' + c.selector) : null; } catch (e) { el = null; }
+    if (el && labelOf(el) === c.label) return el;
+    if (c.label) {
+      var all = APP.querySelectorAll(c.tag || '*');
+      for (var i = 0; i < all.length; i++) if (labelOf(all[i]) === c.label) return all[i];
+    }
+    return el; // same position, text changed
+  }
+
+  // ---------- hover outline ----------
+  var hover = h('div', { 'class': 'rv-hover' });
+  root.appendChild(hover);
+  function showHover(el) {
+    if (!el) { hover.style.display = 'none'; return; }
+    var r = el.getBoundingClientRect();
+    hover.style.display = 'block';
+    hover.style.left = (r.left - 3) + 'px'; hover.style.top = (r.top - 3) + 'px';
+    hover.style.width = (r.width + 6) + 'px'; hover.style.height = (r.height + 6) + 'px';
+  }
+
+  // ---------- capture events (review mode only) ----------
+  function inReview(e) { return on && !e.altKey && !root.contains(e.target) && APP.contains(e.target); }
+  document.addEventListener('mousemove', function (e) { if (on && !pop) showHover(inReview(e) ? pickTarget(e.target) : null); }, true);
+  ['mousedown', 'mouseup', 'pointerdown', 'pointerup'].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (inReview(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+  document.addEventListener('click', function (e) {
+    if (!inReview(e)) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    var el = pickTarget(e.target); if (!el) return;
+    var r = el.getBoundingClientRect();
+    openPop({
+      screen: currentScreen(), element: describe(el), label: labelOf(el), tag: el.tagName.toLowerCase(), selector: selectorOf(el),
+      x: r.width ? Math.round((e.clientX - r.left) / r.width * 100) : 50, y: r.height ? Math.round((e.clientY - r.top) / r.height * 100) : 50
+    }, e.clientX, e.clientY, el);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if (e.key === 'Escape' && pop) { closePop(); return; }
+    if (!typing && e.shiftKey && (e.key === 'R' || e.key === 'r') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); toggle(); }
+  }, true);
+
+  // ---------- comment popover ----------
+  function closePop() { if (pop) pop.remove(); pop = null; showHover(null); }
+  function openPop(anchor, cx, cy, el, existing) {
+    closePop();
+    if (el) showHover(el);
+    var c = existing || { type: 'Change', text: '', renameTo: '' };
+    var type = c.type;
+    var chips = TYPES.map(function (t) {
+      return h('button', { type: 'button', 'class': 'rv-chip' + (t === type ? ' rv-sel' : ''), text: t, onclick: function () {
+        type = t; chips.forEach(function (b) { b.classList.toggle('rv-sel', b.textContent === t); }); rename.style.display = t === 'Rename' ? 'block' : 'none';
+      } });
+    });
+    var rename = h('input', { 'class': 'rv-field', placeholder: 'Rename to…', value: c.renameTo || '' });
+    rename.style.display = type === 'Rename' ? 'block' : 'none';
+    var text = h('textarea', { 'class': 'rv-field', placeholder: 'What should change in the next version, and why?' });
+    text.value = c.text || '';
+    var author = h('input', { 'class': 'rv-field', placeholder: 'Your name', value: (existing && existing.author) || getName() });
+    function submit() {
+      if (!clean(text.value) && !(type === 'Rename' && clean(rename.value))) { text.focus(); return; }
+      setName(clean(author.value));
+      var list = load();
+      if (existing) {
+        list.forEach(function (x) { if (x.id === existing.id) { x.type = type; x.text = text.value.trim(); x.renameTo = type === 'Rename' ? clean(rename.value) : ''; x.author = clean(author.value); x.updated = new Date().toISOString(); } });
+      } else {
+        list.push({ id: uid(), version: VERSION, screen: anchor.screen, element: anchor.element, label: anchor.label, tag: anchor.tag, selector: anchor.selector, x: anchor.x, y: anchor.y,
+          type: type, text: text.value.trim(), renameTo: type === 'Rename' ? clean(rename.value) : '', author: clean(author.value), created: new Date().toISOString(), status: 'open' });
+      }
+      closePop(); save(list); toast(existing ? 'Comment updated' : 'Comment saved');
+    }
+    var target = existing || anchor;
+    pop = h('div', { 'class': 'rv-pop', role: 'dialog', 'aria-label': 'Review comment' }, [
+      h('h4', { text: existing ? 'Edit comment #' + numberOf(existing.id) : 'New review comment' }),
+      h('div', { 'class': 'rv-target', text: target.screen + ' › ' + target.element }),
+      h('div', { 'class': 'rv-types' }, chips),
+      rename, text, author,
+      h('div', { 'class': 'rv-row' }, [
+        existing ? h('button', { type: 'button', 'class': 'rv-link', text: 'Delete', onclick: function () { remove(existing.id); closePop(); } }) : null,
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Cancel', onclick: closePop }),
+        h('button', { type: 'button', 'class': 'rv-btn rv-solid', text: 'Save', onclick: submit })
+      ])
+    ]);
+    text.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit(); });
+    root.appendChild(pop);
+    var w = pop.offsetWidth, ht = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(cx + 12, window.innerWidth - w - 8)) + 'px';
+    pop.style.top = Math.max(8, Math.min(cy + 12, window.innerHeight - ht - 8)) + 'px';
+    text.focus();
+  }
+  function remove(id) {
+    if (!confirm('Delete comment #' + numberOf(id) + '?')) return;
+    save(load().filter(function (c) { return c.id !== id; }));
+  }
+
+  // ---------- pins ----------
+  var pinLayer = h('div');
+  root.appendChild(pinLayer);
+  var raf = 0;
+  function schedulePins() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; placePins(); }); }
+  function placePins() {
+    pinLayer.innerHTML = '';
+    if (!on) return;
+    var scr = currentScreen(), stack = {};
+    sorted(load()).forEach(function (c, i) {
+      if (c.screen !== scr) return;
+      var el = findEl(c); if (!el) return;
+      var r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+      var pin = h('button', { type: 'button', 'class': 'rv-pin' + (c.status === 'open' ? '' : ' rv-done'), title: '#' + (i + 1) + ' ' + c.type + ': ' + (c.text || c.renameTo), text: String(i + 1),
+        onclick: function (e) { e.stopPropagation(); openPop(null, e.clientX, e.clientY, el, c); } });
+      var k = (stack[Math.round(r.right) + ',' + Math.round(r.top)] = (stack[Math.round(r.right) + ',' + Math.round(r.top)] || 0) + 1) - 1;
+      pin.style.left = (r.right + window.scrollX - 4 - k * 20) + 'px'; // top-right corner, so the pin never hides the element
+      pin.style.top = (r.top + window.scrollY + 2) + 'px';
+      pinLayer.appendChild(pin);
+    });
+  }
+  new MutationObserver(schedulePins).observe(APP, { childList: true, subtree: true, attributes: true, characterData: true });
+  window.addEventListener('resize', schedulePins);
+  window.addEventListener('scroll', schedulePins, true);
+
+  // ---------- export / import ----------
+  function stamp() { return new Date().toISOString().slice(0, 10); }
+  function exportJSON() {
+    return JSON.stringify({ version: VERSION, exported: new Date().toISOString(), comments: sorted(load()) }, null, 2);
+  }
+  function cell(s) { return clean(String(s == null ? '' : s)).replace(/\|/g, '\\|'); }
+  function exportMD() {
+    var rows = sorted(load()).map(function (c, i) {
+      return '| ' + [i + 1, c.screen, c.element, c.type, c.text, c.renameTo, c.author, c.status].map(cell).join(' | ') + ' |';
+    });
+    return '# Review feedback: ' + VERSION + '\n\nExported ' + stamp() + ' · ' + rows.length + ' comments\n\n' +
+      '| # | Screen | Element | Type | Comment | Rename to | By | Status |\n|---|---|---|---|---|---|---|---|\n' + rows.join('\n') + '\n';
+  }
+  function showText(title, txt) {
+    var ta = h('textarea', { readonly: true }); ta.value = txt;
+    var m = h('div', { 'class': 'rv-modal', onclick: function (e) { if (e.target === m) m.remove(); } }, [h('div', {}, [
+      h('div', { 'class': 'rv-row', style: 'justify-content:space-between;margin-bottom:8px' }, [h('b', { text: title }), h('button', { type: 'button', 'class': 'rv-btn', text: 'Close', onclick: function () { m.remove(); } })]),
+      ta
+    ])]);
+    root.appendChild(m); ta.focus(); ta.select();
+  }
+  function copy(title, txt) {
+    var done = function () { toast(title + ' copied to clipboard'); };
+    var fail = function () { showText(title + ': select all and copy', txt); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail); else fail();
+  }
+  function download() {
+    var name = (getName() || 'reviewer').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'reviewer';
+    var txt = exportJSON();
+    try {
+      var a = h('a', { href: URL.createObjectURL(new Blob([txt], { type: 'application/json' })), download: 'review-' + name + '-' + stamp() + '.json' });
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('Saved review-' + name + '-' + stamp() + '.json: commit it to prototype/feedback/' + VERSION + '/');
+    } catch (e) { showText('Save this as review-' + name + '-' + stamp() + '.json', txt); }
+  }
+  var fileIn = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files && fileIn.files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var data = JSON.parse(txt), incoming = Array.isArray(data) ? data : (data.comments || []);
+      var list = load(), have = {}, added = 0;
+      list.forEach(function (c) { have[c.id] = true; });
+      incoming.forEach(function (c) { if (c && c.id && !have[c.id]) { list.push(c); have[c.id] = true; added++; } });
+      save(list); toast('Imported ' + added + ' new comment' + (added === 1 ? '' : 's') + (incoming.length - added ? ' (' + (incoming.length - added) + ' already here)' : ''));
+    }).catch(function () { toast('Could not read that file: is it a review JSON export?'); });
+    fileIn.value = '';
+  });
+  root.appendChild(fileIn);
+
+  // ---------- panel ----------
+  var panel = null;
+  function renderPanel() {
+    if (panel) panel.remove(); panel = null;
+    if (!panelOpen) return;
+    var all = sorted(load());
+    var screens = []; all.forEach(function (c) { if (screens.indexOf(c.screen) < 0) screens.push(c.screen); });
+    function sel(key, opts) {
+      var s = h('select', { onchange: function () { filter[key] = s.value; renderPanel(); } }, opts.map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+      s.value = filter[key]; return s;
+    }
+    var shown = all.map(function (c, i) { return { c: c, n: i + 1 }; }).filter(function (x) {
+      return (filter.screen === 'all' || x.c.screen === filter.screen) && (filter.status === 'all' || x.c.status === filter.status);
+    });
+    var items = shown.length ? shown.map(function (x) {
+      var c = x.c;
+      var status = h('select', { onchange: function () { var l = load(); l.forEach(function (y) { if (y.id === c.id) y.status = status.value; }); save(l); } },
+        STATUSES.map(function (s) { return h('option', { value: s, text: s }); }));
+      status.value = c.status || 'open';
+      var found = c.screen === currentScreen() ? findEl(c) : true;
+      return h('div', { 'class': 'rv-item' + (c.status === 'open' ? '' : ' rv-closed') }, [
+        h('div', { 'class': 'rv-meta' }, [h('b', { text: '#' + x.n }), h('span', { 'class': 'rv-tag rv-' + c.type, text: c.type }), h('span', { text: c.screen }), h('span', { text: '· ' + (c.author || 'anonymous') + ' · ' + (c.created || '').slice(0, 10) })]),
+        h('div', { 'class': 'rv-el', text: c.element + (found ? '' : '  (element not found on this screen)') }),
+        c.renameTo ? h('div', { 'class': 'rv-text', text: '→ Rename to “' + c.renameTo + '”' }) : null,
+        c.text ? h('div', { 'class': 'rv-text', text: c.text }) : null,
+        h('div', { 'class': 'rv-actions' }, [status,
+          h('button', { type: 'button', text: 'Edit', onclick: function (e) { openPop(null, e.clientX - 330, e.clientY, null, c); } }),
+          h('button', { type: 'button', 'class': 'rv-del', text: 'Delete', onclick: function () { remove(c.id); } })])
+      ]);
+    }) : [h('div', { 'class': 'rv-empty', text: all.length ? 'No comments match this filter.' : 'No comments yet. Turn on Review mode and click any button, text or card in the prototype.' })];
+    panel = h('aside', { 'class': 'rv-panel', 'aria-label': 'Review comments' }, [
+      h('header', {}, [
+        h('div', { 'class': 'rv-row', style: 'justify-content:space-between' }, [h('b', { text: 'Review comments · ' + VERSION }), h('button', { type: 'button', 'class': 'rv-btn', text: 'Close', onclick: function () { panelOpen = false; refresh(); } })]),
+        h('div', { 'class': 'rv-filters' }, [
+          sel('screen', [['all', 'All screens']].concat(screens.map(function (s) { return [s, s]; }))),
+          sel('status', [['all', 'All statuses']].concat(STATUSES.map(function (s) { return [s, s]; })))
+        ])
+      ]),
+      h('div', { 'class': 'rv-list' }, items),
+      h('footer', {}, [
+        h('button', { type: 'button', 'class': 'rv-btn rv-solid', text: 'Export JSON', title: 'Download a file to commit to prototype/feedback/' + VERSION + '/', onclick: download }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Copy JSON', onclick: function () { copy('JSON', exportJSON()); } }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Copy Markdown', onclick: function () { copy('Markdown', exportMD()); } }),
+        h('button', { type: 'button', 'class': 'rv-btn', text: 'Import JSON', title: 'Merge a teammate’s export', onclick: function () { fileIn.click(); } })
+      ])
+    ]);
+    root.appendChild(panel);
+  }
+
+  // ---------- toolbar ----------
+  var fab = h('div', { 'class': 'rv-fab' });
+  var banner = null;
+  root.appendChild(fab);
+  function toggle() { on = !on; if (!on) closePop(); refresh(); }
+  function refresh() {
+    var n = load().filter(function (c) { return c.status === 'open'; }).length;
+    fab.innerHTML = '';
+    fab.appendChild(h('button', { type: 'button', 'class': 'rv-btn', text: panelOpen ? 'Hide comments' : 'Comments', onclick: function () { panelOpen = !panelOpen; refresh(); } }, [n ? h('span', { 'class': 'rv-count', text: String(n) }) : null]));
+    fab.appendChild(h('button', { type: 'button', 'class': 'rv-btn' + (on ? ' rv-on' : ''), 'aria-pressed': on ? 'true' : 'false', title: 'Shift+R', text: on ? 'Review mode: on' : 'Review' , onclick: toggle }));
+    fab.style.right = panelOpen ? 'min(418px, calc(100vw - 260px))' : '18px';
+    if (banner) banner.remove(); banner = null;
+    if (on) { banner = h('div', { 'class': 'rv-banner', text: 'Review mode · click anything to comment · Alt/Option+click to use the app · Shift+R to exit' }); root.appendChild(banner); }
+    else showHover(null);
+    renderPanel();
+    placePins();
+  }
+  refresh();
+})();
+</script>
+<!-- REVIEW LAYER: END -->
+</body>
+</html>
