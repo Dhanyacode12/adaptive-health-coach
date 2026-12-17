@@ -10,9 +10,11 @@ load_dotenv(ROOT / ".env")
 
 VERSION = "pre-mvp-v3"
 
-# Where the AI model runs (architecture segment 4). v3 supports "api" only; "local" (Ollama) comes later.
+# Where the AI model runs at start (architecture segment 4): "api" = cloud (Groq), "local" = Ollama on this laptop.
+# The Facilitator bar can switch it while the app runs (src/llm.py).
 AI_MODE = os.getenv("AI_MODE", "api").strip().lower()
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_ROUTER_MODEL = os.getenv("GROQ_ROUTER_MODEL", "openai/gpt-oss-20b")  # small task; spreads the free-plan budget
 GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")  # used when the main model hits its limit
@@ -21,6 +23,12 @@ GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
 # Embeddings run locally through Ollama (torch and onnxruntime have no Intel-Mac builds).
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
+
+# Local AI model (AI_MODE=local), also through Ollama. The photo model must be able to read images.
+LOCAL_MODEL = os.getenv("LOCAL_MODEL", "qwen3.5:2b")
+LOCAL_VISION_MODEL = os.getenv("LOCAL_VISION_MODEL", LOCAL_MODEL)
+LOCAL_CONTEXT = int(os.getenv("LOCAL_CONTEXT", "8192"))
+LOCAL_TIMEOUT = float(os.getenv("LOCAL_TIMEOUT", "180"))  # seconds; laptops without a fast GPU need time
 
 # Storage: SQLite for v3 (architecture decision 5 says Postgres; switch via DATABASE_URL later).
 DATA_DIR = ROOT / "data" / "processed"

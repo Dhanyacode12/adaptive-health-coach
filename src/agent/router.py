@@ -4,8 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from src import config
-from src.llm import chat_model
+from src.llm import chat_model, get_mode
 
 PROMPT_VERSION = "router-v1"
 
@@ -35,6 +34,6 @@ class Route(BaseModel):
 
 def route(text: str, history: list[tuple[str, str]]) -> Route:
     convo = "\n".join(f"{who}: {msg}" for who, msg in history[-4:])
-    llm = chat_model(model=config.GROQ_ROUTER_MODEL, max_tokens=300,
-                     prepare=lambda m: m.with_structured_output(Route, method="function_calling"))
+    method = "json_schema" if get_mode() == "local" else "function_calling"  # Ollama forces small models into the schema
+    llm = chat_model(role="router", max_tokens=300, prepare=lambda m: m.with_structured_output(Route, method=method))
     return llm.invoke([("system", SYSTEM), ("user", f"Recent conversation:\n{convo}\n\nLatest message: {text}")])

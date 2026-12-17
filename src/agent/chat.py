@@ -14,7 +14,7 @@ from sqlalchemy import insert, select
 from src import config
 from src.agent import answer, loop, router
 from src.data import db, repo
-from src.llm import chat_model, model_name
+from src.llm import answered_by, chat_model, get_mode, model_name
 from src.safety import output, rules
 from src.safety.plan_rules import ADJUSTMENTS
 
@@ -65,7 +65,7 @@ def plan_text(pid: int) -> str:
 def _trace(rid, pid, route, t0, chunks=None, calls=None, checks=None, prompt=None):
     try:
         repo.log_trace(request_id=rid, persona_id=pid, route=route, chunk_ids=[c.chunk_id for c in chunks or []],
-                       chunk_scores=[round(c.score, 3) for c in chunks or []], ai_mode=config.AI_MODE, model=model_name(),
+                       chunk_scores=[round(c.score, 3) for c in chunks or []], ai_mode=get_mode(), model=answered_by() or model_name(),
                        prompt_version=prompt, tool_calls=[{"tool": c["tool"], "args": c["args"], "checked": c["checked"]} for c in calls or []],
                        checks=checks or {}, latency_ms=int((time.time() - t0) * 1000))
     except Exception:

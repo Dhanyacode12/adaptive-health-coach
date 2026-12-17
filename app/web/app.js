@@ -21,7 +21,7 @@ function sourceLine(sources) {
 }
 
 function toMsg(m) { // backend message -> v2 message shape
-  return { from: m.from || 'coach', type: m.type || m.kind || 'text', title: m.title || '', text: m.text, source: sourceLine(m.sources) };
+  return { from: m.from || 'coach', type: m.type || m.kind || 'text', title: m.title || '', text: m.text, source: sourceLine(m.sources), by: m.answered_by || '' };
 }
 
 class Component extends DCLogic {
@@ -29,7 +29,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       persona: Number(localStorage.getItem('ahc-persona') || 1), s: null, error: '',
-      screen: 'coach', openMeal: null, draft: '', typing: false, messages: [], whyLoading: {},
+      screen: 'coach', openMeal: null, draft: '', typing: false, messages: [], whyLoading: {}, aiNote: '', aiBusy: false,
       ci: { energy: null, cravings: null, meals: null }, cyc: { periodToday: false, flow: null, symptoms: {} },
       act: { type: null, min: null, feel: null },
       scan: { phase: 'idle', dish: '', ingredients: [], typed: '', note: '', result: null }
@@ -64,6 +64,18 @@ class Component extends DCLogic {
     if (!text || !text.trim()) return;
     this.setState({ draft: '' });
     this.turn(text.trim(), api('/api/chat', { json: { persona: this.state.persona, text: text.trim() } }));
+  }
+
+  // Facilitator switch: cloud or local model, for the whole app
+  setAi(mode) {
+    var self = this;
+    this.setState({ aiBusy: true, aiNote: '' });
+    api('/api/ai-mode', { json: { mode: mode } }).then(function (ai) {
+      self.setState({ aiBusy: false, s: Object.assign({}, self.state.s, { ai: ai }) });
+    }).catch(function (e) {
+      var note = e.message; try { note = JSON.parse(e.message.replace(/^\d+ /, '')).detail || note; } catch (x) { /* keep the raw text */ }
+      self.setState({ aiBusy: false, aiNote: 'Not switched. ' + note });
+    });
   }
 
   openMeal(id) {
@@ -135,7 +147,7 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, st = this.state, s = st.s;
     if (!s) {
-      return { tabs: [], personaBtns: [], name: '…', initial: '', modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
+      return { tabs: [], personaBtns: [], aiBtns: [], aiNote: '', name: '…', initial: '', modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
         chips: [], mb: {}, sel: { checks: [], alts: [] }, cyc: { weekdays: [], cells: [], flows: [], symptoms: [], history: [] }, workout: { steps: [] }, act: { types: [], mins: [], feels: [] },
         scan: { levels: [] }, coachKnows: '', chatRef: function (el) { self.chatEl = el; } };
     }
@@ -151,7 +163,7 @@ class Component extends DCLogic {
     });
     var messages = st.messages.map(function (m) {
       return Object.assign({}, m, {
-        isUser: m.from === 'user', isCoachText: m.from === 'coach' && m.type === 'text', hasSource: !!m.source,
+        isUser: m.from === 'user', isCoachText: m.from === 'coach' && m.type === 'text', hasSource: !!m.source, hasBy: !!m.by,
         isMeals: m.type === 'meals', isSafety: m.type === 'safety', isAdapt: m.type === 'adapt',
         source: m.source || (m.type === 'adapt' ? 'checked by your plan rules' : ''), meals: m.type === 'meals' ? meals : []
       });
@@ -199,12 +211,25 @@ class Component extends DCLogic {
       'How much exercise should I do with PCOS?', 'Should I take inositol?', 'Demo: I just found out I’m pregnant.'
     ];
     var sc = st.scan, r = sc.result || {};
+    var short = function (n) { return n.split('/').pop(); };
+    var ai = s.ai.options.filter(function (o) { return o.mode === s.ai.mode; })[0];
+    var aiLine = 'Now using: ' + (ai.mode === 'local' ? 'LOCAL, on this laptop' : 'CLOUD') + ' · ' +
+      (ai.answers === ai.routing && ai.answers === ai.photos ? 'answers, routing and photos ' + short(ai.answers)
+        : 'answers ' + short(ai.answers) + ' · routing ' + short(ai.routing) + ' · photos ' + short(ai.photos));
+    // no switching in the middle of an answer, a scan or a "why this meal"
+    var aiLocked = st.typing || st.aiBusy || sc.phase === 'busy' || Object.keys(st.whyLoading).length > 0;
     var today = new Date().getDay(); // 0 = Sunday
     var done = today === 0 ? 7 : today;
     var allergy = p.allergies.length ? 'Allergy: ' + p.allergies.join(', ') : 'No allergy' + (p.assumptions.indexOf('no allergy') >= 0 ? ' (assumption)' : '');
     return {
       tabs: tabs, name: p.name, age: p.age, initial: p.name.charAt(0), budget: p.budget,
-      modelLine: 'AI: ' + s.model + ' (' + s.ai_mode + ')' + (s.index_ready ? '' : ' · guideline index missing'),
+      modelLine: aiLine + (s.index_ready ? '' : ' · guideline index missing'), aiNote: st.aiNote, hasAiNote: !!st.aiNote,
+      aiBtns: s.ai.options.map(function (o) {
+        var on = o.mode === s.ai.mode;
+        return { label: (o.mode === 'local' ? '💻 ' : '☁ ') + o.where + ' · ' + short(o.answers) + ' (' + o.provider + ')', on: on ? 'true' : 'false', busy: aiLocked,
+          bg: on ? GREEN : '#FFFFFF', fg: on ? '#FFFFFF' : '#6B5320', border: on ? GREEN : '#D9A441', opacity: aiLocked && !on ? '.5' : '1',
+          go: function () { if (!on && !aiLocked) self.setAi(o.mode); } };
+      }),
       personaBtns: s.personas.map(function (x) { var on = x.id === st.persona; return { label: x.name, on: on ? 'true' : 'false', bg: on ? '#D9A441' : '#FFFFFF', fg: on ? '#FFFFFF' : '#6B5320', go: function () { if (!on) self.load(x.id); } }; }),
       resetPersona: function () { if (confirm('Reset all demo data for ' + p.name + '?')) api('/api/persona/' + st.persona + '/reset', { method: 'POST' }).then(function () { self.load(st.persona); }); },
       coachKnows: 'Knows your PCOS, ' + (p.allergies.length ? 'your ' + p.allergies.map(function (x) { return x.replace(/ nuts$/, '-nut'); }).join(', ') + ' allergy' : 'your ' + p.diet + ' diet') + ' and your love of ' + p.cuisine + ' food',
