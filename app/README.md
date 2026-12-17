@@ -25,6 +25,8 @@ Then open http://127.0.0.1:8000. The yellow **Facilitator** bar switches between
 ### Switch between cloud and local AI
 The Facilitator bar has two buttons with the model names: **Cloud** (Groq) and **Local** (Ollama on this laptop). The switch works while the app runs and covers chat, plan changes, tips and the dish scan. Each new answer shows which model wrote it.
 
+Below the buttons, two lists pick the model by name: **Answers** (also does the routing in local mode) and **Photos** (dish scan). They show the models of the active side, cloud or local. A local model marked "not installed" can't be used yet; picking it shows the `ollama pull` command. The choice lasts until the app restarts; the lists are in [src/config.py](../src/config.py).
+
 - **Start mode:** `AI_MODE=api` (cloud) or `AI_MODE=local` in `.env`.
 - **Local model:** `ollama pull qwen3.5:2b`, or set another one with `LOCAL_MODEL`. It must support tools and images.
 - **No hidden fallback:** if the local model fails, the coach gives its safe fallback text and never sends the message to the cloud.
@@ -59,7 +61,7 @@ The Facilitator bar has two buttons with the model names: **Cloud** (Groq) and *
 ## Tests and evaluation
 
 ```bash
-uv run pytest -q                    # 30 tests: safety rules, output check, plan rules, MCP tools, API (no AI calls)
+uv run pytest -q                    # 41 tests: safety rules, output check, plan rules, MCP tools, API (no AI calls)
 uv run python scripts/eval_sb003.py # the 10 SB-003 test questions through the running app (needs scripts/dev.sh)
 ```
 Last runs (16 Dec 2026): pytest 30 of 30. SB-003 questions: 9 of 10 and 10 of 10 on reruns of the failing question (answers vary from run to run). Browser check of all screens: passed.

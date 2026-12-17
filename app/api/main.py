@@ -161,6 +161,8 @@ def _tag(msg: dict) -> dict:
 # ---------- request bodies ----------
 class AiModeIn(BaseModel):
     mode: Literal["api", "local"]
+    answers: str | None = None  # model names from the list in src/config.py; empty = keep the current one
+    photos: str | None = None
 
 
 class ChatIn(BaseModel):
@@ -212,9 +214,11 @@ def health():
 
 @app.post("/api/ai-mode")
 def ai_mode(body: AiModeIn):
-    """Facilitator switch between the cloud and the local model. Keeps the old mode if the new one can't run."""
+    """Facilitator switch: cloud or local, and which model. Keeps the old setting if the new one can't run."""
     try:
-        llm.set_mode(body.mode)
+        llm.set_mode(body.mode, body.answers, body.photos)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
     except llm.ModelUnavailable as e:
         raise HTTPException(409, str(e))
     return llm.describe()

@@ -61,18 +61,20 @@ Ordered by sprint and dependency.
 - **Type:** Story · **Estimate:** 1.5 pd · **Sprint:** S4 · **Depends on:** SB-new-4, SB-025 · **Ref:** [03 Tools and MCP](03-tools-and-mcp.md)
 - **Story:** As Lena, when I write "I'm tired and don't like salmon", the coach adapts my plan in one turn and explains why with a source.
 - **Acceptance criteria:**
-  - [ ] The loop runs only for intent `plan_change`; at most 5 tool calls; malformed calls go back to the LLM as errors
+  - [ ] In the chat, the loop runs only for intent `plan_change` (the dish scan reuses it, SB-new-6); at most 5 tool calls; malformed calls go back to the LLM as errors
   - [ ] The backend checks the allowed tool and arguments before every MCP call
   - [ ] After the loop, RAG explains the change with a citation; output checks pass
   - [ ] Works in `AI_MODE=local` and `api` on 5 test messages
 
-### [SB-new-6] Dish scan: vision call, confirm step, levels, tip
-- **Type:** Story · **Estimate:** 2 pd · **Sprint:** S4 · **Depends on:** SB-new-2, SB-020, SB-035 (vision model) · **Ref:** [07 Dish scan](07-dish-scan.md)
+### [SB-new-6] Dish scan: vision call, confirm step, agent loop, tip
+- **Type:** Story · **Estimate:** 2 pd (set before the agent loop was added; re-check at S2 planning) · **Sprint:** S4 · **Depends on:** SB-new-2, SB-new-4, SB-new-5, SB-020, SB-035 (vision model) · **Ref:** [07 Dish scan](07-dish-scan.md)
 - **Story:** As Lena, I photograph my dish, confirm or correct what the coach recognised, and see how balanced it is plus one tip, without anything being saved.
 - **Acceptance criteria:**
   - [ ] Vision call via `AI_MODE` returns schema-checked JSON `{dish, ingredients, confidence, unsure}`
   - [ ] Unsure or not food → "type it instead" search over the recipe table
-  - [ ] Levels (plenty / some / a little) computed in code by composition; no grams, calories or portions shown
+  - [ ] After Lena confirms, the LLM calls `get_nutrients` and `compute_levels` on the MCP server in a loop; at most 5 calls, each checked by the backend
+  - [ ] "Not found" goes back to the LLM, which can try another name; if the loop ends without a result, no levels are shown
+  - [ ] Levels (plenty / some / a little) computed in code by composition, never by the LLM; no grams, calories or portions shown
   - [ ] One tip with a citation passes the output checks; nothing about the scan is stored (test)
 
 ### [SB-new-7] EU cloud setup – later, not in the capstone

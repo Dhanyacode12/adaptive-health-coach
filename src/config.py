@@ -27,6 +27,14 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
 # Local AI model (AI_MODE=local), also through Ollama. The photo model must be able to read images.
 LOCAL_MODEL = os.getenv("LOCAL_MODEL", "qwen3.5:2b")
 LOCAL_VISION_MODEL = os.getenv("LOCAL_VISION_MODEL", LOCAL_MODEL)
+
+# Models to pick from in the Facilitator bar (docs/architecture/tool-options.md). All support tool calls; the photo
+# models also read images. The models set above are always offered, even if they are not in these lists.
+MODEL_CHOICES = {
+    "api": {"answers": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"], "photos": ["qwen/qwen3.8-27b"]},
+    "local": {"answers": ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b", "ministral-3:8b", "gpt-oss:20b"],
+              "photos": ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b", "ministral-3:8b"]},
+}
 LOCAL_CONTEXT = int(os.getenv("LOCAL_CONTEXT", "8192"))
 LOCAL_TIMEOUT = float(os.getenv("LOCAL_TIMEOUT", "180"))  # seconds; laptops without a fast GPU need time
 
