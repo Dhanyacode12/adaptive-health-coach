@@ -32,7 +32,7 @@ flowchart LR
 - Naming components by requirement keeps the design stable whatever SB-035 picks (course: RAG pipeline).
 
 > [!NOTE]
-> **Open:** exact LLM, vision model, embedding model and vector index → [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec**. ⚠️ No owner yet. Candidates and pros/cons: [appendix](appendix-details.md#options-considered).
+> **Open:** exact LLM, vision model, embedding model and vector index → [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec** (Tim, Irem, Dhanya). Free candidates: [tool options](tool-options.md). Pros/cons: [appendix](appendix-details.md#options-considered).
 
 ---
 [← ③ Tools and MCP](03-tools-and-mcp.md) · [Overview](README.md) · [⑤ Data and memory →](05-data-and-memory.md)

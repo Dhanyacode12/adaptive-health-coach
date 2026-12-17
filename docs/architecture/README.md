@@ -66,7 +66,7 @@ flowchart LR
 ## Still open
 
 > [!IMPORTANT]
-> - **Models** (LLM, vision, embeddings, vector index): [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec**, ⚠️ no owner yet.
+> - **Models** (LLM, vision, embeddings, vector index): [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40), decide by **Thu 31 Dec** (Tim, Irem, Dhanya). Free candidates: [tool options](tool-options.md).
 > - **Rule content** (stop cases, plan rules, allowed adjustments): [SB-011 #11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11), by **Thu 31 Dec**.
 > - **EU hosting provider** and **price data** for the shopping budget: no issue yet → [suggested follow-ups](follow-up-issues.md).
 
@@ -80,7 +80,8 @@ flowchart LR
 3. **MCP with a single client:** worth it as a showcase, or risk without value?
 4. How would you set and validate the **"no source found" threshold** for a few thousand guideline chunks?
 5. What's missing in our **trust boundaries and telemetry** (no message text in traces) for health data in `api` mode?
+6. Which of the **[free tool options](tool-options.md)** would you pick or rule out?
 
 ---
 
-**More detail:** [appendix](appendix-details.md) (feature table, components, trust boundaries, options considered, all decisions, risks) · [suggested follow-up issues](follow-up-issues.md) · [mock database](mock-db/)
+**More detail:** [tool options](tool-options.md) · [appendix](appendix-details.md) (feature table, components, trust boundaries, options considered, all decisions, risks) · [suggested follow-up issues](follow-up-issues.md) · [mock database](mock-db/)
