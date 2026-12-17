@@ -8,6 +8,7 @@ dependencies = [
     "httpx>=0.29.0",
     "langchain-core>=1.9.5",
     "langchain-groq>=1.2.1",
+    "langchain-ollama>=1.2.0",
     "matplotlib>=3.11.2",
     "mcp[cli]<2",
     "missingno>=0.5.2",
