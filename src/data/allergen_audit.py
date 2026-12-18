@@ -23,7 +23,7 @@ def main(rnd: int = 1) -> None:
     LABELS = Path(f"data/audit/allergen-labels{sfx.replace('_', '-')}.csv")
     OUT = Path(f"data/processed/allergen_audit_result{sfx}.csv")
     s = pd.read_csv(SAMPLE)
-    lab = pd.read_csv(LABELS, dtype={"unclear": str, "checked_by": str, "correction": str}).drop(columns=["name"])
+    lab = pd.read_csv(LABELS, dtype={"unclear": str, "checked_by": str, "correction": str}).drop(columns=["name"], errors="ignore")
     df = s.merge(lab, on="id")
     rows, misses, extras = [], {a: 0 for a in ALLERGENS}, {a: 0 for a in ALLERGENS}
     for r in df.itertuples():

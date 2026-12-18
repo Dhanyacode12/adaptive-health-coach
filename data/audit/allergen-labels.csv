@@ -1,101 +1,101 @@
-id,name,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,sesame,sulphites,lupin,molluscs,unclear,labelled_by,checked_by,correction
-15586,pine nut crusted chicken with garlic and white wine,1,0,0,0,0,0,0,1,0,0,0,1,0,0,,Claude (draft),"Irem (17 Dec, with research)","pine nuts → tree nuts: not on the EU list, but on the FDA list and proposed for the EU; blocked for tree-nut allergy to be safe"
-19027,ice cream,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-29446,meatloaf with a bite,1,0,1,1,0,0,1,0,1,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish + gluten (EU version)
-36103,cookies   cream banana pie,1,0,0,0,0,1,1,0,0,0,0,0,0,0,cookies & cream ice cream (egg?),Claude (draft),"Irem (17 Dec, with research)","checked: Oreo has wheat + soy, no milk ingredient (but milk cross-contact per Oreo UK); hot fudge has milk, no egg found · cookies & cream ice cream: egg depends on style"
-38538,salmon with cucumber sauce,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-41073,on the go breakfast,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-43327,angel food delight,1,0,1,0,0,0,1,0,0,0,0,0,0,0,pie filling,Claude (draft),"Claude (research, 17 Dec)",angel food cake: egg whites + wheat
-44311,caramel pear pie,1,0,0,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",pie shell: wheat; caramels: milk
-54911,irish cream cake,1,0,1,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (milk/soy in some brands); instant pudding mix,Claude (draft),"Claude (research, 17 Dec)",cake mix: wheat; Betty Crocker butter recipe also milk + soy
-59972,family style french toast,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-61918,laham ajeen  flat lamb pies,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-64423,fresh cauliflower salad,1,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?); mayonnaise (mustard in some),Claude (draft),"Irem (17 Dec, with research)","checked: breadcrumbs gluten, mayonnaise egg (mustard varies → unclear)"
-81721,pay day candy,1,0,0,0,1,0,0,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","Crispix (corn + rice cereal): Kellogg's says not gluten-free (barley malt, wheat starch); sources conflict → gluten to be safe"
-81869,cinnamon latte,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-84704,asparagus   peppers pasta toss,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","checked: alfredo sauce milk · dried pasta: durum wheat + water, no egg"
-94485,dutch mashed potatoes,1,0,1,0,0,0,1,0,1,0,0,1,0,0,instant mashed potatoes (milk in some brands),Claude (draft),"Claude (research, 17 Dec)",dehydrated potatoes: a common sulphite source
-94983,bbq d trout by a true oregonian,0,0,1,1,0,0,0,0,0,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",
-96246,fay s one pot macaroni and mince,1,0,0,0,0,0,1,0,0,0,1,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",ketchup: no EU allergens in typical products
-100948,colby hash browns casserole,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth: wheat in some stock cubes; frozen hash browns (sulphites in some),Claude (draft),"Irem (17 Dec, with research)","checked: beef broth varies by brand (celery common, wheat in some cubes) → stays unclear, blocked for allergies · stock/broth: celery is common in stock cubes"
-104476,brussels sprouts with bacon  pistachios and balsamic vinegar,0,0,0,0,0,0,0,1,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-107945,spicy salmon cakes   sweet red pepper sauce,1,0,1,1,0,0,0,0,1,1,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",seasoned bread crumbs: wheat
-126108,awesome lentil barley salad,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-129703,coconut lime bars,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","checked: coconut is not a tree nut (EU and FDA since 2025) · coconut is not a tree nut (EU, FDA since 2025)"
-135504,frushi,0,0,0,0,0,1,0,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)",checked: coconut milk is not a tree nut · cooking spray usually contains soy lecithin; coconut milk is not milk and coconut is not a tree nut
-136814,applesauce dump cake,1,0,0,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (milk/soy in some brands),Claude (draft),"Claude (research, 17 Dec)",cake mix: wheat; milk/soy depend on brand
-146639,root beer barbecue sauce,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish (anchovies) + gluten (barley malt vinegar in the UK/EU version; US version is gluten-free) · root beer: no EU allergens in typical products
-148000,chocolate and peanut butter fudge cheesecake,1,0,1,0,1,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · vanilla wafers: wheat, egg; peanut butter chips: peanut + soy"
-148946,finnish salmon pasties lohipasteijat,1,0,1,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-157647,awesome hot fudge sauce,0,0,0,0,0,0,1,0,0,0,0,0,0,0,unsweetened chocolate (milk traces possible),Claude (draft),"Claude (research, 17 Dec)",
-159907,tuna sandwich  simple and delicious,1,0,1,1,0,0,0,0,0,1,0,0,0,0,relish (sulphites in some brands),Claude (draft),"Irem (17 Dec, with research)",checked: Miracle Whip = egg + mustard flour (not wheat); relish: sulphites only in some brands → stays unclear
-161850,no roux white sauce,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cornflour (corn starch): no EU allergens in typical products
-163931,provencal seasoning salt,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-169886,cajun chicken sandwich,1,0,1,0,0,0,1,0,0,0,0,0,0,0,cajun seasoning (celery in some); kaiser rolls (egg in some),Claude (draft),"Claude (research, 17 Dec)",thousand island dressing: egg
-176631,sesame oat cinnamon swirl loaf,1,0,0,0,0,0,1,0,0,0,1,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-178649,pickled cluckerberries  eggs,0,0,1,0,0,0,0,0,0,0,0,0,0,0,pickle juice (mustard seed / sulphites in some),Claude (draft),"Claude (research, 17 Dec)",
-184427,saskatoon rhubarb crisp,1,0,0,0,0,0,0,0,0,0,0,0,0,0,margarine (whey/milk in some brands),Claude (draft),"Claude (research, 17 Dec)","margarine: many are dairy-free, some contain whey"
-187390,sun dried tomato and chickpea spread,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,Claude (draft),"Claude (research, 17 Dec)","sun-dried tomatoes: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-189642,carrot raisin nut muffins,1,0,1,0,0,0,1,1,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-191582,british peanut butter cookies,1,0,0,0,1,0,0,0,0,0,0,0,0,0,margarine (whey/milk in some brands),Claude (draft),"Claude (research, 17 Dec)","margarine: many are dairy-free, some contain whey"
-202025,garlic lemon chicken breasts,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-202969,pancake syrup increaser,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-203363,taco shell bake,1,0,0,0,0,0,1,0,0,0,0,0,0,0,taco seasoning (wheat in some),Claude (draft),"Claude (research, 17 Dec)","dried pasta: durum wheat + water, no egg"
-212733,green bean   bacon wraps,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-213300,spicy meat and beans,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chili powder (some blends contain celery),Claude (draft),"Claude (research, 17 Dec)","chili powder, salsa: no EU allergens in typical products"
-221092,lemon garlic chicken  thighs  low fat,1,0,0,1,0,1,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","cooking spray: soy lecithin; Worcestershire: fish, and the UK/EU version has barley malt vinegar (gluten)"
-228344,homemade pudding with gourmet variations,0,0,1,0,0,1,1,0,0,0,0,1,0,0,mini chocolate chip (soy/milk?); raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-229051,garlic thyme potato tapas,0,0,1,0,0,0,0,0,0,1,0,1,0,0,dijon mustard (sulphites?),Claude (draft),"Claude (research, 17 Dec)","dijon mustard: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-232352,raspberry float  and variations,0,0,0,0,0,0,1,1,0,0,0,0,0,0,strawberry ice cream (egg in custard-style),Claude (draft),"Claude (research, 17 Dec)","almond extract stays tree nut: sellers call it allergen-free, but allergy guidance says avoid; ice cream egg depends on style"
-233272,super sauted summer squash,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-233325,yogurt cake with pistachio nuts,1,0,1,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-236333,easy peach tart,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",pie crust: wheat
-241555,fabulous cinnamon roll popcorn,0,0,0,0,0,1,1,0,0,0,0,0,0,0,microwave popcorn (milk in some butter flavours),Claude (draft),"Claude (research, 17 Dec)",vanilla frosting: milk and soy are common
-245432,rosemary snack bread,1,0,1,0,0,0,0,1,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-253455,coconut pie cocktail,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",kahlua: no EU allergens in typical products
-257172,tuna spook sandwiches  halloween lunch box surprise,1,0,1,1,0,0,0,0,1,0,0,1,0,0,raisins (sulphites?); mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-261657,del monte  fruit cocktail cake,1,0,1,0,0,0,0,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",fruit cocktail: no EU allergens in typical products
-269941,mom s vegetable soup,1,0,0,0,0,0,1,0,1,0,0,0,0,0,frozen mixed vegetables,Claude (draft),"Claude (research, 17 Dec)","condensed tomato soup (Campbell's-style): wheat + milk, some also celery; bouillon: celery"
-272740,rice krispies ice cream dessert,1,0,0,0,0,0,1,1,0,0,0,0,0,0,nuts (unspecified); vanilla ice cream (egg?),Claude (draft),Claude (research),Rice Krispies contain barley malt → gluten · vanilla ice cream: egg only in custard/French style → unclear for egg
-277508,chilli butternut squash  pumpkin  with quinoa,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chili powder (some blends contain celery),Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-281254,chicken vegetable barley soup,1,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-289010,chocolate chip zucchini cake,1,0,1,0,0,1,1,1,0,0,0,0,0,0,semi-sweet chocolate chips (soy/milk?),Claude (draft),"Claude (research, 17 Dec)",semi-sweet chocolate chips typically contain milk fat and soy lecithin
-299522,blue cheese   bacon burgers,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-305140,onion and tomato salad  salata bonjon e rhumi e piaz,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-305641,s more pie,1,0,0,0,0,0,1,0,0,0,0,0,0,0,instant pudding mix,Claude (draft),"Claude (research, 17 Dec)",whipped topping: milk protein (caseinate)
-306006,blueberry brownies,1,0,1,0,0,1,1,0,0,0,0,1,0,0,semi-sweet chocolate chips (soy?); dried blueberries (sulphites?),Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · dried blueberries: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-311325,crock pot sweet and sour pork chops,1,0,0,0,0,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-318978,shrimp salad with zucchini and basil,0,1,0,0,0,0,1,0,0,1,0,1,0,0,dijon mustard (sulphites?),Claude (draft),"Claude (research, 17 Dec)","dijon mustard: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-319812,brown sugar cured turkey with wild mushroom shallot gravy,0,0,0,0,0,0,1,0,1,0,0,1,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-335029,whole wheat apple nut bread,1,0,1,0,0,0,1,1,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-335370,aloha  albacore tuna salad,0,0,1,1,0,0,0,0,1,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",
-336766,pan asian frugal noodles,1,0,0,0,1,1,0,0,0,0,1,1,0,0,,Claude (draft),"Claude (research, 17 Dec)",sriracha: often preserved with sulphite; ramen + teriyaki: wheat + soy
-337178,stove top scalloped potatoes  skillet,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cheese: milk
-348894,barefoot contessa s  baked shrimp scampi,1,1,1,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-361989,lemon splash,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cranberry juice cocktail: no EU allergens in typical products
-362224,african chicken curry in rich palm oil,0,0,0,0,0,0,1,0,0,1,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","coconut is not a tree nut (EU, FDA since 2025)"
-362344,thai chicken coconut soup,0,0,0,1,0,0,0,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-362445,moroccan beef with artichokes,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",smen = fermented butter: milk
-366001,new mexican stacked enchiladas,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",shortening: refined soybean oil is exempt from EU allergen labelling
-370633,chicken excelsior house,0,0,0,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-371764,potato salad with bacon and parsley,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-375935,caesar salad dressing,1,0,1,1,0,0,0,0,0,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish (anchovies) + gluten (barley malt vinegar in the UK/EU version; US version is gluten-free)
-377578,chicken provencale,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-386311,marinated north african olives,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-408464,mums macaroni cheese,1,0,0,0,0,0,1,0,0,1,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-416726,blue willow inn country fried steak,1,0,0,0,0,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","condensed cream of mushroom soup: wheat, milk, soy"
-416768,coffee almond macaroons,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","coconut is not a tree nut (EU, FDA since 2025)"
-417407,parmesan noodles for two,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
-429528,any flavour cookies,1,0,0,0,0,0,0,0,0,0,0,0,0,0,margarine (milk in some); 'liquid' (unknown: could be milk),Claude (draft),"Claude (research, 17 Dec)",
-435447,arroz tapado,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-449621,acapulco tuna dish,0,0,1,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",tortilla chips are made from corn: no gluten
-452152,tomatoey macaroni and cheese,1,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-455357,oepfelbroeisi,1,0,0,0,0,0,1,0,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
-460669,buttery angel hair pasta with parmesan cheese,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","dried pasta: durum wheat + water, no egg"
-464953,granola bars  gluten free,1,0,1,0,1,1,1,1,0,0,0,0,0,0,"flour: the title says gluten free, but plain 'flour' is wheat → gluten to be safe",Claude (draft),"Claude (research, 17 Dec)",chocolate chips: milk + soy; 'nuts' unspecified → tree nuts
-468787,speedy tomato sauced pasta with spinach,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",fresh pasta is usually made with egg
-475527,chicken sorrentino fusilli,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","marinara sauce: no EU allergens in typical products · italian breadcrumbs: wheat, often cheese (milk)"
-479509,ginger baby carrots,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-482618,fish with cumin pepper curry,0,0,0,1,0,0,0,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
-491703,bacon wrapped swai,0,0,0,1,0,0,0,0,0,0,0,0,0,0,italian herb seasoning (celery in some blends),Claude (draft),"Claude (research, 17 Dec)",
-503600,grilled pork souvlaki,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+id,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,sesame,sulphites,lupin,molluscs,unclear,labelled_by,checked_by,correction
+15586,1,0,0,0,0,0,0,1,0,0,0,1,0,0,,Claude (draft),"Irem (17 Dec, with research)","pine nuts → tree nuts: not on the EU list, but on the FDA list and proposed for the EU; blocked for tree-nut allergy to be safe"
+19027,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+29446,1,0,1,1,0,0,1,0,1,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish + gluten (EU version)
+36103,1,0,0,0,0,1,1,0,0,0,0,0,0,0,cookies & cream ice cream (egg?),Claude (draft),"Irem (17 Dec, with research)","checked: Oreo has wheat + soy, no milk ingredient (but milk cross-contact per Oreo UK); hot fudge has milk, no egg found · cookies & cream ice cream: egg depends on style"
+38538,0,0,0,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+41073,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+43327,1,0,1,0,0,0,1,0,0,0,0,0,0,0,pie filling,Claude (draft),"Claude (research, 17 Dec)",angel food cake: egg whites + wheat
+44311,1,0,0,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",pie shell: wheat; caramels: milk
+54911,1,0,1,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (milk/soy in some brands); instant pudding mix,Claude (draft),"Claude (research, 17 Dec)",cake mix: wheat; Betty Crocker butter recipe also milk + soy
+59972,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+61918,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+64423,1,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?); mayonnaise (mustard in some),Claude (draft),"Irem (17 Dec, with research)","checked: breadcrumbs gluten, mayonnaise egg (mustard varies → unclear)"
+81721,1,0,0,0,1,0,0,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","Crispix (corn + rice cereal): Kellogg's says not gluten-free (barley malt, wheat starch); sources conflict → gluten to be safe"
+81869,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+84704,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","checked: alfredo sauce milk · dried pasta: durum wheat + water, no egg"
+94485,1,0,1,0,0,0,1,0,1,0,0,1,0,0,instant mashed potatoes (milk in some brands),Claude (draft),"Claude (research, 17 Dec)",dehydrated potatoes: a common sulphite source
+94983,0,0,1,1,0,0,0,0,0,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",
+96246,1,0,0,0,0,0,1,0,0,0,1,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",ketchup: no EU allergens in typical products
+100948,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth: wheat in some stock cubes; frozen hash browns (sulphites in some),Claude (draft),"Irem (17 Dec, with research)","checked: beef broth varies by brand (celery common, wheat in some cubes) → stays unclear, blocked for allergies · stock/broth: celery is common in stock cubes"
+104476,0,0,0,0,0,0,0,1,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+107945,1,0,1,1,0,0,0,0,1,1,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",seasoned bread crumbs: wheat
+126108,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+129703,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)","checked: coconut is not a tree nut (EU and FDA since 2025) · coconut is not a tree nut (EU, FDA since 2025)"
+135504,0,0,0,0,0,1,0,0,0,0,0,0,0,0,,Claude (draft),"Irem (17 Dec, with research)",checked: coconut milk is not a tree nut · cooking spray usually contains soy lecithin; coconut milk is not milk and coconut is not a tree nut
+136814,1,0,0,0,0,0,1,0,0,0,0,0,0,0,yellow cake mix (milk/soy in some brands),Claude (draft),"Claude (research, 17 Dec)",cake mix: wheat; milk/soy depend on brand
+146639,1,0,0,1,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish (anchovies) + gluten (barley malt vinegar in the UK/EU version; US version is gluten-free) · root beer: no EU allergens in typical products
+148000,1,0,1,0,1,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · vanilla wafers: wheat, egg; peanut butter chips: peanut + soy"
+148946,1,0,1,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+157647,0,0,0,0,0,0,1,0,0,0,0,0,0,0,unsweetened chocolate (milk traces possible),Claude (draft),"Claude (research, 17 Dec)",
+159907,1,0,1,1,0,0,0,0,0,1,0,0,0,0,relish (sulphites in some brands),Claude (draft),"Irem (17 Dec, with research)",checked: Miracle Whip = egg + mustard flour (not wheat); relish: sulphites only in some brands → stays unclear
+161850,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cornflour (corn starch): no EU allergens in typical products
+163931,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+169886,1,0,1,0,0,0,1,0,0,0,0,0,0,0,cajun seasoning (celery in some); kaiser rolls (egg in some),Claude (draft),"Claude (research, 17 Dec)",thousand island dressing: egg
+176631,1,0,0,0,0,0,1,0,0,0,1,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+178649,0,0,1,0,0,0,0,0,0,0,0,0,0,0,pickle juice (mustard seed / sulphites in some),Claude (draft),"Claude (research, 17 Dec)",
+184427,1,0,0,0,0,0,0,0,0,0,0,0,0,0,margarine (whey/milk in some brands),Claude (draft),"Claude (research, 17 Dec)","margarine: many are dairy-free, some contain whey"
+187390,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,Claude (draft),"Claude (research, 17 Dec)","sun-dried tomatoes: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+189642,1,0,1,0,0,0,1,1,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+191582,1,0,0,0,1,0,0,0,0,0,0,0,0,0,margarine (whey/milk in some brands),Claude (draft),"Claude (research, 17 Dec)","margarine: many are dairy-free, some contain whey"
+202025,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+202969,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+203363,1,0,0,0,0,0,1,0,0,0,0,0,0,0,taco seasoning (wheat in some),Claude (draft),"Claude (research, 17 Dec)","dried pasta: durum wheat + water, no egg"
+212733,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+213300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chili powder (some blends contain celery),Claude (draft),"Claude (research, 17 Dec)","chili powder, salsa: no EU allergens in typical products"
+221092,1,0,0,1,0,1,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","cooking spray: soy lecithin; Worcestershire: fish, and the UK/EU version has barley malt vinegar (gluten)"
+228344,0,0,1,0,0,1,1,0,0,0,0,1,0,0,mini chocolate chip (soy/milk?); raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+229051,0,0,1,0,0,0,0,0,0,1,0,1,0,0,dijon mustard (sulphites?),Claude (draft),"Claude (research, 17 Dec)","dijon mustard: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+232352,0,0,0,0,0,0,1,1,0,0,0,0,0,0,strawberry ice cream (egg in custard-style),Claude (draft),"Claude (research, 17 Dec)","almond extract stays tree nut: sellers call it allergen-free, but allergy guidance says avoid; ice cream egg depends on style"
+233272,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+233325,1,0,1,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+236333,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",pie crust: wheat
+241555,0,0,0,0,0,1,1,0,0,0,0,0,0,0,microwave popcorn (milk in some butter flavours),Claude (draft),"Claude (research, 17 Dec)",vanilla frosting: milk and soy are common
+245432,1,0,1,0,0,0,0,1,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+253455,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",kahlua: no EU allergens in typical products
+257172,1,0,1,1,0,0,0,0,1,0,0,1,0,0,raisins (sulphites?); mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+261657,1,0,1,0,0,0,0,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",fruit cocktail: no EU allergens in typical products
+269941,1,0,0,0,0,0,1,0,1,0,0,0,0,0,frozen mixed vegetables,Claude (draft),"Claude (research, 17 Dec)","condensed tomato soup (Campbell's-style): wheat + milk, some also celery; bouillon: celery"
+272740,1,0,0,0,0,0,1,1,0,0,0,0,0,0,nuts (unspecified); vanilla ice cream (egg?),Claude (draft),Claude (research),Rice Krispies contain barley malt → gluten · vanilla ice cream: egg only in custard/French style → unclear for egg
+277508,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chili powder (some blends contain celery),Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+281254,1,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+289010,1,0,1,0,0,1,1,1,0,0,0,0,0,0,semi-sweet chocolate chips (soy/milk?),Claude (draft),"Claude (research, 17 Dec)",semi-sweet chocolate chips typically contain milk fat and soy lecithin
+299522,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+305140,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+305641,1,0,0,0,0,0,1,0,0,0,0,0,0,0,instant pudding mix,Claude (draft),"Claude (research, 17 Dec)",whipped topping: milk protein (caseinate)
+306006,1,0,1,0,0,1,1,0,0,0,0,1,0,0,semi-sweet chocolate chips (soy?); dried blueberries (sulphites?),Claude (draft),"Claude (research, 17 Dec)","semi-sweet chocolate chips typically contain milk fat and soy lecithin · dried blueberries: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+311325,1,0,0,0,0,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+318978,0,1,0,0,0,0,1,0,0,1,0,1,0,0,dijon mustard (sulphites?),Claude (draft),"Claude (research, 17 Dec)","dijon mustard: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+319812,0,0,0,0,0,0,1,0,1,0,0,1,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+335029,1,0,1,0,0,0,1,1,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+335370,0,0,1,1,0,0,0,0,1,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",
+336766,1,0,0,0,1,1,0,0,0,0,1,1,0,0,,Claude (draft),"Claude (research, 17 Dec)",sriracha: often preserved with sulphite; ramen + teriyaki: wheat + soy
+337178,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cheese: milk
+348894,1,1,1,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+361989,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",cranberry juice cocktail: no EU allergens in typical products
+362224,0,0,0,0,0,0,1,0,0,1,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","coconut is not a tree nut (EU, FDA since 2025)"
+362344,0,0,0,1,0,0,0,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+362445,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",smen = fermented butter: milk
+366001,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",shortening: refined soybean oil is exempt from EU allergen labelling
+370633,0,0,0,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+371764,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+375935,1,0,1,1,0,0,0,0,0,0,0,0,0,0,mayonnaise (mustard in some),Claude (draft),"Claude (research, 17 Dec)",Worcestershire: fish (anchovies) + gluten (barley malt vinegar in the UK/EU version; US version is gluten-free)
+377578,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+386311,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+408464,1,0,0,0,0,0,1,0,0,1,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+416726,1,0,0,0,0,1,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","condensed cream of mushroom soup: wheat, milk, soy"
+416768,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","coconut is not a tree nut (EU, FDA since 2025)"
+417407,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+429528,1,0,0,0,0,0,0,0,0,0,0,0,0,0,margarine (milk in some); 'liquid' (unknown: could be milk),Claude (draft),"Claude (research, 17 Dec)",
+435447,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+449621,0,0,1,1,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",tortilla chips are made from corn: no gluten
+452152,1,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+455357,1,0,0,0,0,0,1,0,0,0,0,1,0,0,raisins (sulphites?),Claude (draft),"Claude (research, 17 Dec)","raisins: a common sulphite source (dried fruit and vegetables, prepared mustard)"
+460669,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","dried pasta: durum wheat + water, no egg"
+464953,1,0,1,0,1,1,1,1,0,0,0,0,0,0,"flour: the title says gluten free, but plain 'flour' is wheat → gluten to be safe",Claude (draft),"Claude (research, 17 Dec)",chocolate chips: milk + soy; 'nuts' unspecified → tree nuts
+468787,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)",fresh pasta is usually made with egg
+475527,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,Claude (draft),"Claude (research, 17 Dec)","marinara sauce: no EU allergens in typical products · italian breadcrumbs: wheat, often cheese (milk)"
+479509,0,0,0,0,0,0,1,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+482618,0,0,0,1,0,0,0,0,1,0,0,0,0,0,broth/stock: wheat in some stock cubes,Claude (draft),"Claude (research, 17 Dec)",stock/broth: celery is common in stock cubes
+491703,0,0,0,1,0,0,0,0,0,0,0,0,0,0,italian herb seasoning (celery in some blends),Claude (draft),"Claude (research, 17 Dec)",
+503600,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,Claude (draft),"Claude (re-read, 17 Dec)",checked: labels match the ingredient list
