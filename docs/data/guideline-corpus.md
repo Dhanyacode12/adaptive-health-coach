@@ -34,6 +34,8 @@ Files are stored locally in `data/raw/guidelines/` and in the shared Google Driv
 | G10a | NHS: What is type 2 diabetes (incl. insulin resistance) | NHS · last reviewed 10 Feb 2025, next review 10 Feb 2028 | EN | `G10a_nhs_what_is_type2_diabetes.html` | ✅ Downloaded | As G8a (OGL) |
 | G10b | NHS: Type 2 diabetes – food and keeping active | NHS · last reviewed 10 Feb 2025 | EN | `G10b_nhs_type2_diabetes_food_activity.html` | ✅ Downloaded | As G8a (OGL) |
 | G10c | NHS: Type 2 diabetes – symptoms | NHS · last reviewed 10 Feb 2025 | EN | `G10c_nhs_type2_diabetes_symptoms.html` | ✅ Downloaded | As G8a (OGL) |
+| G11a | NHS: Bloating | NHS · last reviewed 21 Jan 2026, next review 21 Jan 2029 | EN | `G11a_nhs_bloating.html` (40 KB) | ✅ Downloaded 18 Dec 2026 ([page](https://www.nhs.uk/conditions/bloating/)) | As G8a (OGL) |
+| G11b | NHS: How to get more fibre into your diet | NHS · last reviewed 2 Mar 2026, next review 2 Mar 2029 | EN | `G11b_nhs_more_fibre.html` (27 KB) | ✅ Downloaded 18 Dec 2026 ([page](https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/)) | As G8a (OGL) |
 
 | N1 | WHO guideline summary: Carbohydrate intake for adults and children | WHO · 2023 (ISBN 978-92-4-008335-6) | EN | `N1_who_carbohydrate_intake_2023_summary.pdf` (20 pages) | ✅ Downloaded | ✅ CC BY-NC-SA 3.0 IGO (stated in the PDF) |
 | N2 | WHO guideline summary: Total fat intake for the prevention of unhealthy weight gain | WHO · 2023 (ISBN 978-92-4-008371-4) | EN | `N2_who_total_fat_intake_2023_summary.pdf` (16 pages) | ✅ Downloaded | ✅ CC BY-NC-SA 3.0 IGO |
@@ -76,6 +78,7 @@ Checked but not added: German NVL Typ-2-Diabetes ([leitlinien.de](https://www.le
 | G7 | German food groups and proportions, drinks 1.5 l/day, mostly plant-based | Exact gram amounts as targets (no calorie/portion pressure, D5) |
 | G8a / G8b | Red-flag wording: when to see a doctor (heavy bleeding, missed periods) | Treatment options |
 | G9 / G10a–c | What insulin resistance and type 2 diabetes are, symptoms, prevention through food and activity, "get your blood sugar checked" | Insulin, tablets, glucose targets, type 1 diabetes, gestational diabetes (pregnancy = safety STOP) |
+| G11a / G11b | Fibre: why it helps, UK target 30 g/day, fibre-rich foods; bloating: common causes, simple tips, when to see a GP (red flags, e.g. bloating with weight loss) | Diagnosing the cause of bloating; medicines (laxatives, simeticone) beyond "ask a pharmacist or GP" |
 | N1 / N2 / N3 / N6 | Why whole grains, vegetables, fruit, pulses and fibre matter; fat quality; the plate model (Eatwell); short "why this meal" explanations | Calorie or energy-percentage targets shown to the user (D5); children's recommendations |
 | R1 (Level 2) | Background: "several diet types help, evidence for one best diet is missing" | Any specific diet plan, ketogenic diet, fasting, calorie restriction, hormone or lab outcomes |
 
@@ -129,4 +132,5 @@ Note: Food.com has no fibre column → the fibre check needs SB-020 (USDA/BLS). 
 - [ ] Add R1 and X5 to the evidence ledger as new evidence IDs
 - [x] Diabetes sources added (G9, G10a–c, 15 Dec 2026)
 - [x] Nutrition sources added (N1–N3, N6; X6–X7 kept out, 15 Dec 2026)
+- [x] Fibre and bloating sources added (G11a–b, 18 Dec 2026) for SB-035 test question #13. Not added: NHS "Good foods to help your digestion" (review overdue since 5 Jan 2026). Note: WHO (N1) says at least 25 g fibre/day, NHS (G11b) aims for 30 g; the coach names its source.
 - [ ] New safety rule for SB-011: user **has diabetes and takes insulin or tablets** → no meal-plan changes without her doctor (risk of low blood sugar)
