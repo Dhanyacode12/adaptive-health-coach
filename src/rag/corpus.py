@@ -28,6 +28,8 @@ CORPUS: list[Doc] = [
     Doc("G10a", "NHS: What is type 2 diabetes", "G10a_nhs_what_is_type2_diabetes.html", 1),
     Doc("G10b", "NHS: Type 2 diabetes, food and keeping active", "G10b_nhs_type2_diabetes_food_activity.html", 1),
     Doc("G10c", "NHS: Type 2 diabetes, symptoms", "G10c_nhs_type2_diabetes_symptoms.html", 1),
+    Doc("G11a", "NHS: Bloating", "G11a_nhs_bloating.html", 1),
+    Doc("G11b", "NHS: How to get more fibre into your diet", "G11b_nhs_more_fibre.html", 1),
     Doc("N1", "WHO guideline: Carbohydrate intake (2023, summary)", "N1_who_carbohydrate_intake_2023_summary.pdf", 1),
     Doc("N2", "WHO guideline: Total fat intake (2023, summary)", "N2_who_total_fat_intake_2023_summary.pdf", 1),
     Doc("N3", "WHO guideline: Saturated and trans fat intake (2023)", "N3_who_saturated_trans_fat_2023.pdf", 1),
@@ -44,6 +46,8 @@ DEV_URLS: dict[str, str] = {
     "G8a": "https://www.nhs.uk/conditions/heavy-periods/",
     "G8b": "https://www.nhs.uk/conditions/stopped-or-missed-periods/",
     "G10b": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+    "G11a": "https://www.nhs.uk/conditions/bloating/",
+    "G11b": "https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/",
     "G2b": "https://www.monash.edu/__data/assets/pdf_file/0003/3371133/PCOS-Guideline-Summary-2023.pdf",
     "G6": "https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf",
 }
