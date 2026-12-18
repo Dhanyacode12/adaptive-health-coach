@@ -1,6 +1,6 @@
 # Safety rules v1 – PCOS/PMOS Coach
 
-*SB-011 ([#11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11)) · Draft for team review (SB-015) · 17 Dec 2026, updated after research round 1 (E55–E64) · Evidence IDs → [evidence-ledger.md](../DiscoceryWeekDeliverables/evidence-ledger.md) · Risks → [responsible-AI review](../DiscoceryWeekDeliverables/01-scoping/responsible-ai-review.md)*
+*SB-011 ([#11](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11)) · Draft for team review (SB-015) · 17 Dec 2026, updated after research round 1 (E55–E64) · Evidence IDs → [evidence-ledger.md](discovery/evidence-ledger.md) · Risks → [responsible-AI review](discovery/01-scoping/responsible-ai-review.md)*
 
 **What this is:** one rule book for the coach. Every safety rule is written as **When → Then → Why → Test**, so the rule layer (SB-017) can be coded and the 150 personas (SB-021) can be generated with expected outcomes, without anyone guessing.
 
