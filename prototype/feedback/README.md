@@ -1,6 +1,6 @@
 # Prototype review feedback
 
-Developer review comments on each prototype / pre-MVP version, one folder per version. Building the next version starts here: every comment gets a decision before the new version is built (see the [prototype review loop](../../docs/working-agreement.md#prototype-review-loop)).
+Developer review comments on each prototype / pre-MVP version, one folder per version. Building the next version starts here: every comment gets a decision before the new version is built (see the [prototype review loop](../../docs/project-management/working-agreement.md#prototype-review-loop)).
 
 | Version | Prototype | Feedback | Decisions |
 |---|---|---|---|
