@@ -72,7 +72,7 @@ def seed_persona(spec: dict) -> None:
     with db.engine().begin() as c:
         if pid == 1:  # Lena's history from prototype v2 (fictional)
             for d in (date(2026, 8, 21), date(2026, 9, 26), date(2026, 11, 10)):
-                c.execute(insert(db.cycle_log).values(persona_id=pid, day=d, period_start=True, flow="medium"))
+                c.execute(insert(db.cycle_log).values(persona_id=pid, day=d, end_day=d + timedelta(days=4), period_start=True, flow="medium"))
             t = repo.today()
             for back in (13, 9, 5):
                 c.execute(insert(db.symptom_log).values(persona_id=pid, day=t - timedelta(days=back), symptom="cravings"))

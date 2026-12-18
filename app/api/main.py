@@ -5,6 +5,7 @@ MCP server (app/mcp/server.py), which must run next to this app.
 Only fictional personas (Lena = 1, Anna = 2). No accounts: the persona id comes from the facilitator switch.
 """
 
+import asyncio
 import base64
 import json
 import logging
@@ -29,6 +30,7 @@ from src.rag.retrieve import index_ready
 from src.recommender.simple import SLOT_KIND, ranked
 from src.safety import output, rules
 from src.safety.plan_rules import ALL_SLOTS
+from src.voice import stt, tts
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 SLOT_LABEL = {"breakfast": "Breakfast", "snack1": "Snack", "lunch": "Lunch", "snack2": "Snack", "dinner": "Dinner"}
@@ -49,12 +51,21 @@ def _pid(persona: int) -> int:
     return persona
 
 
+def _photos() -> dict:
+    """Open-licensed example photos (app/web/img/meals/credits.json); read on each call, so new photos show without a restart."""
+    p = WEB / "img" / "meals" / "credits.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def _meal(it: dict) -> dict:
     r = repo.recipe(it["recipe_id"])
+    ph = _photos().get(str(r["id"]))
     return {"slot": SLOT_LABEL[it["slot"]], "time": it["time"], "name": r["name"], "en": r["en"], "kcal": r["kcal"],
             "p": round(r["protein_g"]), "c": round(r["carbs_g"]), "f": round(r["fat_g"]), "fibre": round(r["fibre_g"]),
             "salt": r["salt_g"], "sugar": round(r["sugar_g"]), "match": f"{round((it['match_score'] or 0) * 100)}%",
-            "health": it["why"] or "", "taste": r["taste"], "source": it["citation"] or "", "tag": it["tag"] or ""}
+            "health": it["why"] or "", "taste": r["taste"], "source": it["citation"] or "", "tag": it["tag"] or "",
+            "photo": f"/static/img/meals/{ph['file']}" if ph else "",
+            "photo_credit": f"Example photo: {ph['author'][:40]}, {ph['license']}" if ph else ""}
 
 
 def _alts(pid: int, slot: str, current: int) -> list:
@@ -73,20 +84,41 @@ def _workout(it: dict | None) -> dict:
             "adapted": bool(it["tag"])}
 
 
+MAX_PERIOD_DAYS = 15
+
+
+def _periods(pid: int) -> list[dict]:
+    rows = repo.rows(db.cycle_log, db.cycle_log.c.persona_id == pid, db.cycle_log.c.period_start.is_(True), order=db.cycle_log.c.day)
+    return [{"id": r["id"], "start": r["day"], "end": r["end_day"], "flow": r["flow"] or "medium"} for r in rows]
+
+
 def _cycle(pid: int) -> dict:
     t = repo.today()
-    starts = sorted(r["day"] for r in repo.rows(db.cycle_log, db.cycle_log.c.persona_id == pid, db.cycle_log.c.period_start.is_(True)))
+    periods = _periods(pid)
+    starts = [p["start"] for p in periods]
     lengths = [(b - a).days for a, b in zip(starts, starts[1:])]
-    sym_days = {r["day"] for r in repo.rows(db.symptom_log, db.symptom_log.c.persona_id == pid)}
-    today_syms = sorted(r["symptom"] for r in repo.rows(db.symptom_log, db.symptom_log.c.persona_id == pid, db.symptom_log.c.day == t))
-    period_today = bool(starts) and starts[-1] == t
+    sym = repo.rows(db.symptom_log, db.symptom_log.c.persona_id == pid)
+    today_syms = sorted(r["symptom"] for r in sym if r["day"] == t)
+    ongoing = periods[-1] if periods and periods[-1]["end"] is None and (t - periods[-1]["start"]).days < MAX_PERIOD_DAYS else None
+    period_days = set()
+    for p in periods:
+        end = p["end"] or (min(t, p["start"] + timedelta(days=MAX_PERIOD_DAYS - 1)) if p is ongoing else p["start"])
+        period_days |= {(p["start"] + timedelta(days=i)).isoformat() for i in range((end - p["start"]).days + 1)}
+    since = (t - starts[-1]).days if starts else None
     first = t.replace(day=1)
-    nxt = (first + timedelta(days=32)).replace(day=1)
-    return {"day": (t - starts[-1]).days + 1 if starts else None, "last_start": starts[-1].isoformat() if starts else None,
-            "period_today": period_today, "today_symptoms": today_syms,
-            "month": first.strftime("%B %Y"), "first_weekday": first.weekday(), "days_in_month": (nxt - first).days, "today": t.day,
-            "period_days": [d.day for d in starts if d.month == t.month and d.year == t.year],
-            "symptom_days": sorted(d.day for d in sym_days if d.month == t.month and d.year == t.year),
+    return {"day": since + 1 if starts else None, "last_start": starts[-1].isoformat() if starts else None,
+            "period_today": bool(starts) and starts[-1] == t, "ongoing_id": ongoing["id"] if ongoing else None,
+            "today_symptoms": today_syms, "today_iso": t.isoformat(),
+            "month": first.strftime("%B %Y"), "first_weekday": first.weekday(), "days_in_month": ((first + timedelta(days=32)).replace(day=1) - first).days,
+            "today": t.day,
+            "period_days": [int(d[8:]) for d in period_days if d[:7] == t.isoformat()[:7]],
+            "period_dates": sorted(period_days),
+            "symptom_dates": sorted({r["day"].isoformat() for r in sym}),
+            "symptoms_by_day": {d: sorted(r["symptom"] for r in sym if r["day"].isoformat() == d) for d in {r["day"].isoformat() for r in sym}},
+            "symptom_days": sorted({r["day"].day for r in sym if r["day"].month == t.month and r["day"].year == t.year}),
+            "no_period_90": since is not None and since > 90,
+            "periods": [{"id": p["id"], "start": p["start"].isoformat(), "end": p["end"].isoformat() if p["end"] else None, "flow": p["flow"],
+                         "days": ((p["end"] or t) - p["start"]).days + 1} for p in reversed(periods)][:12],
             "history": [{"month": b.strftime("%b"), "len": n} for b, n in zip(starts[1:], lengths)][-6:]}
 
 
@@ -185,9 +217,18 @@ class CheckinIn(BaseModel):
 
 class CycleIn(BaseModel):
     persona: int
+    day: date | None = None  # a past day: symptoms only, no plan change
     period_today: bool = False
     flow: str | None = None
     symptoms: list[str] = []
+
+
+class PeriodIn(BaseModel):
+    persona: int
+    id: int | None = None
+    start: date
+    end: date | None = None
+    flow: Literal["light", "medium", "heavy"] = "medium"
 
 
 class ActivityIn(BaseModel):
@@ -308,6 +349,14 @@ async def checkin(body: CheckinIn):
 async def cycle(body: CycleIn):
     pid = _pid(body.persona)
     t = repo.today()
+    if body.day and body.day != t:  # symptoms for a past day: stored, no plan change, no chat message
+        if body.day > t or (t - body.day).days > 366:
+            raise HTTPException(422, "Pick a day in the past year.")
+        with db.engine().begin() as c:
+            c.execute(delete(db.symptom_log).where(db.symptom_log.c.persona_id == pid, db.symptom_log.c.day == body.day))
+            for s in body.symptoms[:10]:
+                c.execute(insert(db.symptom_log).values(persona_id=pid, day=body.day, symptom=s.lower()[:30]))
+        return {"message": None, "state": _state(pid)}
     with db.engine().begin() as c:
         c.execute(delete(db.cycle_log).where(db.cycle_log.c.persona_id == pid, db.cycle_log.c.day == t))
         c.execute(delete(db.symptom_log).where(db.symptom_log.c.persona_id == pid, db.symptom_log.c.day == t))
@@ -331,6 +380,63 @@ async def cycle(body: CycleIn):
     msg = {"kind": "text", "text": "Thanks for logging! I'll keep an eye on patterns over the next weeks.", "sources": [], "changed": False}
     chat.store(pid, "coach", msg["text"], intent="log")
     return {"message": _tag(msg), "state": _state(pid)}
+
+
+def _period_problem(pid: int, b: PeriodIn) -> str | None:
+    t = repo.today()
+    if b.start > t or (b.end and b.end > t):
+        return "Dates can't be in the future."
+    if b.end and b.end < b.start:
+        return "The last day must be on or after the first day."
+    if ((b.end or t) - b.start).days + 1 > MAX_PERIOD_DAYS:
+        return (f"A period of more than {MAX_PERIOD_DAYS} days is unusual. Please check the dates"
+                + ("" if b.end else ", or add the last day") + ". Very long bleeding is a reason to see your doctor.")
+    for p in _periods(pid):
+        if p["id"] == b.id:
+            continue
+        end = p["end"] or t
+        if b.start <= end and (b.end or t) >= p["start"]:
+            return f"This overlaps with your period from {p['start'].strftime('%-d %b')}. Edit that one instead."
+    return None
+
+
+@app.post("/api/cycle/period")
+async def save_period(body: PeriodIn):
+    """Add a past period, change its dates, or end the ongoing one. Only a period that started in the last 7 days
+    may adapt today's plan (Tim, 18 Dec 2026); older entries only update statistics and warnings."""
+    pid = _pid(body.persona)
+    if body.id is not None and not repo.row(db.cycle_log, db.cycle_log.c.id == body.id, db.cycle_log.c.persona_id == pid):
+        raise HTTPException(404, "unknown period")
+    problem = _period_problem(pid, body)
+    if problem:
+        raise HTTPException(422, problem)
+    old = repo.row(db.cycle_log, db.cycle_log.c.id == body.id) if body.id is not None else None
+    vals = {"day": body.start, "end_day": body.end, "flow": body.flow, "period_start": True}
+    with db.engine().begin() as c:
+        if old:
+            c.execute(update(db.cycle_log).where(db.cycle_log.c.id == body.id).values(**vals))
+        else:
+            c.execute(insert(db.cycle_log).values(persona_id=pid, **vals))
+    t = repo.today()
+    newest = _periods(pid)[-1]
+    recent = newest["start"] == body.start and (t - body.start).days <= 7 and (not old or old["day"] != body.start)
+    if not recent:
+        return {"message": None, "state": _state(pid)}
+    started = "today" if body.start == t else body.start.strftime("on %-d %B")
+    return await _system_turn(pid, f"Cycle log\nPeriod started {started} ({body.flow} flow)",
+                              f"Cycle log: period started {started} ({body.flow} flow). Adapt today's plan if it helps "
+                              "(cramps or fatigue → gentler workout; cravings → more protein at breakfast).", "cycle_log",
+                              "PCOS cycle period gentle exercise")
+
+
+@app.delete("/api/cycle/period/{period_id}")
+async def delete_period(period_id: int, persona: int):
+    pid = _pid(persona)
+    with db.engine().begin() as c:
+        n = c.execute(delete(db.cycle_log).where(db.cycle_log.c.id == period_id, db.cycle_log.c.persona_id == pid)).rowcount
+    if not n:
+        raise HTTPException(404, "unknown period")
+    return {"message": None, "state": _state(pid)}
 
 
 @app.post("/api/activity")
@@ -428,6 +534,54 @@ async def scan_confirm(body: ScanConfirmIn):
 
 
 # ---------- the web app ----------
+# ---------- voice coach (prototype) ----------
+@app.on_event("startup")
+async def _migrate():
+    db.create_all()  # adds new tables/columns to an existing demo database; keeps the data
+
+
+@app.on_event("startup")
+async def _warm_voice():
+    asyncio.get_running_loop().run_in_executor(None, tts.warm_up)
+
+
+class SpeakIn(BaseModel):
+    text: str = Field(max_length=600)
+
+
+@app.post("/api/voice/turn")
+async def voice_turn(persona: int = 1, audio: UploadFile = File(...)):
+    """Speech → text → the normal chat pipeline (safety gates, router, RAG, output check) → sentences to speak.
+    The audio is used once and never stored; the transcript and answer are stored like a typed chat turn."""
+    pid = _pid(persona)
+    data = await audio.read()
+    if len(data) > 8_000_000:
+        raise HTTPException(413, "audio too long")
+    t0 = time.time()
+    try:
+        text, stt_model = await asyncio.to_thread(stt.transcribe, data, audio.filename or "speech.webm")
+    except Exception as e:
+        log.warning("speech recognition failed: %s", repr(e)[:300])
+        raise HTTPException(503, "Speech recognition is not available right now.")
+    finally:
+        del data
+    t1 = time.time()
+    if len(text) < 2:
+        return {"heard": "", "sentences": [], "message": None, "timing": {"stt": round(t1 - t0, 2)}, "stt_model": stt_model}
+    llm.start_tracking()
+    msg = await chat.handle(pid, text)
+    t2 = time.time()
+    return {"heard": text, "sentences": tts.sentences(msg.get("text", "")), "message": _tag(msg), "state": _state(pid),
+            "timing": {"stt": round(t1 - t0, 2), "coach": round(t2 - t1, 2)}, "stt_model": stt_model}
+
+
+@app.post("/api/voice/speak")
+def voice_speak(body: SpeakIn):  # plain def: FastAPI runs it in a thread, so speaking doesn't block chat
+    if not tts.ready():
+        raise HTTPException(503, "Voice model missing: run scripts/get_voice_models.sh")
+    return Response(tts.speak(body.text), media_type="audio/wav")
+
+
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
     return Response(status_code=204)

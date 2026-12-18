@@ -47,6 +47,12 @@ LOCAL_TIMEOUT = float(os.getenv("LOCAL_TIMEOUT", "180"))  # seconds; laptops wit
 DATA_DIR = ROOT / "data" / "processed"
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATA_DIR / 'coach.db'}")
 QDRANT_PATH = Path(os.getenv("QDRANT_PATH", str(DATA_DIR / "qdrant")))
+
+# Voice coach (prototype): open models in data/models/ (scripts/get_voice_models.sh).
+MODELS_DIR = ROOT / "data" / "models"
+WHISPER_LOCAL_MODEL = os.getenv("WHISPER_LOCAL_MODEL", "base")
+VOICE_NAME = os.getenv("VOICE_NAME", "af_heart")       # Kokoro voice, or a blend like "af_heart*0.6+af_nicole*0.4"
+VOICE_SPEED = float(os.getenv("VOICE_SPEED", "0.9"))  # a little slower than normal: soft and calm
 GUIDELINES_DIR = ROOT / "data" / "raw" / "guidelines"
 COLLECTION = "guidelines"
 
