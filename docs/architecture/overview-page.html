@@ -333,7 +333,7 @@ const SEGS = [
   {n:2,name:'AI pipeline',role:'How an order is handled',dec:'Routed RAG: safety check → LLM router → guideline search with a "no source found" threshold → output check. Every health claim is cited.',go:'#rag'},
   {n:3,name:'Tools and MCP',role:'Kitchen assistants',dec:'Plan tools and read-only dish scan tools on an MCP server; the LLM calls them in an agent loop of at most 5 checked calls.',go:'#mcp'},
   {n:4,name:'Models',role:'The cook',dec:'Local LLM (Ollama) plus the Groq API for the demo, one switch: AI_MODE = local | api. Later: EU-only services. First models selected, final choice after SB-035.',wait:true,go:'#models'},
-  {n:5,name:'Data and memory',role:'Pantry and notebook',dec:'Postgres in both setups. Memory = recent chat + visible profile and preferences. Safety stops and dish scans are never stored; traces hold no message text.'},
+  {n:5,name:'Data and memory',role:'Pantry and notebook',dec:'SQLite on our computer. Memory = recent chat + visible profile and preferences. Safety stops and dish scans are never stored; traces hold no message text.'},
   {n:6,name:'Safety',role:'Head chef',dec:'Layered, in code: keyword rules + LLM safety label (stop if either fires) + output and plan checks.',go:'#safety'},
   {n:7,name:'Dish scan',role:'Tasting a plate',dec:'Vision model names the dish, Lena confirms, then the LLM calls nutrient and level tools in a checked loop. Code computes plenty / some / a little. No grams, nothing saved.',go:'#scan'}
 ];
@@ -350,7 +350,7 @@ const FLOWS = {
    mcp:{x:636,y:315,w:120,t:['③ MCP','plan tools'],s:3},
    llm:{x:786,y:215,t:['④ AI model','local or API'],s:4,pend:1},
    check:{x:926,y:215,w:120,t:['⑥ Output','check'],s:6,k:'gate'},
-   db:{x:786,y:372,h:50,t:['⑤ Postgres'],s:5},
+   db:{x:786,y:372,h:50,t:['⑤ SQLite'],s:5},
    stop:{x:346,y:68,w:130,t:['Stop card','nothing stored'],s:6,k:'stop'}
   },
   edges:[['phone','api'],['api','safe'],['safe','router'],['safe','stop','stop case',null,[400,146]],['router','rag','question'],['router','mcp','plan change'],

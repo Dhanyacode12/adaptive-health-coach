@@ -17,7 +17,7 @@ flowchart LR
   RAG["② Routed RAG<br/>guideline search + citation"]
   MCP["③ MCP server<br/>plan + scan tools"]
   LLM["④ AI model<br/>local or Groq (demo)"]
-  DB[("⑤ Postgres<br/>profile, plan, logs")]
+  DB[("⑤ SQLite<br/>profile, plan, logs")]
   SCAN["⑦ Dish scan<br/>vision + tool loop"]
   WEB --> API
   API <--> SAFE
@@ -57,7 +57,7 @@ flowchart LR
 | ② | [AI pipeline](02-ai-pipeline.md) | How an order is handled | **Routed RAG:** safety check → LLM router → guideline search with a "no source found" threshold → output check; every health claim cited | ✅ proposed |
 | ③ | [Tools and MCP](03-tools-and-mcp.md) | Kitchen assistants | Plan tools (`swap_meal`, `adapt_meal`, `adapt_workout`) and read-only scan tools (`get_nutrients`, `compute_levels`) on an **MCP server**; the LLM calls them in an **agent loop**, max 5 checked calls | ✅ proposed |
 | ④ | [Models](04-models.md) | The cook | **Local LLM** (Ollama) plus the **Groq API** for the demo, fictional data only; one switch. **Later:** EU-only services. First models selected: [tool options](tool-options.md) | ⏳ pending [SB-035](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40) |
-| ⑤ | [Data and memory](05-data-and-memory.md) | Pantry and notebook | **Postgres** in both setups; memory = recent chat + visible profile/preferences; safety stops and scans **never stored** | ✅ proposed |
+| ⑤ | [Data and memory](05-data-and-memory.md) | Pantry and notebook | **SQLite** on our computer (selected 17 Dec); memory = recent chat + visible profile/preferences; safety stops and scans **never stored** | ✅ proposed |
 | ⑥ | [Safety](06-safety.md) | Head chef | **Layered:** keyword rules + LLM safety label (stop if either fires) + output and plan checks, all in code | ✅ proposed (rule content: [SB-011](https://github.com/Dhanyacode12/adaptive-health-coach/issues/11)) |
 | ⑦ | [Dish scan](07-dish-scan.md) | Tasting a plate | **Vision model** names the dish, Lena confirms, then the LLM calls the scan tools in an **agent loop**; code computes *plenty / some / a little*; nothing saved | ✅ proposed |
 

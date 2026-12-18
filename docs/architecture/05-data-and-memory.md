@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  subgraph Stored["Stored · Postgres, fictional data"]
+  subgraph Stored["Stored · SQLite, fictional data"]
     P["Profile and<br/>preferences"]
     PL["Plan and<br/>change log"]
     LG["Cycle, symptom,<br/>activity logs, check-ins"]
@@ -24,17 +24,17 @@ flowchart LR
 *Health text is stored only where Lena can see it. Safety stops and scans leave no text; traces hold IDs and numbers only.*
 
 **How it works**
-- **Postgres** in both setups: a container on the laptop, a managed database in an EU region in the cloud.
+- **SQLite** on our computer (selected 17 Dec 2026): one file, no database server, enough for one demo laptop. The same tables could move to Postgres later via `DATABASE_URL`, e.g. for our own server.
 - **Short-term memory:** the coach sees the last ~6–10 messages; older ones are summarised; threads expire.
 - **Long-term memory** is only structured and visible: profile, preferences (e.g. "dislikes salmon", saved by a swap), logs, change log.
 - **"Delete all my data"** = reset persona.
 - **Mock database:** 22 tables with Lena and Anna as sample data → [mock-db/](mock-db/).
 
 > [!TIP]
-> **Decision (provisional):** Postgres in both setups; chat-thread memory + structured long-term memory; safety stops and scans never stored; traces without message text.
+> **Decision (17 Dec 2026, from the expert review):** SQLite; chat-thread memory + structured long-term memory; safety stops and scans never stored; traces without message text.
 
 **Why**
-- One engine on laptop and cloud, managed EU backups, parallel evaluation runs.
+- The capstone runs on one computer, so a database server adds work without benefit; SQLite already runs pre-MVP v3. Trade-off: weaker with many parallel writes (e.g. parallel evaluation runs), so evaluation runs one at a time.
 - "Conversation is not automatically memory": long-term knowledge stays visible and correctable (course: AI architecture, MCP).
 - Free-text memory would store health facts nobody chose to save; minimal data for special-category health data.
 

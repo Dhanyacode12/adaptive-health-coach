@@ -1,4 +1,5 @@
-"""MCP server with the plan tools (architecture segment 3). Run: uv run python -m app.mcp.server
+"""MCP server with the plan tools (architecture segment 3) and the read-only dish scan tools (segment 7).
+Run: uv run python -m app.mcp.server
 
 Only the backend may call it (bearer token, bound to 127.0.0.1). persona_id and trigger are filled in by the
 backend, never by the model. Every result passes the plan rules (src/safety/plan_rules.py) inside the tool.
@@ -17,6 +18,7 @@ from src.data import db, repo
 from src.data.sample_recipes import GENTLER, STANDARD
 from src.recommender.simple import SLOT_KIND, ranked, score
 from src.safety.plan_rules import ADJUSTMENTS, day_problems, recipe_problems
+from src.scan import levels as scan_levels
 
 mcp = FastMCP("pcos-plan-tools", stateless_http=True, json_response=True)
 
@@ -81,6 +83,8 @@ def swap_meal(persona_id: int, trigger: Trigger, slot: Slot, day: str = "today",
             or next((r for r in candidates if any(w in (r["name"] + " " + r["en"]).lower() for w in words)), None)
         if not match:
             return {"status": "not_found", "reason": f"no recipe matching '{wish}' for {SLOT_LABEL[slot]}"}
+        if match["id"] == old["id"]:  # SB-041: the wish is what is already planned
+            return {"status": "no_change", "reason": f"{old['en']} is already {p.name}'s {SLOT_LABEL[slot]}"}
         probs = recipe_problems(match, p) or _day_ok(plan, d, slot, match)
         if probs:
             return {"status": "blocked", "recipe": _brief(match), "reason": "; ".join(probs)}
@@ -147,6 +151,27 @@ def adapt_workout(persona_id: int, trigger: Trigger, level: Literal["gentler", "
     repo.update_item(current["id"], workout_id=new_id, tag="Adapted", why=None, citation=None)
     repo.add_change(plan, current["id"], f"{_label(d)}: {new['name'].lower()} instead of {old['name'].lower()}", WHY[trigger], trigger)
     return {"status": "adapted", "day": str(d), "old": old["name"], "new": new["name"], "minutes": new["minutes"]}
+
+
+# ---------- dish scan tools: read-only, nothing is written (SB-043) ----------
+@mcp.tool()
+def get_nutrients(food: str) -> dict:
+    """Look up a dish or food in our nutrient data. Read-only. Returns the matching dish with its recipe_id, or
+    not_found: then try a shorter or more common English name."""
+    r = scan_levels.find(food)
+    if not r:
+        return {"status": "not_found", "reason": f"no dish matching '{food}' in the nutrient data"}
+    return {"status": "found", "recipe_id": r["id"], "dish": r["en"]}
+
+
+@mcp.tool()
+def compute_levels(recipe_id: int) -> dict:
+    """Say how balanced a dish is (plenty / some / a little) from its composition. Read-only; code computes the levels."""
+    r = repo.recipe(recipe_id)
+    if not r:
+        return {"status": "error", "reason": f"unknown recipe_id {recipe_id}"}
+    lv, verdict = scan_levels.compute(r)
+    return {"status": "computed", "recipe_id": r["id"], "dish": r["en"], "levels": lv, "verdict": verdict}
 
 
 class TokenCheck(BaseHTTPMiddleware):

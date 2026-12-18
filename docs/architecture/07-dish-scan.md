@@ -54,6 +54,8 @@ flowchart LR
 - The loop lets the LLM react when a food isn't found, instead of failing at the first try, and it reuses the MCP server and checks from ③.
 - Accepted trade-off: every loop step is another LLM call, so the scan gets slower, most of all with a local model. A local vision model may also be weak; worst case, the scan uses the API model even in local mode.
 
+**Built in pre-MVP v3 (18 Dec 2026, [SB-043](https://github.com/Dhanyacode12/adaptive-health-coach/issues/65)):** the loop runs as designed: two checked calls (`get_nutrients` → `compute_levels`), then done. Confirm + loop + tip took about 7–14 s in the cloud and 18–43 s locally with `qwen3.5:2b` (warm / cold). The name search over the 32 sample recipes is simple word matching, a mockup.
+
 > [!NOTE]
 > **Open:** how to set ingredient shares when a dish isn't in the recipe table, and level thresholds, both in [SB-020 #21](https://github.com/Dhanyacode12/adaptive-health-coach/issues/21) (by Fri 8 Jan) · vision model in [SB-035 #40](https://github.com/Dhanyacode12/adaptive-health-coach/issues/40).
 
