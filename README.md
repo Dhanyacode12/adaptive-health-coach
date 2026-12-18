@@ -85,7 +85,7 @@ We work in **weekly sprints** with a rotating product manager.
 | **Working prototype: pre-MVP v3** (v2 screens on a real backend: AI via Groq API, guideline search with sources, safety rules, MCP plan tools, database; fictional personas) | [app/README.md](app/README.md): run `scripts/dev.sh`, open http://127.0.0.1:8000 · Review mode works there too |
 | **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) · offline copies: [pre-MVP v2 (latest)](prototype/pcos-coach-prototype-v2.html) · [pre-MVP v1](prototype/pcos-coach-prototype.html) (download and open in any browser) · **Review mode** in the offline copy: press Review (or Shift+R) and click anything to comment. Feedback per version: [prototype/feedback/](prototype/feedback/) |
 | **Architecture (draft, SB-009)** | [Overview](docs/architecture/README.md) · 7 segment pages · [appendix](docs/architecture/appendix-details.md) · [suggested follow-up issues](docs/architecture/follow-up-issues.md) · [mock database](docs/architecture/mock-db/) |
-| **One-pager** (for our coach; name "Ovelia" is a proposal) | [text](docs/product/one-pager.md) · [page](docs/product/one-pager.html) · [PDF](docs/product/one-pager.pdf) |
+| **One-pager** (for our coach; name "Ovelia" is a proposal) | [text](docs/product/one-pager-Ovelia_PMOS_coach.md) · [page](docs/product/one-pager-Ovelia_PMOS_coach.html) · [PDF](docs/product/one-pager-Ovelia_PMOS_coach.pdf) |
 
 Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
 
