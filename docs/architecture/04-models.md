@@ -19,7 +19,7 @@ flowchart LR
 **How it works**
 - **LLM (+ vision for the dish scan):** a local open-weight model is the main demo model; Groq is the second option for the demo. A button in the Facilitator bar switches between them.
 - **Selected to start with** ([tool options](tool-options.md)): `qwen3.5:4b` for answers and photos, `gpt-oss-20b` on Groq as router, `nomic-embed-text` for embeddings, Qdrant as vector index.
-- **Not fully local with this selection:** with the router on Groq, messages that pass the keyword rules go to the US even if the answer is written locally. Acceptable for fictional data, not for real users.
+- **Router: selectable (decided 18 Dec 2026).** In local mode the router runs locally by default, so nothing leaves the computer. In the Facilitator bar it can be switched to `gpt-oss-20b` on Groq: faster and better safety labels, but then every message that passes the keyword rules goes to the US. Acceptable for fictional data, not for real users. The SB-039 comparison measures both.
 - **Later:** all models on our own local server; any outside service must run in the EU ([decision](01-app-and-hosting.md)).
 - **Embedding model:** one model for chunks and questions; English (the app is English only for now); runs locally.
 - **Vector index:** a few thousand chunks with source and page; similarity scores for the threshold; runs on our computer and later on our server with little ops work.

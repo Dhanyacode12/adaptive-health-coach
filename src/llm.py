@@ -4,7 +4,8 @@ Two modes (architecture segment 4), switchable while the app runs (Facilitator b
 - "api":   cloud, Groq
 - "local": Ollama on this laptop. There is no silent fallback to the cloud: if the local model fails, the coach gives
            its safe fallback text, so "nothing leaves the laptop" stays true.
-Per mode, one model writes the answers and one reads photos; both can be picked from a fixed list.
+Per mode, one model writes the answers, one reads photos and one routes (intent + safety label); all three can be
+picked from a fixed list. In local mode the router is "local" (the answer model) or a Groq model (sends text to the US).
 Mode and models are one setting for the whole process (demo on one laptop) and start with the values from .env.
 """
 
@@ -22,8 +23,8 @@ _mode = config.AI_MODE if config.AI_MODE in MODES else "api"
 
 
 def _start_models() -> dict:
-    return {"api": {"answers": config.GROQ_MODEL, "photos": config.GROQ_VISION_MODEL},
-            "local": {"answers": config.LOCAL_MODEL, "photos": config.LOCAL_VISION_MODEL}}
+    return {"api": {"answers": config.GROQ_MODEL, "photos": config.GROQ_VISION_MODEL, "routing": config.GROQ_ROUTER_MODEL},
+            "local": {"answers": config.LOCAL_MODEL, "photos": config.LOCAL_VISION_MODEL, "routing": config.LOCAL_ROUTER}}
 
 
 _models = _start_models()
@@ -50,21 +51,25 @@ def choices(mode: str, job: str) -> list[str]:
     return listed if start in listed else [start, *listed]
 
 
-def set_mode(mode: str, answers: str | None = None, photos: str | None = None) -> None:
+def router_is_local() -> bool:
+    return _mode == "local" and _models["local"]["routing"] == "local"
+
+
+def set_mode(mode: str, answers: str | None = None, photos: str | None = None, routing: str | None = None) -> None:
     """Switch between cloud and local and, if given, to other models. All or nothing: if something can't be used, it
     raises and the old setting stays. ValueError = not in the list, ModelUnavailable = in the list but can't run now."""
     global _mode
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
     new = dict(_models[mode])
-    for job, name in (("answers", answers), ("photos", photos)):
+    for job, name in (("answers", answers), ("photos", photos), ("routing", routing)):
         if name is not None:
             if name not in choices(mode, job):
                 raise ValueError(f"{name!r} is not in the list of {mode} models for {job}")
             new[job] = name
     if mode == "local":
-        _check_local(new.values())
-    elif not config.GROQ_API_KEY:
+        _check_local([new["answers"], new["photos"]])
+    if (mode == "api" or new["routing"] != "local") and not config.GROQ_API_KEY:
         raise ModelUnavailable("The cloud model needs a GROQ_API_KEY in .env.")
     _mode, _models[mode] = mode, new
 
@@ -139,9 +144,9 @@ def chat_model(*, temperature: float = 0, max_tokens: int = 900, role: str = "an
     if the main model hits its limit (or fails), the same request goes to the fallback model with its own budget.
     """
     prepare = prepare or (lambda m: m)
-    if get_mode() == "local":
+    if get_mode() == "local" and (role != "router" or router_is_local()):
         return prepare(_ollama(current("answers"), role, temperature, max_tokens))
-    main = config.GROQ_ROUTER_MODEL if role == "router" else current("answers")
+    main = current("routing") if role == "router" else current("answers")
     backup = config.GROQ_FALLBACK_MODEL if main != config.GROQ_FALLBACK_MODEL else config.GROQ_MODEL
     first = prepare(_groq(main, role, temperature, max_tokens))
     return first.with_fallbacks([prepare(_groq(backup, role, temperature, max_tokens))]) if backup and backup != main else first
@@ -163,10 +168,9 @@ def describe() -> dict:
     """Both options with the models in use and the models to pick from, for the Facilitator bar."""
     installed = _installed(timeout=1) or set()
 
-    def option(mode: str, where: str, provider: str, routing: str) -> dict:
-        pick = {job: [{"name": n, "ready": mode == "api" or n.removesuffix(":latest") in installed}
-                      for n in choices(mode, job)] for job in ("answers", "photos")}
-        return {"mode": mode, "where": where, "provider": provider, "routing": routing, **_models[mode], "choices": pick}
+    def option(mode: str, where: str, provider: str) -> dict:
+        pick = {job: [{"name": n, "ready": mode == "api" or "/" in n or n == "local" or n.removesuffix(":latest") in installed}
+                      for n in choices(mode, job)] for job in ("answers", "photos", "routing")}
+        return {"mode": mode, "where": where, "provider": provider, **_models[mode], "choices": pick}
 
-    return {"mode": get_mode(), "options": [option("api", "Cloud", "Groq", config.GROQ_ROUTER_MODEL),
-                                            option("local", "Local", "Ollama", _models["local"]["answers"])]}
+    return {"mode": get_mode(), "options": [option("api", "Cloud", "Groq"), option("local", "Local", "Ollama")]}
