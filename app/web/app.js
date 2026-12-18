@@ -4,6 +4,17 @@
 
 var ORDER = ['breakfast', 'snack1', 'lunch', 'snack2', 'dinner'];
 var GREEN = '#245B48';
+var ISSUE = 'https://github.com/Dhanyacode12/adaptive-health-coach/issues/';
+// What is not real yet in this prototype. Keep in step with app/README.md ("What is real and what is sample").
+var MOCKS = [
+  { part: 'Users', mock: 'Lena and Anna are fictional personas; no real health data', real: 'Real users only after the capstone', issue: '—', n: '' },
+  { part: 'Recipes, nutrients, workouts', mock: '32 hand-made sample recipes with approximate nutrient values', real: 'Food.com recipes with USDA / BLS 4.0 nutrient data', issue: 'SB-020', n: 21 },
+  { part: 'Plan, chat and logs', mock: 'Seed data in a local SQLite demo database; "Reset demo data" restores it', real: 'Data entered by the user', issue: '—', n: '' },
+  { part: 'Guideline library (RAG)', mock: 'Only 7 open web pages are indexed', real: 'The full guideline corpus from SB-003', issue: 'SB-025', n: 26 },
+  { part: 'Meal recommender', mock: 'Simple scoring (cuisine, protein, fibre, vegetables, time)', real: 'Recommender trained on Food.com ratings', issue: 'SB-024', n: 25 },
+  { part: 'Thresholds', mock: 'Calorie floor and dish scan levels are provisional', real: 'Values from the safety rule spec and the nutrient mapping', issue: 'SB-011 · SB-020', n: 11 },
+  { part: 'Test questions', mock: 'Invented questions for the model comparison (data/eval/MOCK_chat_questions.csv)', real: 'The team\u2019s test set', issue: 'SB-038', n: 55 }
+];
 
 function api(path, opts) {
   opts = opts || {};
@@ -31,7 +42,7 @@ class Component extends DCLogic {
       persona: Number(localStorage.getItem('ahc-persona') || 1), s: null, error: '',
       screen: 'coach', openMeal: null, draft: '', typing: false, messages: [], whyLoading: {}, aiNote: '', aiBusy: false,
       ci: { energy: null, cravings: null, meals: null }, cyc: { periodToday: false, flow: null, symptoms: {} },
-      act: { type: null, min: null, feel: null },
+      act: { type: null, min: null, feel: null }, mocksOpen: false, phone: localStorage.getItem('ahc-phone') === '1',
       scan: { phase: 'idle', dish: '', ingredients: [], typed: '', note: '', result: null }
     };
     this.load(this.state.persona);
@@ -144,12 +155,29 @@ class Component extends DCLogic {
     };
   }
 
+  // demo-only frame: phone preview and the mockups table (also shown while loading)
+  frameVals() {
+    var self = this, st = this.state;
+    var shell = 'margin: 0 auto; background: #F4F6F1; box-sizing: border-box; position: relative; ';
+    return {
+      shellStyle: st.phone
+        ? shell + 'width: 390px; max-width: 100%; min-height: 780px; margin-bottom: 24px; padding: 16px; border: 10px solid #1F2D26; border-radius: 40px; overflow: hidden'
+        : shell + 'max-width: 1120px; min-height: 100vh; padding: 22px',
+      phoneOn: st.phone ? 'true' : 'false', phoneBg: st.phone ? GREEN : '#FFFFFF', phoneFg: st.phone ? '#FFFFFF' : '#6B5320',
+      togglePhone: function () { localStorage.setItem('ahc-phone', st.phone ? '0' : '1'); self.setState({ phone: !st.phone }); },
+      mocks: MOCKS.map(function (m) { return Object.assign({}, m, { url: m.n ? ISSUE + m.n : '#' }); }),
+      mockCount: MOCKS.length, showMocks: st.mocksOpen, mocksOpen: st.mocksOpen ? 'true' : 'false',
+      mocksHint: st.mocksOpen ? 'hide' : 'show what is not real yet',
+      toggleMocks: function () { self.setState({ mocksOpen: !st.mocksOpen }); }
+    };
+  }
+
   renderVals() {
     var self = this, st = this.state, s = st.s;
     if (!s) {
-      return { tabs: [], personaBtns: [], aiBtns: [], aiNote: '', name: '…', initial: '', modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
+      return Object.assign(this.frameVals(), { tabs: [], personaBtns: [], aiBtns: [], aiNote: '', name: '…', initial: '', modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
         chips: [], mb: {}, sel: { checks: [], alts: [] }, cyc: { weekdays: [], cells: [], flows: [], symptoms: [], history: [] }, workout: { steps: [] }, act: { types: [], mins: [], feels: [] },
-        scan: { levels: [] }, coachKnows: '', chatRef: function (el) { self.chatEl = el; } };
+        scan: { levels: [] }, coachKnows: '', chatRef: function (el) { self.chatEl = el; } });
     }
     var p = s.persona;
     var go = function (x) { return function () { self.setState({ screen: x, openMeal: null }); }; };
@@ -213,9 +241,15 @@ class Component extends DCLogic {
     var sc = st.scan, r = sc.result || {};
     var short = function (n) { return n.split('/').pop(); };
     var ai = s.ai.options.filter(function (o) { return o.mode === s.ai.mode; })[0];
+    var routerName = ai.routing === 'local' ? ai.answers : ai.routing;
+    var routerAway = ai.mode === 'local' && ai.routing !== 'local';
     var aiLine = 'Now using: ' + (ai.mode === 'local' ? 'LOCAL, on this laptop' : 'CLOUD') + ' · ' +
-      (ai.answers === ai.routing && ai.answers === ai.photos ? 'answers, routing and photos ' + short(ai.answers)
-        : 'answers ' + short(ai.answers) + ' · routing ' + short(ai.routing) + ' · photos ' + short(ai.photos));
+      (ai.answers === routerName && ai.answers === ai.photos ? 'answers, routing and photos ' + short(ai.answers)
+        : 'answers ' + short(ai.answers) + ' · routing ' + short(routerName) + (routerAway ? ' (on Groq, US: messages leave this laptop)' : '') + ' · photos ' + short(ai.photos));
+    var pickLabel = function (n, ready) {
+      if (n === 'local') return 'same model, on this laptop';
+      return short(n) + (ai.mode === 'local' && n.indexOf('/') >= 0 ? ' (Groq, US)' : '') + (ready ? '' : ' (not installed)');
+    };
     // no switching in the middle of an answer, a scan or a "why this meal"
     var aiLocked = st.typing || st.aiBusy || sc.phase === 'busy' || Object.keys(st.whyLoading).length > 0;
     var today = new Date().getDay(); // 0 = Sunday
@@ -223,11 +257,11 @@ class Component extends DCLogic {
     var allergy = p.allergies.length ? 'Allergy: ' + p.allergies.join(', ') : 'No allergy' + (p.assumptions.indexOf('no allergy') >= 0 ? ' (assumption)' : '');
     var aiPick = function (label, job) {
       return { label: label, value: ai[job], busy: aiLocked,
-        options: ai.choices[job].map(function (m) { return { value: m.name, label: short(m.name) + (m.ready ? '' : ' (not installed)') }; }),
+        options: ai.choices[job].map(function (m) { return { value: m.name, label: pickLabel(m.name, m.ready) }; }),
         pick: function (e) { var c = {}; c[job] = e.target.value; self.setAi(ai.mode, c); } };
     };
-    return {
-      aiPicks: [aiPick('Answers', 'answers'), aiPick('Photos', 'photos')],
+    return Object.assign(this.frameVals(), {
+      aiPicks: [aiPick('Answers', 'answers'), aiPick('Photos', 'photos'), aiPick('Routing', 'routing')],
       tabs: tabs, name: p.name, age: p.age, initial: p.name.charAt(0), budget: p.budget,
       modelLine: aiLine + (s.index_ready ? '' : ' · guideline index missing'), aiNote: st.aiNote, hasAiNote: !!st.aiNote,
       aiBtns: s.ai.options.map(function (o) {
@@ -303,7 +337,7 @@ class Component extends DCLogic {
           api('/api/cycle', { json: { persona: st.persona, period_today: c.periodToday, flow: c.flow, symptoms: syms } }));
       },
       askCycle: function () { self.send('How does my cycle affect my plan?'); }
-    };
+    });
   }
 }
 

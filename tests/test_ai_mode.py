@@ -92,11 +92,31 @@ def test_only_listed_models_are_accepted():
     assert llm._models == llm._start_models()
 
 
+def test_local_router_by_default_and_groq_router_on_request(monkeypatch):
+    _ollama_has(monkeypatch, config.LOCAL_MODEL, config.LOCAL_VISION_MODEL)
+    c.post("/api/ai-mode", json={"mode": "local"})
+    assert isinstance(llm.chat_model(role="router"), llm.ChatOllama) and llm.router_is_local()
+    ai = c.post("/api/ai-mode", json={"mode": "local", "routing": "openai/gpt-oss-20b"}).json()
+    assert _option(ai, "local")["routing"] == "openai/gpt-oss-20b" and not llm.router_is_local()
+    router = llm.chat_model(role="router")
+    assert not isinstance(router, llm.ChatOllama) and router.runnable.model_name == "openai/gpt-oss-20b"
+    assert isinstance(llm.chat_model(), llm.ChatOllama)            # answers stay local
+
+
+def test_groq_router_needs_a_key(monkeypatch):
+    _ollama_has(monkeypatch, config.LOCAL_MODEL, config.LOCAL_VISION_MODEL)
+    monkeypatch.setattr(config, "GROQ_API_KEY", "")
+    assert c.post("/api/ai-mode", json={"mode": "local", "routing": "openai/gpt-oss-20b"}).status_code == 409
+    assert llm.get_mode() == "api" and llm._models == llm._start_models()
+
+
 def test_local_mode_never_creates_a_cloud_model(monkeypatch):
+    """With the default local router, nothing goes to the cloud."""
     def no_cloud(*a, **k):
         raise AssertionError("cloud model created in local mode")
     monkeypatch.setattr(llm, "ChatGroq", no_cloud)
     llm._mode = "local"
+    assert llm.router_is_local()
     for m in (llm.chat_model(), llm.chat_model(role="router"), llm.vision_model()):
         assert isinstance(m, llm.ChatOllama)
 

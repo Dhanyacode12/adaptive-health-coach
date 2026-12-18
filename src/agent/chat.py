@@ -81,12 +81,14 @@ def _stop(pid: int, stop: rules.Stop, layer: str) -> dict:
 async def plan_change(pid: int, message: str, trigger: str, query: str, adjustments=ADJUSTMENTS) -> tuple[dict, loop.LoopResult, answer.Answer | None]:
     p = repo.person(pid)
     res = await loop.run(pid, p.name, profile_text(pid), plan_text(pid), message, trigger, adjustments)
-    done = [r for r in res.results if r.get("status") in ("swapped", "adapted")]
+    # SB-041: only a real change counts, so the reply never claims a change that didn't happen
+    done = [r for r in res.results if r.get("status") in ("swapped", "adapted") and r.get("old") != r.get("new")]
     if not done:
         blocked = [r for r in res.results if r.get("status") in ("blocked", "no_option", "not_found")]
         same = [r for r in res.results if r.get("status") == "no_change"]
         note = ("I couldn't change that: " + blocked[-1].get("reason", "it doesn't pass your plan rules") + ".") if blocked else \
-               ("No change needed: " + same[-1]["reason"] + ". Listen to your body and rest if you need to.") if same else \
+               ("No change needed: " + same[-1]["reason"] + "." + (" Listen to your body and rest if you need to."
+                                                                     if same[-1].get("tool") == "adapt_workout" else "")) if same else \
                "I didn't change your plan this time."
         return {"kind": "text", "text": note, "sources": [], "changed": False}, res, None
     lines = []

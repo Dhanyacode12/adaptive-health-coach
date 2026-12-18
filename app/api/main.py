@@ -9,6 +9,7 @@ import base64
 import json
 import logging
 import re
+import time
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -21,7 +22,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, insert, update
 
 from src import config, llm
-from src.agent import answer, chat
+from src.agent import answer, chat, loop
 from src.data import db, repo, seed
 from src.llm import model_name, vision_model
 from src.rag.retrieve import index_ready
@@ -163,6 +164,7 @@ class AiModeIn(BaseModel):
     mode: Literal["api", "local"]
     answers: str | None = None  # model names from the list in src/config.py; empty = keep the current one
     photos: str | None = None
+    routing: str | None = None  # local mode: "local" or a Groq model name
 
 
 class ChatIn(BaseModel):
@@ -216,7 +218,7 @@ def health():
 def ai_mode(body: AiModeIn):
     """Facilitator switch: cloud or local, and which model. Keeps the old setting if the new one can't run."""
     try:
-        llm.set_mode(body.mode, body.answers, body.photos)
+        llm.set_mode(body.mode, body.answers, body.photos, body.routing)
     except ValueError as e:
         raise HTTPException(422, str(e))
     except llm.ModelUnavailable as e:
@@ -398,38 +400,30 @@ async def scan(persona: int = 1, image: UploadFile = File(...)):
             "confidence": out.get("confidence", "low"), "unsure": not dish or out.get("confidence") == "low"}
 
 
-def _level(value: float, some: float, plenty: float) -> str:
-    return "plenty" if value >= plenty else "some" if value >= some else "a little"
-
-
 @app.post("/api/scan/confirm")
-def scan_confirm(body: ScanConfirmIn):
-    """Levels by composition per 100 kcal (no portion estimate, no grams shown). PROVISIONAL thresholds (SB-020)."""
+async def scan_confirm(body: ScanConfirmIn):
+    """SB-043: after Lena confirms, the LLM finds the dish with read-only MCP tools in the agent loop (max 5 checked
+    calls). Levels come from the compute_levels tool result, computed in code (PROVISIONAL thresholds, SB-020).
+    Nothing is stored."""
     pid = _pid(body.persona)
-    words = {w for w in re.findall(r"[a-zäöüß]+", (body.dish + " " + " ".join(body.ingredients)).lower()) if len(w) > 3}
-    best, hits = None, 0
-    for r in repo.recipes():
-        n = len(words & set(re.findall(r"[a-zäöüß]+", (r["name"] + " " + r["en"]).lower())))
-        if n > hits:
-            best, hits = r, n
-    if not best:
-        return {"matched": False, "dish": body.dish, "levels": [], "verdict": "",
+    t0 = time.time()
+    try:
+        res = await loop.run_scan(body.dish, body.ingredients)
+    except Exception as e:
+        log.warning("scan loop failed: %s", repr(e)[:300])
+        res = loop.LoopResult(stopped="error")
+    found = loop.scan_levels(res)
+    steps = {"tool_calls": [{"tool": c["tool"], "args": c["args"], "checked": c["checked"]} for c in res.calls],
+             "seconds": round(time.time() - t0, 1), "stopped": res.stopped or "done"}
+    if not found:
+        return {"matched": False, "dish": body.dish, "levels": [], "verdict": "", "steps": steps,
                 "summary": "I don't know this dish well enough yet to say how balanced it is.", "tip": "", "source": ""}
-    k = max(best["kcal"], 1) / 100
-    levels = [{"name": "Vegetables", "level": _level(best["veg_share"], 0.2, 0.4)},
-              {"name": "Fibre", "level": _level(best["fibre_g"] / k, 1.5, 3.0)},
-              {"name": "Protein", "level": _level(best["protein_g"] / k, 4.0, 7.0)},
-              {"name": "Carbs", "level": _level(best["carbs_g"] * 4 / k, 30, 50)},
-              {"name": "Fat", "level": _level(best["fat_g"] * 9 / k, 30, 40)}]
-    lv = {x["name"]: x["level"] for x in levels}
-    heavy = lv["Fibre"] == "a little" and (lv["Carbs"] == "plenty" or lv["Fat"] == "plenty")
-    verdict = "Heavy for one meal" if heavy else "Well balanced" if lv["Fibre"] != "a little" and lv["Protein"] != "a little" else "OK, could be more balanced"
     p = repo.person(pid)
-    a = answer.grounded_answer(f"{p.name} is eating {best['en']}. Give ONE short, friendly tip to make this meal more balanced "
+    a = answer.grounded_answer(f"{p.name} is eating {found['dish']}. Give ONE short, friendly tip to make this meal more balanced "
                                "next time (e.g. add vegetables, a salad first, a short walk after). No numbers, no portion sizes.",
                                "healthy eating PCOS vegetables fibre wholegrains", p.name, [])
-    return {"matched": True, "dish": best["en"], "levels": levels, "verdict": verdict,
-            "summary": f"Closest dish in our recipe list: {best['en']}.",
+    return {"matched": True, "dish": found["dish"], "levels": found["levels"], "verdict": found["verdict"], "steps": steps,
+            "summary": f"Closest dish in our recipe list: {found['dish']}.",
             "tip": a.text if a.grounded else "", "sources": a.sources if a.grounded else []}
 
 
