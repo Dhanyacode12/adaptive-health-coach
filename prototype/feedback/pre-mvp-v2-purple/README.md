@@ -43,7 +43,7 @@ It is a design concept, not a new version: it is based on v2 (offline, simulated
 |---|---|
 | R-OUT-01 | Also block **nutrient gram numbers and daily totals** in what she sees (protein, carbs, fat, sugar, salt). Inside the code and the safety checks they stay allowed |
 | R-OUT-04 | Add to the blocked phrase list: "low-fat", "light"/"lighter" (about food), "smaller portion", "heavy" (about food) |
-| New, R-OUT-06 (draft) | No fixed meal times in the plan. Order (breakfast, lunch …) is fine |
+| New, R-OUT-06 (decided 17 Dec) | No fixed meal times in the plan. Order (breakfast, lunch …) is fine |
 
 They are in [docs/safety-rules.md](../../../docs/safety-rules.md#39-output-every-coach-text-and-screen-before-she-sees-it) as drafts marked "team to decide". They need team sign-off (SB-015) and a look from the dietitian or clinician in EX-3.
 
@@ -55,7 +55,7 @@ Decision = **take over** (into v3/v4) · **change** (say how) · **reject** (say
 |---|---|---|---|
 | 1 | Body positivity as a product principle: show what food adds, never count or measure | | |
 | 2 | Words instead of nutrient numbers on cards, daily total and "Why this meal?" | | |
-| 3 | No meal times | | |
+| 3 | No meal times | Decided: no fixed meal times (team, 17 Dec) | |
 | 4 | Wording fixes (low-fat, smaller portion, lighter, heavy, weight, calories) | | |
 | 5 | PCOS/PMOS once, then PMOS | | |
 | 6 | All app text in English | | |

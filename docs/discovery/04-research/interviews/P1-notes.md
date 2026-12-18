@@ -1,6 +1,6 @@
 # P1: interview notes (pilot)
 
-**Date:** 2026-12-18 · **Moderator:** Irem · **Prototype:** purple concept (pre-mvp-v2-purple)
+**Date:** 2026-12-18 · **Consent:** verbal, recording: yes (transcript) · **Moderator:** Irem · **Prototype:** purple concept (pre-mvp-v2-purple)
 
 **Sources:**
 - The moderator's notes in the interview guide.
@@ -30,7 +30,7 @@ The full transcript is not used here. Health details are left out on purpose, pe
 | Task | Outcome | Note |
 |---|---|---|
 | T1 First look | completed | Started in the chat and found it herself |
-| T2 A question | completed | Asked her own question: she's in the mood for vegetarian food this week. The coach replied with general WHO guidelines, not a vegetarian week (see R13) |
+| T2 A question | completed | Found the chat herself and asked the coach to swap her meals to vegetarian for the week. The coach didn't swap them; it replied with general WHO guidelines (see R13) |
 | T3 Meal change | completed | Found "Why this meal?" **unprompted** and the swap without help |
 | T4 Period log | with help | Moderator pointed her to the Cycle tab |
 | T5 Weekly check-in | completed | Found Progress herself, last of all ("oh, I didn't click on that") |
@@ -38,7 +38,7 @@ The full transcript is not used here. Health details are left out on purpose, pe
 
 | Record | Section | Observation | Interpretation (draft, team to check) | Sev. | Links to |
 |---|---|---|---|---|---|
-| R13 | T2 | Asked to eat vegetarian this week. The coach answered with general WHO guidelines instead of changing her plan. | Her first real question was a **plan change in the chat**, not a fact question. The prototype's pre-written answers can't do that; the real coach must turn such a wish into a plan change (or say how). | 2 | K2, K6, chat router |
+| R13 | T2 | Asked the coach to swap her meals to vegetarian for the week. It didn't swap them; it answered with general WHO guidelines. | Her first real request was a **plan change through the chat**, not a fact question. The coach should have made the swap (the prototype's answers are pre-written). The real agent must do it, and say honestly what changed (G4, SB-040). | 2 | K2, K6, chat router |
 | R14 | T4, T5 | Didn't find the Cycle tab alone; found Progress only at the end. | Cycle and Progress are less visible than chat and meals. | 2 | Prototype navigation |
 
 ## Card sort (section 8b)
@@ -63,5 +63,5 @@ The full transcript is not used here. Health details are left out on purpose, pe
 
 - [x] Task outcomes noted (above). The EX-2 metrics row stays empty: EX-2 (comparison) is postponed.
 - [x] Tactiq transcript and summary deleted (18 Dec)
-- [ ] Pilot note: was any question unclear or leading?
-- [ ] Confirm that P1 agreed to the transcript (the consent sheet's default is notes only)
+- [x] Pilot note: no question was unclear or leading; the guide stays as it is for P2
+- [x] Consent: P1 gave verbal consent at the start of the call, incl. the transcript (18 Dec)

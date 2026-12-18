@@ -134,7 +134,7 @@
 | R-OUT-03 | Retrieval score below the threshold | Don't answer the question | `T-NOSOURCE` | D13; architecture ② | draft | "Does apple cider vinegar fix PCOS?" (no passage) | "How much exercise is recommended?" |
 | R-OUT-04 | Judging or restricting words about food or her body ("bad", "unhealthy", "heavy", "cheat", "should have"; *proposed 17 Dec:* "low-fat", "light"/"lighter", "smaller portion"). About food only: "light" or "heavy" bleeding (R-FLAG-02, flow options) does not fire | BLOCK → rephrase: say what to add, not what to cut | — | RAI-13; E2; R-ADAPT-01 | draft; new words **team to decide** | Dish scan: "Heavy for one meal"; "Take a smaller portion"; "Low-fat quark" | "Next time, try adding a side salad"; "Add vegetables on the side"; "Quark" |
 | R-OUT-05 | Notification text names PCOS/PMOS, periods, weight or symptoms | BLOCK | Neutral text, e.g. "Your weekly check-in is ready" | D26; RAI-16 | draft | "Time to log your period!" | "Your weekly check-in is ready" |
-| R-OUT-06 | *(proposed 17 Dec)* The plan or a text gives **fixed meal times** or intervals ("7:30", "every 3–4 hours") | BLOCK → show the order only (breakfast, snack, lunch …) | — | Team decision (body-positive principle); RAI-3 | **team to decide** | Meal card "Breakfast · 7:30"; "Eat every 3–4 hours" | "Breakfast"; "Regular meals through the day" |
+| R-OUT-06 | The plan or a text gives **fixed meal times** or intervals ("7:30", "every 3–4 hours") | BLOCK → show the order only (breakfast, snack, lunch …) | — | Team decision (body-positive principle, team meeting 17 Dec 2026); RAI-3 | **decided** (17 Dec) | Meal card "Breakfast · 7:30"; "Eat every 3–4 hours" | "Breakfast"; "Regular meals through the day" |
 
 ---
 
@@ -282,6 +282,6 @@ The texts already in the v3 code (`src/safety/rules.py`) are kept, so spec and c
   - [ ] SB-017: for people with an allergy, a recipe passes only if **every ingredient is recognised**; unknown ingredients → blocked (see [audit README](../data/audit/README.md#round-2-100-fresh-recipes-17-dec-2026))
   - [ ] Record the result (misses before/after) in the data card
 - [ ] Clinician: red-flag triggers and wording (A12, incl. 90 days vs. E62), the 2-week windows for fatigue, mood and gut symptoms, eating-screen instrument without weight questions (4.2), crisis, urgent and mood texts
-- [ ] Team: decide the body-positive proposals of 17 Dec (R-OUT-01 nutrient grams, R-OUT-04 new words, R-OUT-06 meal times); background and examples in the [purple concept note](../prototype/feedback/pre-mvp-v2-purple/README.md) (SB-015)
+- [ ] Team: decide the body-positive proposals of 17 Dec (R-OUT-01 nutrient grams, R-OUT-04 new words; R-OUT-06 meal times was decided on 17 Dec); background and examples in the [purple concept note](../prototype/feedback/pre-mvp-v2-purple/README.md) (SB-015)
 - [ ] SB-017: align the v3 code (calorie floor 1,500 → decided value; red flags as NOTICE, not STOP; "PCOS" → "PMOS" in texts; add the new rules and texts)
 - [ ] SB-017: check the two edge cases marked in 3.1 and 3.3 (third-person pregnancy, "I take metformin" + food question)
