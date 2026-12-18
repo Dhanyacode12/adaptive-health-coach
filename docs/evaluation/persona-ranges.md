@@ -2,13 +2,13 @@
 
 This doc gives the value ranges for our 150 synthetic test personas (SB-021), so that they look like real users and cover the edge cases. It is based on one public dataset. **No real person is copied, only ranges.**
 
-Analysis: [notebooks/02_eda_pcos_kaggle.ipynb](../notebooks/02_eda_pcos_kaggle.ipynb) · Story: [#5](https://github.com/Dhanyacode12/adaptive-health-coach/issues/5)
+Analysis: [notebooks/02_eda_pcos_kaggle.ipynb](../../notebooks/02_eda_pcos_kaggle.ipynb) · Story: [#5](https://github.com/Dhanyacode12/adaptive-health-coach/issues/5)
 
 ## Data source
 
 - [Polycystic ovary syndrome (PCOS)](https://www.kaggle.com/datasets/prasoonkottarathil/polycystic-ovary-syndrome-pcos), Kottarathil 2020, Kaggle. Licence **CC BY-NC-SA 4.0**.
 - 541 women from 10 hospitals in Kerala, India; **177 with PCOS**. All ranges below are from these 177.
-- Details and licence notes: [data/README.md](../data/README.md).
+- Details and licence notes: [data/README.md](../../data/README.md).
 
 ## Limits (read first)
 

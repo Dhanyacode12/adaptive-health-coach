@@ -1,7 +1,7 @@
 # Suggested follow-up issues for the MVP architecture
 
 > **Suggestions. Created on the board after the architecture draft is approved.**
-> Source: [architecture overview](README.md) (SB-009). Format: [working agreement](../working-agreement.md#definition-of-ready). `SB-new-n` numbers are replaced with real issue numbers when created.
+> Source: [architecture overview](README.md) (SB-009). Format: [working agreement](../project-management/working-agreement.md#definition-of-ready). `SB-new-n` numbers are replaced with real issue numbers when created.
 
 **Effort check:** the new issues below add about **9.5 pd** (without the EU cloud setup, which moved to after the capstone). Together with the existing plan (~45 committable pd), S3–S4 are over capacity. At S2 planning, decide what to cut first (proposal: Should features activity, shopping and progress keep their v2 look with seed data).
 

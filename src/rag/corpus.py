@@ -1,4 +1,4 @@
-"""The guideline corpus (SB-003, docs/guideline-corpus.md). Files live in data/raw/guidelines/ and are never committed.
+"""The guideline corpus (SB-003, docs/data/guideline-corpus.md). Files live in data/raw/guidelines/ and are never committed.
 
 Level 1 = official guidance: the coach answers from it and cites it.
 Level 2 = research background: may only explain "why", always ranked below Level 1.

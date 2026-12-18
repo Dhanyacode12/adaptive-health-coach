@@ -1,4 +1,4 @@
-"""SB-012: sanity numbers for docs/evaluation-protocol.md (section 10).
+"""SB-012: sanity numbers for docs/evaluation/evaluation-protocol.md (section 10).
 
 Read-only: applies scope, "liked" rule, per-user temporal split, test-user filter and the
 provisional PCOS preview rules to data/processed/*.parquet and prints the counts.
