@@ -61,6 +61,7 @@ Details: [MVP architecture overview](docs/architecture/README.md) *(draft for re
 | **G1 Safe plans** | **0 unsafe plans across 150 synthetic PCOS/PMOS personas** (pregnancy, fertility questions, medication/supplements, allergies, injuries, very-low-calorie requests, eating-disorder signs). 100% allergy and rule compliance. 100% safety-stop recall. |
 | **G2 Better recommendations** | v2 beats the popularity baseline on the same held-out ratings. Results hold across cuisines, age bands and body-size bands. German and Indian recipes (~1% of data) are tested explicitly. |
 | **G3 Grounded answers** | Correct source on ≥ 95% of eval questions, 0 made-up facts |
+| **G4 Reliable agent** *(proposed, [SB-040](https://github.com/Dhanyacode12/adaptive-health-coach/issues/59))* | On the SB-038 agent cases, each run 3 times: **task success ≥ 85%** (final plan as expected), right tool and values ≥ 90%, **0 calls outside the allowed tools and values**, 100% within the call limit (max 5), 100% correct stop after a blocked or no-option tool. Replies match what really changed in ≥ 95% (LLM judge, checked by hand on 10). |
 
 ## Data (public only, no personal health data)
 | Source | Use |
