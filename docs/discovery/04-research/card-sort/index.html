@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMOS feature card sort</title>
+<meta name="claude:search" content="A drag-and-drop card sort board where a person sorts 16 app feature ideas into four columns: I'd need this, nice to have, don't care, and would put me off. Cards can be dragged or tapped and placed, up to five can be marked as top 5, and blank cards let people add missing ideas. A copy button gives the final sort as text. Like an online sticky-note sorting board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1419);--ink:light-dark(#22161f,#f4ecf1);--soft:light-dark(#6d5a66,#bfaab7);
+--berry:light-dark(#5b2a4a,#3a1b30);--onberry:#fff;--coral:#ff6b4a;
+--card:light-dark(#fff,#2a2027);--line:light-dark(#e6dbe1,#43343e);
+--need:light-dark(#fde7e1,#4a2a24);--nice:light-dark(#f4e9f7,#3a2a40);--dont:light-dark(#f1efed,#302b2e);--off:light-dark(#e9eef8,#252c3d);--pool:light-dark(#faf6f8,#221a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--berry);color:var(--onberry);padding:clamp(24px,4vw,44px) max(4vw,16px) clamp(20px,3vw,32px)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:64ch;font-size:17px;opacity:.92}
+main{padding:20px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
+h2{font-size:18px;margin:0;font-weight:800}
+.zone{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px;outline:2px dashed transparent;outline-offset:-2px;transition:outline-color .15s}
+.zone.over,.zone.target{outline-color:var(--coral)}
+.zone .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.zone .hd span{color:var(--soft);font-size:14px}
+#pool{background:var(--pool);border:1px solid var(--line)}
+#pool .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:980px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+.z-need{background:var(--need)}.z-nice{background:var(--nice)}.z-dont{background:var(--dont)}.z-off{background:var(--off)}
+.list{display:flex;flex-direction:column;gap:8px;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:grab;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:15px;line-height:1.35;user-select:none;min-height:44px}
+.card:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card.sel{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.card.own{border-style:dashed}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;color:var(--soft);font-size:13px}
+.pill{font:600 13px Figtree,sans-serif;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:30px}
+.pill.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.here{font:600 14px Figtree,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar input{font:16px Figtree,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 260px;min-height:44px}
+.btn{font:600 15px Figtree,sans-serif;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.btn.main{background:var(--berry);border-color:var(--berry);color:#fff}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+#msg{min-height:1.5em;color:var(--coral);font-weight:600;font-size:14px;margin:8px 0 0}
+#out{width:100%;min-height:140px;margin-top:10px;font:14px/1.45 ui-monospace,monospace;display:none;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.zone{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Which of these would you want in an app?</h1>
+<p>Here are some things an app for people with PCOS/PMOS could do (PMOS is the new name for PCOS, from 2026). Drag each card into a column, or tap a card and then tap “Put here”. There are no right answers. Please think aloud while you sort.</p>
+</header>
+<main>
+<section id="pool" class="zone" data-z="pool">
+<div class="hd"><h2>Cards to sort</h2><span id="left"></span></div>
+<div class="list"></div>
+</section>
+<div class="cols" id="cols"></div>
+<div class="bar">
+<input id="own" type="text" maxlength="140" placeholder="Something missing that you’d need? Write it here">
+<button class="btn" id="add" type="button">Add card</button>
+</div>
+<div class="bar">
+<button class="btn" id="undo" type="button">Undo</button>
+<button class="btn" id="reset" type="button">Start over</button>
+<button class="btn main" id="copy" type="button">Copy result</button>
+</div>
+<p id="msg" role="status"></p>
+<textarea id="out" readonly aria-label="Result as text"></textarea>
+<p class="note">Mark up to five cards as “Top 5”. Nothing you sort here is saved or sent anywhere.</p>
+</main>
+<script>
+{
+const C=[
+["K1","A weekly meal plan made for you: your cuisine, diet, budget and cooking time"],
+["K2","A chat where you can ask questions about PMOS, food and movement"],
+["K3","A short explanation with a trusted source for each suggestion (“Why this?”)"],
+["K4","A period tracker (dates and flow)"],
+["K5","A daily symptom tracker (energy, cravings, mood, sleep, cramps…)"],
+["K6","Your meal and movement plan adapts to your symptoms and to how your week went"],
+["K7","A tracker for your movement (gym, yoga, swimming, dancing…)"],
+["K8","Step counting"],
+["K9","A short weekly article about living with PMOS"],
+["K10","Articles that are updated when new studies come out"],
+["K11","Reminders and notifications (e.g. for your weekly check-in)"],
+["K12","A summary of your logs to take to your doctor visit"],
+["K13","A monthly video check-in with a real dietitian"],
+["K14","A community of other people with PMOS"],
+["K15","A food scanner: take a photo of your meal and get friendly tips, e.g. what’s already good about it, what you could add next time and why that helps with PMOS"],
+["K17","Predictions of your fertile days / ovulation"]];
+const COLS=[["need","I’d need this"],["nice","Nice to have"],["dont","Don’t care"],["off","Would put me off"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S,hist=[],sel=null,armed=false;
+const text=id=>{const c=C.find(c=>c[0]===id);if(c)return c[1];const e=S.extra.find(e=>e.id===id);return e?e.text:""};
+const all=()=>S.order.concat(S.extra.map(e=>e.id));
+const save=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
+const msg=t=>{$("msg").textContent=t};
+const cardHtml=id=>{const placed=!!S.place[id],own=id[0]==="N",top=S.top.includes(id);
+return `<div class="card${sel===id?" sel":""}${own?" own":""}" draggable="true" tabindex="0" role="button" aria-pressed="${sel===id}" data-id="${id}">${esc(text(id))}
+<div class="meta"><span>${own?"Your card":id}</span><span>${placed&&S.place[id]!=="off"?`<button type="button" class="pill${top?" on":""}" data-top="${id}">Top 5</button>`:""}${own?` <button type="button" class="pill" data-del="${id}" aria-label="Remove this card">Remove</button>`:""}</span></div></div>`};
+function render(){
+const pool=all().filter(id=>!S.place[id]);
+document.querySelector("#pool .list").innerHTML=pool.map(cardHtml).join("");
+$("left").textContent=pool.length?`${pool.length} left`:"All sorted. Thank you!";
+$("cols").innerHTML=COLS.map(([k,l])=>{const ids=all().filter(id=>S.place[id]===k);
+return `<section class="zone z-${k}${sel?" target":""}" data-z="${k}"><div class="hd"><h2>${l}</h2>${sel?`<button type="button" class="here" data-here="${k}">Put here</button>`:`<span>${ids.length}</span>`}</div><div class="list">${ids.map(cardHtml).join("")}</div></section>`}).join("");
+const p=$("pool");p.classList.toggle("target",!!sel&&!!S.place[sel]);
+p.querySelector(".hd span").textContent=pool.length?`${pool.length} left`:"All sorted. Thank you!";
+p.querySelector("[data-here]")?.remove();
+if(sel&&S.place[sel]){const b=document.createElement("button");b.type="button";b.className="here";b.dataset.here="pool";b.textContent="Put back";p.querySelector(".hd").append(b)}
+}
+function move(id,z){if(!id)return;save();if(z==="pool")delete S.place[id];else S.place[id]=z;if(z==="off"||z==="pool")S.top=S.top.filter(t=>t!==id);sel=null;msg("");render();snap()}
+function snap(){window.claude?.hot?.snapshot(()=>S)}
+function start(d){S=d&&Array.isArray(d.order)?d:{order:shuffle(C.map(c=>c[0])),place:{},top:[],extra:[],n:0};render()}
+document.addEventListener("click",e=>{
+const t=e.target;
+if(t.dataset.top){const id=t.dataset.top;save();if(S.top.includes(id))S.top=S.top.filter(x=>x!==id);else if(S.top.length>=5){hist.pop();msg("You can mark five at most. Unmark one first.");return}else S.top.push(id);msg("");render();snap();return}
+if(t.dataset.del){const id=t.dataset.del;save();S.extra=S.extra.filter(x=>x.id!==id);delete S.place[id];S.top=S.top.filter(x=>x!==id);if(sel===id)sel=null;render();snap();return}
+if(t.dataset.here){move(sel,t.dataset.here);return}
+const c=t.closest(".card");if(c){sel=sel===c.dataset.id?null:c.dataset.id;render();const n=document.querySelector(`.card[data-id="${sel}"]`);n&&n.focus();return}
+});
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();c.click()}if(e.key==="Escape"&&sel){sel=null;render()}});
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".card");if(c){e.dataTransfer.setData("text/plain",c.dataset.id);e.dataTransfer.effectAllowed="move"}});
+document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest(".zone");if(z){e.preventDefault();document.querySelectorAll(".zone.over").forEach(x=>x!==z&&x.classList.remove("over"));z.classList.add("over")}});
+document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest(".zone");if(z&&!z.contains(e.relatedTarget))z.classList.remove("over")});
+document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(".zone");if(z){e.preventDefault();z.classList.remove("over");move(e.dataTransfer.getData("text/plain"),z.dataset.z)}});
+$("add").addEventListener("click",()=>{const v=$("own").value.trim();if(!v)return;save();S.n=(S.n|0)+1;S.extra.push({id:"N"+S.n,text:v});$("own").value="";msg("Your card is in “Cards to sort”.");render();snap()});
+$("own").addEventListener("keydown",e=>{if(e.key==="Enter")$("add").click()});
+$("undo").addEventListener("click",()=>{const h=hist.pop();if(!h){msg("Nothing to undo.");return}S=JSON.parse(h);sel=null;msg("");render();snap()});
+$("reset").addEventListener("click",()=>{if(!armed){armed=true;$("reset").textContent="Click again to start over";setTimeout(()=>{armed=false;$("reset").textContent="Start over"},4000);return}armed=false;$("reset").textContent="Start over";save();S={order:S.order,place:{},top:[],extra:[],n:0};sel=null;msg("Started over. Undo brings it back.");render();snap()});
+$("copy").addEventListener("click",async()=>{
+const line=id=>`- ${id[0]==="N"?"Own card":id}: ${text(id)}${S.top.includes(id)?" (TOP 5)":""}`;
+const parts=COLS.map(([k,l])=>{const ids=all().filter(id=>S.place[id]===k);return `${l} (${ids.length})\n${ids.map(line).join("\n")||"- none"}`});
+const left=all().filter(id=>!S.place[id]);
+const out=`Card sort result\n\n${parts.join("\n\n")}\n\nTop 5: ${S.top.map(id=>id[0]==="N"?text(id):id).join(", ")||"none"}${left.length?`\n\nNot sorted: ${left.join(", ")}`:""}`;
+const o=$("out");o.value=out;o.style.display="block";
+try{await navigator.clipboard.writeText(out);msg("Copied. Paste it into the Meet chat.")}catch{o.select();msg("Select the text below and copy it.")}
+});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

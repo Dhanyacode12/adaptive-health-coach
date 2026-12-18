@@ -114,10 +114,10 @@
 **Script:**
 1. "Here are some things an app for women with PCOS *could* do. Please sort them into these four columns. Think aloud while you sort; there are no right answers." *(Silence. Note-taker writes the final position of every card and any comments while sorting.)*
 2. **Blank cards:** "Is there anything you'd *need* that's missing? Write it on a blank card and put it in a column." *(Don't suggest ideas.)*
-3. **Why, for the extremes only** (top 3 in "need" and every card in "put me off"):
+3. **Why, for the extremes only** (top 5 in "need" and every card in "put me off"):
    - "Tell me about a time when you would have needed this." / "When did you last have this problem?" *(Link the card to a real moment. If there's no real moment, note `no-story`.)*
    - For "put me off": "What would happen if an app did this?" *(Listen for guilt, pressure, privacy, time.)*
-4. **Top 3:** "If the app could only do three of these, which three?"
+4. **Top 5:** "If the app could only do five of these, which five?" *(top 3 until 18 Dec: P1 picked 3)*
 5. **One check against her own story:** "Earlier you told me about [her last attempt / reason for stopping]. Which of these cards, if any, would have changed that?" *(If none: "OK, thanks." Don't push.)*
 
 **Rules:**
@@ -126,7 +126,7 @@
 - K17 (fertility predictions) is in the deck on purpose to learn about expectations. **Don't** say we won't build it unless she asks; then answer honestly: "We're not planning to, but we want to understand what people expect."
 - If any card triggers distress or talk about weight or eating, use the [distress protocol](#sensitive-topics-and-distress-protocol).
 
-**Note-taker records per participant:** final column of every card · top 3 · blank cards · for each "need" card `story` (real moment told) or `no-story` · quotes on "put me off". Use one row per card in the [capture template](research-plan.md#evidence-capture-template), with `type=card-sort`.
+**Note-taker records per participant:** final column of every card · top 5 · blank cards · for each "need" card `story` (real moment told) or `no-story` · quotes on "put me off". Use one row per card in the [capture template](research-plan.md#evidence-capture-template), with `type=card-sort`.
 
 ## 8c. Survey follow-up (interviews 6–10 only, 3 min)
 

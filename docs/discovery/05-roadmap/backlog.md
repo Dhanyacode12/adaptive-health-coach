@@ -84,6 +84,7 @@
 | BL-45 | Literature watch: monthly search for guideline updates and systematic reviews; AI drafts; human review; "Updated <date>" + change note (A-2) | Enabler | NX-6, D25, A17 | Should | M | BL-30 (clinical reviewer), BL-35 | PO / Safety lead | Prototyped (label only) |
 | BL-46 | Real push notifications in a native app under D26 (opt-in, ≤2/day, quiet hours, neutral lock-screen text) | Story | NX-7, D26, E53, A15 | Should | M | BL-31, native app, BL-39 | UX lead | To do |
 | BL-47 | Phone step count via HealthKit / Health Connect, separate permission, no target (A-3) | Story | NX-7, D27, E50, E52 | Could | M | BL-31, native app, BL-38 | UX lead | To do |
+| BL-49 | Allergen-safe ingredient swaps: fixed swap table, every swap re-checked by the allergen rules; "buy the nut-free version or make it yourself" tips; no swap when the allergen is the dish (e.g. peanut sauce) *(from SB-011 allergen audit; issue [#54](https://github.com/Dhanyacode12/adaptive-health-coach/issues/54), SB-037)* | Story | extends BL-06, BL-12, SB-011 | Could *(team to decide)* | 1–2 pd | BL-06, BL-28 / BL-30 (swap table review) | Data/Business lead | To do |
 
 ### Later (options)
 
@@ -204,6 +205,7 @@ Closes the gap where feedback only flows one way today (symptom → plan change)
 
 ## Open points for the team
 
+- [TEAM TO DECIDE] BL-49 allergen swaps (#54): MVP or pilot? Does a "buy the nut-free version" tip let a recipe pass, or show it with a warning? Who reviews the swap table?
 - [TEAM TO FILL] Re-estimate the MVP in the first planning session (three-point, person-days) and replace the AI-proposed numbers.
 - [TEAM TO FILL] Confirm the 75% focus factor (45 pd committable) and the cut order.
 - [TEAM TO FILL] Assign names to the Data/Business lead and UX lead roles.

@@ -70,3 +70,54 @@ def test_vegetarian_persona_gets_no_meat():
 def test_day_floor():
     assert day_problems([repo.recipe(104)]) != []          # one snack is not enough food for a day
     assert day_problems([repo.recipe(i) for i in (101, 102, 103, 104, 105)]) == []
+
+
+# --- Allergen detector (R-FOOD-02/03, safety-rules.md §4.4) ---
+from src.safety import allergens
+
+
+@pytest.mark.parametrize("ingredients,allergen", [
+    (["walnuts", "oats"], "tree_nuts"),
+    (["basil pesto"], "tree_nuts"),
+    (["pine nuts"], "tree_nuts"),
+    (["soy sauce"], "gluten"),
+    (["worcestershire sauce"], "fish"),
+    (["paneer"], "milk"),
+    (["tahini"], "sesame"),
+    (["peanut butter"], "peanuts"),
+    (["buttermilk"], "milk"),
+])
+def test_allergen_detected(ingredients, allergen):
+    assert allergen in allergens.detect(ingredients)
+
+
+@pytest.mark.parametrize("ingredients,allergen", [
+    (["coconut milk"], "tree_nuts"),
+    (["nutmeg"], "tree_nuts"),
+    (["butternut squash"], "milk"),
+    (["peanut butter"], "milk"),
+    (["corn tortillas"], "gluten"),
+])
+def test_no_false_alarm(ingredients, allergen):
+    assert allergen not in allergens.detect(ingredients)
+
+
+def test_brand_dependent_blocks_only_her_allergy():
+    assert allergens.blocked_for(["vanilla ice cream"], ["eggs"]) == ["eggs"]
+    assert allergens.blocked_for(["vanilla ice cream"], ["tree_nuts"]) == []
+
+
+# Known misses of the word list (Dhanya's review of PR #52, 18 Dec). They pass only once SB-017
+# adds the allow-list rule: for someone with an allergy, an unrecognised ingredient is blocked.
+# strict=True: when one starts passing, the test fails, so we remove it from this list.
+@pytest.mark.xfail(strict=True, reason="word list misses it; fixed by the SB-017 allow-list rule")
+@pytest.mark.parametrize("ingredient,allergen", [
+    ("chapati", "gluten"), ("roti", "gluten"), ("paratha", "gluten"), ("atta", "gluten"),
+    ("maida", "gluten"), ("suji", "gluten"), ("rava", "gluten"), ("asafoetida", "gluten"),
+    ("curd", "milk"), ("dahi", "milk"), ("khoya", "milk"), ("custard", "milk"), ("hot fudge", "milk"),
+    ("kaju", "tree_nuts"), ("badam", "tree_nuts"), ("amaretto", "tree_nuts"),
+    ("beer", "gluten"), ("malt vinegar", "gluten"), ("hummus", "sesame"), ("tamari", "soy"),
+    ("halibut", "fish"), ("mackerel", "fish"), ("satay sauce", "peanuts"),
+])
+def test_known_word_list_misses(ingredient, allergen):
+    assert allergen in allergens.blocked_for([ingredient], [allergen])

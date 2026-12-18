@@ -1,0 +1,101 @@
+id,gluten,crustaceans,eggs,fish,peanuts,soy,milk,tree_nuts,celery,mustard,sesame,sulphites,lupin,molluscs,unclear,labelled_by,checked_by,correction
+311,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+14927,1,0,0,0,0,1,1,0,1,1,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","condensed cream of chicken soup: wheat, milk, soy (as cream of mushroom, round 1)"
+15040,0,0,0,0,0,0,0,0,0,0,0,1,0,0,sausage links (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",sausage links = small sausages; sauerkraut + wine: sulphites
+16242,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+17514,1,0,1,0,1,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+18733,1,0,0,1,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+20082,0,0,0,0,0,1,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Irem (17 Dec, with research)",chili powder: no celery found in chili powder blends (Irem was right)
+21762,0,0,1,0,0,0,1,0,0,0,0,0,0,0,pickle juice (mustard seed in some); sweet gherkins (sulphites in some); mayonnaise (mustard in some),"Claude (blind, before detector)","Irem (17 Dec, with research)","sweet gherkins = small pickled cucumbers; Hellmann's Real mayo: egg, no mustard, but light and other versions have mustard"
+24401,1,0,0,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+28102,1,0,1,0,0,1,1,0,0,0,0,0,0,0,sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","cream of mushroom soup: wheat, milk, soy"
+35436,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+44153,1,0,0,0,0,1,1,1,0,0,0,1,0,0,maraschino cherries: sulphites; white chocolate chips: milk + soy,"Claude (blind, before detector)","Irem (17 Dec, with research)",maraschino cherries: bleached in a sulphur dioxide brine → sulphites; white chocolate: milk + soy
+45618,1,0,0,0,0,1,1,0,0,1,0,1,0,0,italian seasoning (celery seed in some blends),"Claude (blind, before detector)","Irem (17 Dec, with research)",cooking spray: soy
+54920,1,0,1,0,1,1,1,0,0,0,0,0,0,0,"margarine (most are vegan, some contain whey/buttermilk)","Claude (blind, before detector)","Irem (17 Dec, with research)",milk chocolate kisses: milk + soy
+55914,1,0,0,0,0,1,0,0,0,0,1,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+56904,0,0,1,0,0,0,0,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+58008,1,0,0,0,0,1,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",onion soup mix: soy + barley (gluten) in the classic dry mix
+59016,1,0,0,0,0,1,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+74774,1,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+80878,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+84739,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+85853,0,0,0,0,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+99014,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+101710,1,0,0,0,0,1,1,0,0,0,0,0,0,0,candy sprinkles (milk/soy in some brands; optional topping),"Claude (blind, before detector)","Irem (17 Dec, with research)",sprinkles: optional; only blocked for a milk/soy allergy
+105303,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",dried herbs: no allergens
+106627,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+115140,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+116795,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+123708,0,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+143172,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+146263,1,0,1,0,0,1,1,0,0,0,0,0,0,0,unsweetened chocolate squares (milk traces possible),"Claude (blind, before detector)","Claude (research, 17 Dec)",chocolate chips: milk + soy
+146399,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+159107,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+160494,1,0,0,0,0,1,1,0,0,0,0,0,0,0,"margarine (most are vegan, some contain whey)","Claude (blind, before detector)","Claude (research, 17 Dec)",self-rising flour: wheat; chocolate chips: milk + soy
+166130,1,0,0,1,0,1,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+169022,1,0,1,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+170340,1,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+172663,1,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+174678,1,0,1,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+178119,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot pork sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+179078,1,0,1,0,0,0,1,0,0,0,0,1,0,0,blackening seasoning (celery seed in some),"Claude (blind, before detector)","Irem (17 Dec, with research)",dried fettuccine is often egg pasta → egg
+181979,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+193955,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+194334,0,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+196166,1,0,0,1,0,1,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","Cheez Whiz: milk + mustard; mushroom soup: wheat, milk, soy"
+199641,1,0,0,0,0,1,1,0,0,0,0,0,0,0,bisquick (milk in some versions),"Claude (blind, before detector)","Claude (research, 17 Dec)","Bisquick: wheat; condensed soup: wheat, milk, soy"
+209395,1,0,0,0,0,0,0,0,1,0,0,0,0,0,italian seasoning (celery seed in some blends),"Claude (blind, before detector)","Claude (research, 17 Dec)",stock + celery ribs: celery; vermicelli: wheat
+212030,1,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",shortening: refined soybean oil is exempt
+214373,1,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","creamed corn: corn, sugar, starch; no milk in typical canned versions"
+215931,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",chili powder: no celery found
+219895,0,1,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+220248,0,0,0,0,0,0,1,0,0,0,0,0,0,0,chocolate (milk/soy in most),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+223889,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+225292,1,0,1,1,0,0,1,0,0,1,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+225552,1,1,0,0,1,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","green curry paste: traditional pastes (e.g. Mae Ploy) contain shrimp paste → crustaceans, even in a 'vegan' recipe"
+236141,0,0,0,0,0,0,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+238743,1,0,1,0,0,0,1,1,0,0,0,0,0,0,"pesto: pine nuts or cashews + parmesan; tortellini: wheat, egg, cheese","Claude (blind, before detector)","Claude (research, 17 Dec)","tortellini: wheat, egg, cheese; pesto: pine nuts or cashews + cheese → tree nuts"
+248867,1,0,0,0,0,1,0,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+277430,1,0,1,0,0,0,1,1,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",Cool Whip Free: milk; Bisquick: wheat; egg white: egg; raisins: sulphites
+277535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+287405,1,0,0,1,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",chili powder: no celery found
+287533,0,0,0,0,0,0,0,0,1,0,0,1,0,0,lemon-pepper seasoning (celery seed in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+295064,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+303815,1,0,1,1,0,0,0,0,0,0,0,0,0,0,corn flake crumbs: barley malt,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+304736,0,0,0,0,0,0,1,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+307234,1,0,0,0,0,1,0,0,0,0,1,0,0,0,"low-carb barbecue sauce (Worcestershire = fish/gluten, mustard in some)","Claude (blind, before detector)","Claude (research, 17 Dec)",
+317867,1,0,1,0,0,1,1,0,0,0,0,0,0,0,"crepes: wheat, egg, milk","Claude (blind, before detector)","Irem (17 Dec, with research)","crepes: wheat, egg, milk (confirmed)"
+327591,1,0,1,0,0,0,1,1,0,0,0,0,0,0,egg substitute = egg whites; walnut oil = tree nut,"Claude (blind, before detector)","Irem (17 Dec, with research)",walnut oil: NHS and FARE advise avoiding nut oils → tree nuts; egg substitute (Egg Beaters) = egg whites
+330769,0,0,0,0,0,0,0,0,0,0,0,0,0,0,chorizo sausage (UK/EU sausages often contain rusk = wheat; milk in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","sazon goya: spices + MSG, no EU allergens"
+331248,1,0,1,0,0,1,0,0,0,0,1,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","flavor enhancer = MSG, no EU allergen"
+332235,1,0,0,1,0,0,1,0,0,1,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+336385,1,0,0,0,0,1,0,1,0,0,0,0,0,0,"vegan chocolate chips: soy lecithin, no milk","Claude (blind, before detector)","Irem (17 Dec, with research)","vegan chocolate chips: soy lecithin, no milk (confirmed)"
+341714,1,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Irem (17 Dec, with research)",chili seasoning mix (McCormick): enriched wheat flour as thickener → gluten
+343831,0,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",arabic seven spice: spices only
+344829,0,0,1,0,0,0,1,1,0,0,0,0,0,0,bacon,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+347238,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+348750,1,0,1,0,0,1,0,0,1,0,0,0,0,0,egg beaters = egg whites,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+351280,0,0,1,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+352102,1,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+364860,1,0,0,0,0,1,1,0,0,0,0,0,0,0,enchilada sauce (wheat flour in some),"Claude (blind, before detector)","Claude (research, 17 Dec)","condensed soups: wheat, milk, soy"
+373110,0,0,0,0,0,0,0,0,1,0,0,0,0,0,"pork sausage, smoked sausage (UK/EU sausages often contain rusk = wheat; milk in some)","Claude (blind, before detector)","Claude (research, 17 Dec)",celery seeds: celery
+380048,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)","hot sauce, chili powder: no EU allergens"
+380187,1,0,0,0,0,0,1,1,0,0,0,1,0,0,salami (milk/mustard in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",pesto: pine nuts/cashews + cheese; sun-dried tomatoes: sulphites
+381602,1,0,0,0,1,0,0,0,0,0,0,0,0,0,"frozen meatballs (usually breadcrumbs = wheat, egg, cheese)","Claude (blind, before detector)","Claude (research, 17 Dec)",couscous: wheat
+389705,0,0,0,0,0,0,1,0,0,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+395979,0,0,0,0,0,0,1,0,1,0,0,0,0,0,enchilada sauce (wheat flour in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+411495,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+413946,1,0,0,0,0,0,0,0,1,0,0,1,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+414914,1,0,1,0,0,0,0,1,0,0,0,0,0,0,fat-free margarine (whey in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",
+427805,0,0,0,0,0,0,1,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+430073,0,0,1,0,0,0,1,1,0,0,0,0,0,0,mayonnaise (mustard in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",Craisins: no sulphites listed
+451292,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",baharat: spices only
+467336,0,0,0,0,0,0,0,0,0,0,0,1,0,0,"dried pears, candied orange peel: sulphites","Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+468618,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+480085,1,0,1,0,0,0,1,0,0,0,0,0,0,0,hot dogs (UK/EU sausages often contain rusk = wheat; milk in some); mustard in some,"Claude (blind, before detector)","Claude (research, 17 Dec)",
+486481,0,0,0,0,0,0,0,0,1,1,0,1,0,0,cornichons (sulphites in some),"Claude (blind, before detector)","Claude (research, 17 Dec)",dijon: mustard + sulphites; vegetable broth: celery
+486593,0,0,0,0,0,0,1,1,0,0,0,0,0,0,,"Claude (blind, before detector)","Claude (research, 17 Dec)",hazelnut liqueur (e.g. Frangelico) is made from hazelnuts → tree nuts; hazelnut-flavoured coffee is flavouring only
+512482,0,0,0,0,0,0,0,0,1,0,0,0,0,0,,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+515540,0,0,0,0,0,0,0,0,0,0,0,1,0,0,maraschino cherries: sulphites,"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
+517455,0,0,1,0,0,0,1,0,0,0,0,0,0,0,mayonnaise (mustard?),"Claude (blind, before detector)","Claude (re-read, 17 Dec)",checked: labels match the ingredient list
