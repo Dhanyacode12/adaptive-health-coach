@@ -1,7 +1,7 @@
 """Data check for the Food.com dataset.
 
 Answers the question: is this data good enough to train our meal recommender?
-Reads the raw CSVs, checks quality, writes a short report to docs/data_check_foodcom.md
+Reads the raw CSVs, checks quality, writes a short report to docs/data/data-check-foodcom.md
 and saves cleaned recipe and rating tables to data/processed/ for the next steps.
 
 Run:  uv run python src/data/check_foodcom.py
@@ -15,7 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw" / "foodcom"
 OUT = ROOT / "data" / "processed"
-REPORT = ROOT / "docs" / "data_check_foodcom.md"
+REPORT = ROOT / "docs" / "data" / "data-check-foodcom.md"
 
 # Food.com gives nutrition per serving as: calories, then % of daily value (%DV).
 NUTRITION_COLS = ["calories", "fat_pdv", "sugar_pdv", "sodium_pdv", "protein_pdv", "satfat_pdv", "carbs_pdv"]

@@ -1,6 +1,6 @@
 """Fetch a few openly available guideline pages for local development.
 
-The full corpus (docs/guideline-corpus.md) is in the team's Google Drive: copy it into data/raw/guidelines/.
+The full corpus (docs/data/guideline-corpus.md) is in the team's Google Drive: copy it into data/raw/guidelines/.
 Files that already exist are not downloaded again. Run: uv run python scripts/fetch_dev_corpus.py
 """
 

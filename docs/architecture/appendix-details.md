@@ -116,7 +116,7 @@ sequenceDiagram
 ```
 *What to notice: the LLM is called inside steps the backend controls; retrieval and both safety checks are backend steps.*
 
-**Starting values (tuned in SB-025 / SB-035):** English corpus from [guideline-corpus.md](../guideline-corpus.md) (SB-003); chunks with source, page, section and **level** metadata (Level 1 guidelines answer and are cited; Level 2 reviews only explain why and rank lower); top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
+**Starting values (tuned in SB-025 / SB-035):** English corpus from [guideline-corpus.md](../data/guideline-corpus.md) (SB-003); chunks with source, page, section and **level** metadata (Level 1 guidelines answer and are cited; Level 2 reviews only explain why and rank lower); top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
 
 **Plan tools**
 

@@ -30,7 +30,7 @@ flowchart LR
 - **Questions always retrieve:** top ~4 guideline chunks; below the score threshold → "no reliable source found", decided in code.
 - **Plan changes** go to the agent loop (③); the reason for the change is also retrieved and cited.
 - Logs and small talk skip retrieval.
-- The guideline corpus ([guideline corpus](../guideline-corpus.md), SB-003: Monash PMOS/PCOS guideline 2023, WHO, NHS, UK Eatwell Guide, DGE) is chunked and indexed **once, offline**, with source, page and **level**. English only.
+- The guideline corpus ([guideline corpus](../data/guideline-corpus.md), SB-003: Monash PMOS/PCOS guideline 2023, WHO, NHS, UK Eatwell Guide, DGE) is chunked and indexed **once, offline**, with source, page and **level**. English only.
 - **Two source levels:** the coach answers from official guidelines (Level 1) and cites them; research reviews (Level 2) may only explain *why* and always rank below Level 1.
 
 > [!TIP]
