@@ -31,10 +31,15 @@ LOCAL_VISION_MODEL = os.getenv("LOCAL_VISION_MODEL", LOCAL_MODEL)
 # Models to pick from in the Facilitator bar (docs/architecture/tool-options.md). All support tool calls; the photo
 # models also read images. The models set above are always offered, even if they are not in these lists.
 MODEL_CHOICES = {
-    "api": {"answers": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"], "photos": ["qwen/qwen3.8-27b"]},
+    "api": {"answers": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"], "photos": ["qwen/qwen3.8-27b"],
+            "routing": ["openai/gpt-oss-20b"]},
     "local": {"answers": ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b", "ministral-3:8b", "gpt-oss:20b"],
+              "routing": ["local", "openai/gpt-oss-20b"],
               "photos": ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b", "ministral-3:8b"]},
 }
+# Router in local mode: "local" = the local answer model (nothing leaves the computer), or a Groq model name,
+# e.g. openai/gpt-oss-20b (faster and better safety labels, but every message goes to Groq in the US). Decided 18 Dec.
+LOCAL_ROUTER = os.getenv("LOCAL_ROUTER", "local")
 LOCAL_CONTEXT = int(os.getenv("LOCAL_CONTEXT", "8192"))
 LOCAL_TIMEOUT = float(os.getenv("LOCAL_TIMEOUT", "180"))  # seconds; laptops without a fast GPU need time
 

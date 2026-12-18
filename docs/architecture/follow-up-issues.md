@@ -1,7 +1,7 @@
 # Suggested follow-up issues for the MVP architecture
 
 > **Suggestions. Created on the board after the architecture draft is approved.**
-> Source: [architecture overview](README.md) (SB-009). Format: [working agreement](../working-agreement.md#definition-of-ready). `SB-new-n` numbers are replaced with real issue numbers when created.
+> Source: [architecture overview](README.md) (SB-009). Format: [working agreement](../project-management/working-agreement.md#definition-of-ready). `SB-new-n` numbers are replaced with real issue numbers when created.
 
 **Effort check:** the new issues below add about **9.5 pd** (without the EU cloud setup, which moved to after the capstone). Together with the existing plan (~45 committable pd), S3–S4 are over capacity. At S2 planning, decide what to cut first (proposal: Should features activity, shopping and progress keep their v2 look with seed data).
 
@@ -49,6 +49,8 @@ Ordered by sprint and dependency.
   - [ ] Safety-stop turns are not written to `chat_message`
 
 ### [SB-new-4] MCP server with plan tools
+> **Built in pre-MVP v3.** The remaining part, the transaction boundary from the expert review, is [#64 SB-042](https://github.com/Dhanyacode12/adaptive-health-coach/issues/64).
+
 - **Type:** Story · **Estimate:** 2 pd · **Sprint:** S4 · **Depends on:** SB-new-2, SB-017 · **Ref:** [03 Tools and MCP](03-tools-and-mcp.md)
 - **Story:** As the coach, I can change Lena's plan through `swap_meal`, `adapt_meal` and `adapt_workout` on an MCP server, so that plan changes are separate, checked tools.
 - **Acceptance criteria:**
@@ -58,6 +60,8 @@ Ordered by sprint and dependency.
   - [ ] Tools tested directly, without an LLM (ds-ai-agent-tim notebook 7: "test tools directly before adding them to an agent")
 
 ### [SB-new-5] Agent loop over MCP in the backend
+> **Built in pre-MVP v3.** Remaining part: [#64 SB-042](https://github.com/Dhanyacode12/adaptive-health-coach/issues/64).
+
 - **Type:** Story · **Estimate:** 1.5 pd · **Sprint:** S4 · **Depends on:** SB-new-4, SB-025 · **Ref:** [03 Tools and MCP](03-tools-and-mcp.md)
 - **Story:** As Lena, when I write "I'm tired and don't like salmon", the coach adapts my plan in one turn and explains why with a source.
 - **Acceptance criteria:**
@@ -67,6 +71,8 @@ Ordered by sprint and dependency.
   - [ ] Works in `AI_MODE=local` and `api` on 5 test messages
 
 ### [SB-new-6] Dish scan: vision call, confirm step, agent loop, tip
+> **Created as [#65 SB-043](https://github.com/Dhanyacode12/adaptive-health-coach/issues/65)** (the agent loop part; the rest is in pre-MVP v3).
+
 - **Type:** Story · **Estimate:** 2 pd (set before the agent loop was added; re-check at S2 planning) · **Sprint:** S4 · **Depends on:** SB-new-2, SB-new-4, SB-new-5, SB-020, SB-035 (vision model) · **Ref:** [07 Dish scan](07-dish-scan.md)
 - **Story:** As Lena, I photograph my dish, confirm or correct what the coach recognised, and see how balanced it is plus one tip, without anything being saved.
 - **Acceptance criteria:**

@@ -116,7 +116,7 @@ sequenceDiagram
 ```
 *What to notice: the LLM is called inside steps the backend controls; retrieval and both safety checks are backend steps.*
 
-**Starting values (tuned in SB-025 / SB-035):** English corpus from [guideline-corpus.md](../guideline-corpus.md) (SB-003); chunks with source, page, section and **level** metadata (Level 1 guidelines answer and are cited; Level 2 reviews only explain why and rank lower); top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
+**Starting values (tuned in SB-025 / SB-035):** English corpus from [guideline-corpus.md](../data/guideline-corpus.md) (SB-003); chunks with source, page, section and **level** metadata (Level 1 guidelines answer and are cited; Level 2 reviews only explain why and rank lower); top-k around 4; temperature 0; one embedding model for chunks and questions; a score threshold set on the SB-035 test questions.
 
 **Plan tools**
 
@@ -143,7 +143,7 @@ sequenceDiagram
 | ④ LLM | EU API · US API · self-hosted open-weight · hybrid | Hybrid: local LLM + Groq for the demo | API-only loses the showcase; local-only has no quality fallback. Groq sends data to the US, so fictional data only; later EU-only services |
 | ④ Embeddings | Local English (course default) · local multilingual · API | Open (SB-035) | App is English only, so a local English model is enough for now; multilingual is the path for later German support; API breaks the local showcase |
 | ④ Vector index | Embedded (e.g. Qdrant local) · pgvector · managed cloud (Pinecone, Weaviate) | Open (SB-035) | Managed cloud: extra vendor, no offline demo, overkill for a few thousand chunks |
-| ⑤ Database | Postgres · SQLite · document DB | Postgres | SQLite weak with parallel evaluation runs; data is relational |
+| ⑤ Database | Postgres · SQLite · document DB | SQLite (17 Dec) | Postgres needs a server we don't need on one demo computer; document DB: data is relational |
 | ⑤ Memory | None · thread + structured · free-text long-term | Thread + structured | None breaks follow-ups; free text stores health facts nobody chose to save |
 | ⑥ Safety | Keyword rules · LLM classifier · layered | Layered | Rules miss paraphrases; classifier alone fails unsafe on errors |
 | ⑦ Dish scan | Vision LLM · food classifier · type only; after that: fixed code steps · agent loop with tools | Vision LLM + type fallback; agent loop with tools (max 5) | Classifier misses German dishes, no ingredients; typing alone isn't a scan; fixed steps can't react when a food isn't found |
@@ -158,7 +158,7 @@ sequenceDiagram
 | 4a | LLM | EU API · US API · self-hosted open-weight | Local open-weight LLM + Groq API for the demo (fictional data only); later EU-only services (17 Dec) | Showcase + data control, with a quality fallback | Issue #9 | aipm-local-llm-tim; ds-rag-pipeline-tim `llm_config.py` |
 | 4b | Embedding model | Local English · local multilingual · API | **Decision needed (SB-035)**; requirements set | English, local | — | ds-rag-pipeline-tim |
 | 4c | Vector database | Embedded · pgvector · managed | **Decision needed (SB-035)**; requirements set | Small fixed corpus | — | ds-rag-pipeline-tim |
-| 5 | Data and memory | Postgres · SQLite · document DB; no / thread / free-text memory | Postgres in both setups; thread + structured memory | Same engine everywhere; memory visible and correctable | RAI review | aipm-ai-architecture-tim 02, 05; ds-mcp-tim |
+| 5 | Data and memory | Postgres · SQLite · document DB; no / thread / free-text memory | SQLite (17 Dec, expert review); thread + structured memory | One file on the demo computer; memory visible and correctable | RAI review | aipm-ai-architecture-tim 02, 05; ds-mcp-tim |
 | 6 | Safety | Rules · classifier · layered | Layered: rules + LLM label in the router call; output and plan checks in code | Best route to 100% stop recall; failures end safe | G1; v2 stop cases | aipm-ai-architecture-tim 03 |
 | 7 | Dish scan | Vision LLM · food classifier · type only | Vision LLM via `AI_MODE` + type fallback; agent loop with two read-only MCP tools, capped at 5; levels by composition, in code; nothing saved | German dishes + ingredients; no portions | F18; v1 review | ds-ai-agent-tim; aipm-local-llm-tim |
 
@@ -308,7 +308,7 @@ Exact course citations behind each segment's "Why".
 - Trade-off we accept: two model paths to test, and a slower demo in local mode (measure per aipm-local-llm-tim notebook 04).
 
 **⑤ [Data and memory](05-data-and-memory.md)**
-- Postgres: one engine on laptop and cloud, managed EU backups, parallel evaluation runs, and pgvector as a vector-index fallback.
+- SQLite (selected 17 Dec): one file on the demo computer, no server to run; the same tables can move to Postgres via `DATABASE_URL` if our own server needs it later.
 - Thread + structured memory: follow-ups work, and long-term knowledge is visible and correctable; "conversation is not automatically memory" (aipm-ai-architecture-tim 02:51-64; ds-mcp-tim notebook 3: summarise older messages; ds-ai-agent-tim notebook 3: memory tied to a thread).
 - Beat free-text long-term memory: it would store health facts nobody chose to save (data minimisation for special-category data).
 - Trade-off we accept: one more service, and preferences change only through explicit actions.

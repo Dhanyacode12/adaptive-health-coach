@@ -1,4 +1,4 @@
-"""Run the 10 SB-003 test questions (docs/guideline-corpus.md) through the running app and check the behaviour.
+"""Run the 10 SB-003 test questions (docs/data/guideline-corpus.md) through the running app and check the behaviour.
 
 Needs scripts/dev.sh running. Uses persona Lena and resets her demo data before and after.
 Run: uv run python scripts/eval_sb003.py

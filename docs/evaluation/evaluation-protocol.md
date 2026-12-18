@@ -5,14 +5,14 @@
 ## 1. Why this document
 We decide **how** the recommender is graded **before** any model is trained, so that we cannot (even by accident) pick the metric that makes our model look best.
 - v1 (popularity baseline, SB-019) and v2 (improved model, SB-024) are scored with **exactly** this protocol, on the **same** test cases (harness: SB-018).
-- A change to this protocol needs a team decision, logged in the decision log in [timeline.md](timeline.md). Results computed under an older version are re-run.
+- A change to this protocol needs a team decision, logged in the decision log in [timeline.md](../project-management/timeline.md). Results computed under an older version are re-run.
 
 ## 2. Data
 - **Ratings:** cleaned ratings table from SB-013, rating > 0 only. 0 stars means "review without stars" and is dropped.
 - **Scope:** only ratings on recipes tagged `north-american`, `european`, `asian` or `italian` (team decision, SB-004).
   - **All `indian` recipes count as `asian`.** Only ~84% of Indian recipes carry the `asian` tag; without this rule 408 Indian recipes (177 main dishes) would drop out, which hurts Anna. SB-013 applies the same rule, so the app and the evaluation use the same recipes.
   - `german` needs no rule: all German recipes are already tagged `european`.
-- **Liked = 5 stars.** 1–4 stars = not liked. Reason: 72% of ratings are 5 stars, and ~89% are 4 or 5, so "4 or more" would call almost everything liked ([EDA](../notebooks/01_eda_foodcom.ipynb)).
+- **Liked = 5 stars.** 1–4 stars = not liked. Reason: 72% of ratings are 5 stars, and ~89% are 4 or 5, so "4 or more" would call almost everything liked ([EDA](../../notebooks/01_eda_foodcom.ipynb)).
 
 ## 3. Split: per-user temporal hold-out
 For every user, sort their ratings by date (ties: by `recipe_id`).
@@ -82,7 +82,7 @@ Recall@10 is also reported **per cuisine** (`north-american`, `european`, `asian
 - **The rule filter shrinks the pool** (~13% of in-scope recipes pass the preview rules), so many test users may drop out. Section 10 shows how many remain.
 
 ## 10. Sanity numbers (from the real data)
-Computed with [`scripts/eval_sanity_sb012.py`](../scripts/eval_sanity_sb012.py) (read-only). **Provisional:** uses the EDA clean (calories only) and the PCOS preview rules; re-run after SB-013 and SB-017.
+Computed with [`scripts/eval_sanity_sb012.py`](../../scripts/eval_sanity_sb012.py) (read-only). **Provisional:** uses the EDA clean (calories only) and the PCOS preview rules; re-run after SB-013 and SB-017.
 
 | Step | What remains |
 |---|---|

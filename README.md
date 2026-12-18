@@ -35,7 +35,7 @@ The course asks for one deep data feature on real data, built as a baseline and 
 |---|---|
 | **v1 – baseline** | "Most popular recipes" (count × mean rating), after the deterministic PCOS/PMOS rule filter |
 | **v2 – improved** | Content features (ingredients, tags, nutrients) + collaborative signal + the user's preferences, after the same rule filter |
-| **Comparison** | Same held-out real ratings: per-user temporal hold-out (newest 20%), users with ≥ 5 ratings, liked = 5 stars, candidates after the rule filter. Metric fixed **before** training: Recall@10 (headline), NDCG@10, catalogue coverage; v2 wins if the 95% bootstrap CI of the Recall@10 gain is above 0. Separate cold-start evaluation. Details: [evaluation protocol](docs/evaluation-protocol.md). |
+| **Comparison** | Same held-out real ratings: per-user temporal hold-out (newest 20%), users with ≥ 5 ratings, liked = 5 stars, candidates after the rule filter. Metric fixed **before** training: Recall@10 (headline), NDCG@10, catalogue coverage; v2 wins if the 95% bootstrap CI of the Recall@10 gain is above 0. Separate cold-start evaluation. Details: [evaluation protocol](docs/evaluation/evaluation-protocol.md). |
 
 ## Architecture at a glance
 ```
@@ -71,26 +71,26 @@ Details: [MVP architecture overview](docs/architecture/README.md) *(draft for re
 | USDA FoodData Central, Open Food Facts | Verified nutrient values |
 | International PCOS Guideline 2023, WHO, DGE | Safety rules and the RAG corpus |
 
-Food.com data check results: [docs/data_check_foodcom.md](docs/data_check_foodcom.md). Raw data is **not** committed. See [data/README.md](data/README.md). No public long-term data on PCOS/PMOS + diet + cycles exists, so adaptation is tested with **simulated users**.
+Food.com data check results: [docs/data/data-check-foodcom.md](docs/data/data-check-foodcom.md). Raw data is **not** committed. See [data/README.md](data/README.md). No public long-term data on PCOS/PMOS + diet + cycles exists, so adaptation is tested with **simulated users**.
 
 ## Project management
 We work in **weekly sprints** with a rotating product manager.
 
 | | |
 |---|---|
-| **Timeline and milestones** | [docs/timeline.md](docs/timeline.md) |
-| **Backlog (stories and tasks)** | Only on the [GitHub board](https://github.com/users/Dhanyacode12/projects/8), one issue per story. Team rules (Definition of Ready / Done, weekly routine): [docs/working-agreement.md](docs/working-agreement.md) |
-| **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [BOARD_SETUP.md](BOARD_SETUP.md) (To do / Doing / Done) |
+| **Project management** (timeline, decision log, risk register, sprint log) | [docs/project-management/](docs/project-management/README.md) · [timeline](docs/project-management/timeline.md) · [decision log](docs/project-management/decision-log.md) |
+| **Backlog (stories and tasks)** | Only on the [GitHub board](https://github.com/users/Dhanyacode12/projects/8), one issue per story. Team rules (Definition of Ready / Done, weekly routine): [docs/project-management/working-agreement.md](docs/project-management/working-agreement.md) |
+| **Kanban board** | [GitHub Project "PCOS Coach – Capstone Board"](https://github.com/Dhanyacode12/adaptive-health-coach/projects) — set up once by the repo owner, see [docs/project-management/board-setup.md](docs/project-management/board-setup.md) (To do / Doing / Review / Done) |
 | **Shared Google Drive** (slides, interview notes, survey exports, working docs) | [Team folder](https://drive.google.com/drive/folders/1ebafbKe_9HuWtUKTByrP9bwbYoC5QmjD?usp=drive_link) |
-| **Discovery work** (scoping, research, prototype, roadmap) | [DiscoceryWeekDeliverables/](DiscoceryWeekDeliverables/) |
+| **Discovery work** (scoping, research, prototype, roadmap) | [docs/discovery/](docs/discovery/) |
 | **Working prototype: pre-MVP v3** (v2 screens on a real backend: AI via Groq API, guideline search with sources, safety rules, MCP plan tools, database; fictional personas) | [app/README.md](app/README.md): run `scripts/dev.sh`, open http://127.0.0.1:8000 · Review mode works there too |
 | **Clickable prototype** (web app: chat coach, today's meals, period tracker, scan, activity, shopping, progress) | [Open the prototype](https://claude.ai/artifact/TxFh6vGeknfKNMRgCQH7CG#play-Main) · offline copies: [pre-MVP v2 (latest)](prototype/pcos-coach-prototype-v2.html) · [pre-MVP v1](prototype/pcos-coach-prototype.html) (download and open in any browser) · **Review mode** in the offline copy: press Review (or Shift+R) and click anything to comment. Feedback per version: [prototype/feedback/](prototype/feedback/) |
 | **Architecture (draft, SB-009)** | [Overview](docs/architecture/README.md) · 7 segment pages · [appendix](docs/architecture/appendix-details.md) · [suggested follow-up issues](docs/architecture/follow-up-issues.md) · [mock database](docs/architecture/mock-db/) |
-| **One-pager** | [PCOS_Coach_OnePager.md](PCOS_Coach_OnePager.md) |
+| **One-pager** (for our coach; name "Ovelia" is a proposal) | [text](docs/product/one-pager-Ovelia_PMOS_coach.md) · [page](docs/product/one-pager-Ovelia_PMOS_coach.html) · [PDF](docs/product/one-pager-Ovelia_PMOS_coach.pdf) |
 
 Key dates: midterm + baseline **Fri 8 Jan 2027** · project complete **Wed 20 Jan 2027** · graduation presentation **Fri 22 Jan 2027**.
 
-**MVP** = the product we present on 22 Jan. Everything before it (clickable prototype, midterm build, test versions) is a **prototype / pre-MVP version** ([working agreement](docs/working-agreement.md#product-versions)).
+**MVP** = the product we present on 22 Jan. Everything before it (clickable prototype, midterm build, test versions) is a **prototype / pre-MVP version** ([working agreement](docs/project-management/working-agreement.md#product-versions)).
 
 ## Getting started
 *Run instructions come in Sprint 4. Planned:*
@@ -115,7 +115,13 @@ src/evaluation/    personas, safety tests, fairness slices
 app/               pre-MVP v3: FastAPI backend (api/), MCP plan tools (mcp/), web app (web/)
 scripts/           helper scripts (e.g. setup_board.sh for the GitHub board)
 tests/             automated tests
-docs/              timeline, working agreement, architecture, decisions, evaluation reports
+docs/
+  project-management/  timeline, decision log, risk register, sprint log, working agreement, board setup
+  architecture/        MVP architecture (SB-009)
+  data/                data check (Food.com), guideline corpus
+  evaluation/          evaluation protocol, persona ranges
+  discovery/           discovery week deliverables (frozen)
+  product/             one-pager (text, page, PDF) and app screenshots
 ```
 
 ## Responsible AI

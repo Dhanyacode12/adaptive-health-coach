@@ -22,6 +22,17 @@ def test_swap_dislike_saves_preference_and_changes_meal():
     assert repo.changes(1)[0]["trigger"] == "chat"
 
 
+def test_swap_to_the_dish_already_planned_changes_nothing():
+    """SB-041: "swap my dinner" ended with the same salmon dish, reported as a change."""
+    before = _today("dinner")
+    old = repo.recipe(before["recipe_id"])
+    r = server.swap_meal(persona_id=1, trigger="chat", slot="dinner", wish=old["en"])
+    assert r["status"] == "no_change"
+    after = _today("dinner")
+    assert (after["recipe_id"], after["tag"]) == (before["recipe_id"], before["tag"])
+    assert not repo.changes(1)                                   # nothing logged
+
+
 def test_adapt_meal_only_allowed_adjustments():
     bad = server.adapt_meal(persona_id=1, trigger="checkin", slot="breakfast", adjustment="cut_calories")
     assert bad["status"] == "error"

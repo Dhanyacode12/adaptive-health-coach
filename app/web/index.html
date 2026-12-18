@@ -19,23 +19,20 @@ input,select{font-family:inherit}
 <div id="app"></div>
 <template id="tpl">
 <div style="min-height: 100vh; background: #E9EDE7; font-family: Inter, system-ui, sans-serif; color: #203D32; font-size: 15px; line-height: 1.5">
-<div style="max-width: 1120px; margin: 0 auto; background: #F4F6F1; min-height: 100vh; padding: 22px; box-sizing: border-box; position: relative">
-
-  <!-- HEADER -->
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap">
-    <div style="display: flex; align-items: center; gap: 12px">
-      <div style="width: 44px; height: 44px; border-radius: 14px; background: #245B48; display: flex; align-items: center; justify-content: center">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+<div style="max-width: 1120px; margin: 0 auto; padding: 12px 22px 0; box-sizing: border-box">
+  <!-- MOCKUPS IN THIS PROTOTYPE (demo only): what is not real yet -->
+  <div style="background: #FFFFFF; border: 1px solid #E0C79A; border-radius: 12px; margin: 0 0 10px; font-size: 13px; color: #5C4718">
+    <button onClick="{{toggleMocks}}" aria-expanded="{{mocksOpen}}" style="width: 100%; text-align: left; background: transparent; border: 0; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #5C4718">🧪 Mockups in this prototype ({{mockCount}}) · {{mocksHint}}</button>
+    <sc-if value="{{showMocks}}" hint-placeholder-val="{{ false }}">
+      <div style="overflow-x: auto; padding: 0 12px 10px">
+        <div role="table" aria-label="Mockups in this prototype" style="min-width: 620px">
+          <div role="row" style="display: grid; grid-template-columns: 1.1fr 2fr 1.6fr .8fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E8DDC6; font-weight: 700"><span role="columnheader">Part</span><span role="columnheader">Mockup in this prototype</span><span role="columnheader">Replaced by</span><span role="columnheader">Issue</span></div>
+          <sc-for list="{{mocks}}" as="mk" hint-placeholder-count="7">
+            <div role="row" style="display: grid; grid-template-columns: 1.1fr 2fr 1.6fr .8fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid #F1EADB"><span role="rowheader" style="font-weight: 700">{{mk.part}}</span><span role="cell">{{mk.mock}}</span><span role="cell">{{mk.real}}</span><span role="cell"><a href="{{mk.url}}" target="_blank" rel="noopener">{{mk.issue}}</a></span></div>
+          </sc-for>
+        </div>
       </div>
-      <div>
-        <div style="font-size: 23px; font-weight: 800; color: #245B48; line-height: 28px">Adaptive Health Coach</div>
-        <div style="font-size: 10px; letter-spacing: 1.2px; color: #5F6E64; font-weight: 700">YOUR AI COACH FOR LIVING WELL WITH PCOS</div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px; align-items: center">
-      <span style="background: #E3EFE3; color: #2E5C3F; border-radius: 30px; padding: 5px 10px; font-size: 12px; font-weight: 700">pre-MVP v3 · live AI</span>
-      <div aria-label="{{name}}" style="width: 38px; height: 38px; border-radius: 19px; background: #E2E9DF; color: #245B48; display: flex; align-items: center; justify-content: center; font-weight: 800">{{initial}}</div>
-    </div>
+    </sc-if>
   </div>
 
   <!-- FACILITATOR BAR (demo only) -->
@@ -56,9 +53,30 @@ input,select{font-family:inherit}
         </label>
       </sc-for>
     </span>
+    <button onClick="{{togglePhone}}" aria-pressed="{{phoneOn}}" style="border-radius: 10px; height: 32px; padding: 0 12px; font-weight: 700; background: {{phoneBg}}; color: {{phoneFg}}; border: 1px solid #D9A441">📱 Phone preview</button>
     <span role="status" style="flex: 1 1 100%">{{modelLine}}</span>
     <sc-if value="{{hasAiNote}}" hint-placeholder-val="{{ false }}"><span role="alert" style="flex: 1 1 100%; color: #9B3B2E; font-weight: 700">{{aiNote}}</span></sc-if>
   </div>
+</div>
+<div style="{{shellStyle}}">
+
+  <!-- HEADER -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; height: 44px; border-radius: 14px; background: #245B48; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+      </div>
+      <div>
+        <div style="font-size: 23px; font-weight: 800; color: #245B48; line-height: 28px">Adaptive Health Coach</div>
+        <div style="font-size: 10px; letter-spacing: 1.2px; color: #5F6E64; font-weight: 700">YOUR AI COACH FOR LIVING WELL WITH PCOS</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <span style="background: #E3EFE3; color: #2E5C3F; border-radius: 30px; padding: 5px 10px; font-size: 12px; font-weight: 700">pre-MVP v3 · live AI</span>
+      <div aria-label="{{name}}" style="width: 38px; height: 38px; border-radius: 19px; background: #E2E9DF; color: #245B48; display: flex; align-items: center; justify-content: center; font-weight: 800">{{initial}}</div>
+    </div>
+  </div>
+
   <!-- NAV -->
   <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="6">
