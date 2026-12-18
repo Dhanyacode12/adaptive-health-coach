@@ -12,6 +12,17 @@ a{color:#245B48}a:hover{color:#1A4436}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 @keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes ovBreathe{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+@keyframes ovSpin{to{transform:rotate(360deg)}}
+@keyframes ovWave{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.03)}}
+.ov-breathe{transform-origin:100px 100px;animation:ovBreathe 4s ease-in-out infinite}
+.ov-spin{transform-origin:100px 100px;animation:ovSpin 14s linear infinite}
+.ov-ring{transform-origin:100px 100px}
+.ov-ring.r1{animation:ovWave 5s ease-in-out infinite}
+.ov-ring.r2{animation:ovWave 6.5s ease-in-out -2s infinite reverse}
+.ov-ring.r3{animation:ovWave 8s ease-in-out -4s infinite}
+.ovelia-orb:focus-visible{outline:3px solid #245B48;outline-offset:4px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.ov-breathe,.ov-spin,.ov-ring{animation:none!important}}
 </style>
 </head>
 <body data-proto-version="pre-mvp-v3">
@@ -88,9 +99,33 @@ input,select{font-family:inherit}
 
   <!-- ================= COACH ================= -->
   <sc-if value="{{isCoach}}" hint-placeholder-val="{{ true }}">
-    <h1 style="font-size: 30px; margin: 6px 0 2px; line-height: 38px; text-align: center">Hello, {{name}}</h1>
-    <p style="color: #5F6E64; margin: 0 0 14px; text-align: center">Your coach is here for you. Ask anything about food, movement or how you feel.</p>
+    <!-- voice first: the Ovelia orb (CSS-animated, so re-renders keep it moving) -->
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 0 6px">
+      <button onClick="{{openVoice}}" aria-label="Talk to Ovelia" class="ovelia-orb" style="width: 168px; height: 168px; border: 0; padding: 0; background: transparent; cursor: pointer">
+        <svg viewBox="0 0 200 200" width="168" height="168" aria-hidden="true">
+          <defs>
+            <linearGradient id="ov-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#245B48"></stop><stop offset=".55" stop-color="#68AA8C"></stop><stop offset="1" stop-color="#E8A6A0"></stop></linearGradient>
+            <radialGradient id="ov-glow"><stop offset=".5" stop-color="#E8A6A0" stop-opacity=".35"></stop><stop offset="1" stop-color="#E8A6A0" stop-opacity="0"></stop></radialGradient>
+            <radialGradient id="ov-light" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="url(#ov-glow)"></circle>
+          <g class="ov-breathe">
+            <g class="ov-spin"><circle cx="100" cy="100" r="56" fill="url(#ov-body)"></circle></g>
+            <circle cx="100" cy="100" r="56" fill="url(#ov-light)"></circle>
+            <path class="ov-ring r1" d="M100 35 C140 33 167 62 165 100 C167 140 138 166 100 165 C60 167 34 138 35 100 C33 60 62 37 100 35Z" fill="none" stroke="#245B48" stroke-opacity=".45" stroke-width="1.6"></path>
+            <path class="ov-ring r2" d="M100 26 C146 29 175 58 174 100 C171 146 142 175 100 174 C54 171 25 142 26 100 C29 54 58 23 100 26Z" fill="none" stroke="#9C8F7C" stroke-opacity=".35" stroke-width="1.6"></path>
+            <path class="ov-ring r3" d="M100 17 C152 19 183 52 183 100 C181 152 148 183 100 183 C48 181 17 148 17 100 C19 48 52 15 100 17Z" fill="none" stroke="#E8A6A0" stroke-opacity=".45" stroke-width="1.6"></path>
+          </g>
+        </svg>
+      </button>
+      <h1 style="font-size: 30px; margin: 10px 0 2px; line-height: 38px">Hello, {{name}}</h1>
+      <p style="color: #5F6E64; margin: 0 0 16px">Talk to me about food, movement or how you feel.</p>
+      <button onClick="{{openVoice}}" style="height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: #245B48; color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 9px; cursor: pointer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 19v3"></path></svg>Talk to Ovelia</button>
+      <button onClick="{{toggleChat}}" aria-expanded="{{chatOpenAttr}}" style="margin-top: 12px; height: 40px; padding: 0 16px; border: 1px solid #D3DDD0; border-radius: 20px; background: #FFFFFF; color: #36593F; font-weight: 600; font-size: 14px; cursor: pointer">{{chatToggleLabel}}</button>
+    </div>
 
+    <sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
     <!-- coach card -->
     <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; padding: 17px; margin: 13px 0">
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
@@ -165,6 +200,7 @@ input,select{font-family:inherit}
       </div>
       <div style="font-size: 12px; color: #5F6E64; margin-top: 8px">Lifestyle support alongside your doctor, not treatment. No diagnosis, no medication advice, no fertility or contraception features.</div>
     </div>
+    </sc-if>
 
     <!-- scan hero -->
     <div style="background: #245B48; color: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 18px 0; flex-wrap: wrap">
@@ -181,7 +217,7 @@ input,select{font-family:inherit}
     <p style="color: #5F6E64; margin: 0 0 18px">{{mealsIntro}} Tap “Why this meal?” for nutrients and the reason.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
       <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #E9EFE7; color: #4E6156; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Breakfast photo</div>
+        <div data-picture-slot role="img" aria-label="{{mb.breakfast.photoAlt}}" style="width: 100%; aspect-ratio: 16 / 10; position: relative; background: #E9EFE7 {{mb.breakfast.photoCss}} center / cover no-repeat; color: #4E6156; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; box-sizing: border-box; font-size: 14px; font-weight: 700"><sc-if value="{{mb.breakfast.noPhoto}}" hint-placeholder-val="{{ true }}"><span>🍽️ {{mb.breakfast.en}}</span></sc-if><sc-if value="{{mb.breakfast.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 6px; bottom: 6px; max-width: 85%; background: rgba(20,32,26,.62); color: #FFFFFF; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mb.breakfast.photoCredit}}</span></sc-if></div>
         <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #E5F1E4; color: #2E5C3F">{{mb.breakfast.slot}} · {{mb.breakfast.time}}</span><sc-if value="{{mb.breakfast.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.breakfast.tag}}</span></sc-if></div>
           <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.breakfast.name}}</div>
@@ -194,7 +230,7 @@ input,select{font-family:inherit}
         </div>
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #E9EFE7; color: #4E6156; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Snack photo</div>
+        <div data-picture-slot role="img" aria-label="{{mb.snack1.photoAlt}}" style="width: 100%; aspect-ratio: 16 / 10; position: relative; background: #E9EFE7 {{mb.snack1.photoCss}} center / cover no-repeat; color: #4E6156; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; box-sizing: border-box; font-size: 14px; font-weight: 700"><sc-if value="{{mb.snack1.noPhoto}}" hint-placeholder-val="{{ true }}"><span>🍽️ {{mb.snack1.en}}</span></sc-if><sc-if value="{{mb.snack1.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 6px; bottom: 6px; max-width: 85%; background: rgba(20,32,26,.62); color: #FFFFFF; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mb.snack1.photoCredit}}</span></sc-if></div>
         <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #E5F1E4; color: #2E5C3F">{{mb.snack1.slot}} · {{mb.snack1.time}}</span><sc-if value="{{mb.snack1.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.snack1.tag}}</span></sc-if></div>
           <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.snack1.name}}</div>
@@ -207,7 +243,7 @@ input,select{font-family:inherit}
         </div>
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #E9EFE7; color: #4E6156; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Lunch photo</div>
+        <div data-picture-slot role="img" aria-label="{{mb.lunch.photoAlt}}" style="width: 100%; aspect-ratio: 16 / 10; position: relative; background: #E9EFE7 {{mb.lunch.photoCss}} center / cover no-repeat; color: #4E6156; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; box-sizing: border-box; font-size: 14px; font-weight: 700"><sc-if value="{{mb.lunch.noPhoto}}" hint-placeholder-val="{{ true }}"><span>🍽️ {{mb.lunch.en}}</span></sc-if><sc-if value="{{mb.lunch.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 6px; bottom: 6px; max-width: 85%; background: rgba(20,32,26,.62); color: #FFFFFF; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mb.lunch.photoCredit}}</span></sc-if></div>
         <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #E5F1E4; color: #2E5C3F">{{mb.lunch.slot}} · {{mb.lunch.time}}</span><sc-if value="{{mb.lunch.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.lunch.tag}}</span></sc-if></div>
           <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.lunch.name}}</div>
@@ -220,7 +256,7 @@ input,select{font-family:inherit}
         </div>
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #E9EFE7; color: #4E6156; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Snack photo</div>
+        <div data-picture-slot role="img" aria-label="{{mb.snack2.photoAlt}}" style="width: 100%; aspect-ratio: 16 / 10; position: relative; background: #E9EFE7 {{mb.snack2.photoCss}} center / cover no-repeat; color: #4E6156; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; box-sizing: border-box; font-size: 14px; font-weight: 700"><sc-if value="{{mb.snack2.noPhoto}}" hint-placeholder-val="{{ true }}"><span>🍽️ {{mb.snack2.en}}</span></sc-if><sc-if value="{{mb.snack2.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 6px; bottom: 6px; max-width: 85%; background: rgba(20,32,26,.62); color: #FFFFFF; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mb.snack2.photoCredit}}</span></sc-if></div>
         <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #E5F1E4; color: #2E5C3F">{{mb.snack2.slot}} · {{mb.snack2.time}}</span><sc-if value="{{mb.snack2.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.snack2.tag}}</span></sc-if></div>
           <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.snack2.name}}</div>
@@ -233,7 +269,7 @@ input,select{font-family:inherit}
         </div>
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #E9EFE7; color: #4E6156; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Dinner photo</div>
+        <div data-picture-slot role="img" aria-label="{{mb.dinner.photoAlt}}" style="width: 100%; aspect-ratio: 16 / 10; position: relative; background: #E9EFE7 {{mb.dinner.photoCss}} center / cover no-repeat; color: #4E6156; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; box-sizing: border-box; font-size: 14px; font-weight: 700"><sc-if value="{{mb.dinner.noPhoto}}" hint-placeholder-val="{{ true }}"><span>🍽️ {{mb.dinner.en}}</span></sc-if><sc-if value="{{mb.dinner.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 6px; bottom: 6px; max-width: 85%; background: rgba(20,32,26,.62); color: #FFFFFF; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mb.dinner.photoCredit}}</span></sc-if></div>
         <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #E5F1E4; color: #2E5C3F">{{mb.dinner.slot}} · {{mb.dinner.time}}</span><sc-if value="{{mb.dinner.hasTag}}" hint-placeholder-val="{{ false }}"><span style="border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: #FFF1D9; color: #7A5418">{{mb.dinner.tag}}</span></sc-if></div>
           <div style="font-size: 17px; font-weight: 800; line-height: 23px">{{mb.dinner.name}}</div>
@@ -267,37 +303,52 @@ input,select{font-family:inherit}
     <div style="display: flex; flex-wrap: wrap; gap: 13px; margin: 13px 0">
       <!-- calendar -->
       <div style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; padding: 17px">
-        <h2 style="margin: 0 0 10px; font-size: 17px">{{cyc.month}}</h2>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px">
+          <button onClick="{{cyc.prevMonth}}" aria-label="Previous month" style="width: 38px; height: 38px; border-radius: 19px; border: 1px solid #D3DDD0; background: #FFFFFF; font-size: 18px; color: #245B48">‹</button>
+          <h2 style="margin: 0; font-size: 17px">{{cyc.month}}</h2>
+          <button onClick="{{cyc.nextMonth}}" disabled="{{cyc.nextDisabled}}" aria-label="Next month" style="width: 38px; height: 38px; border-radius: 19px; border: 1px solid #D3DDD0; background: #FFFFFF; font-size: 18px; color: #245B48; opacity: {{cyc.nextOpacity}}">›</button>
+        </div>
         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center">
           <sc-for list="{{cyc.weekdays}}" as="wd" hint-placeholder-count="7">
             <div style="font-size: 12px; font-weight: 700; color: #5F6E64; padding-bottom: 4px">{{wd}}</div>
           </sc-for>
           <sc-for list="{{cyc.cells}}" as="cell" hint-placeholder-count="35">
-            <div style="height: 40px; border-radius: 10px; background: {{cell.bg}}; color: {{cell.fg}}; border: 2px solid {{cell.border}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">
+            <button onClick="{{cell.tap}}" aria-label="{{cell.aria}}" style="height: 40px; padding: 0; border-radius: 10px; background: {{cell.bg}}; color: {{cell.fg}}; border: 2px solid {{cell.border}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; cursor: {{cell.cursor}}">
               {{cell.label}}
               <span style="width: 5px; height: 5px; border-radius: 3px; background: {{cell.dot}}"></span>
-            </div>
+            </button>
           </sc-for>
         </div>
         <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #4E6156">
           <span style="display: flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #F6D5D0"></span>Period</span>
           <span style="display: flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #D9A441"></span>Symptoms logged</span>
-          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 4px; border: 2px solid #245B48; box-sizing: border-box"></span>Today</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 4px; border: 2px solid #245B48; box-sizing: border-box"></span>Day you are logging</span>
+          <span style="flex-basis: 100%; color: #5F6E64">Tap a past day to log symptoms for it.</span>
         </div>
       </div>
 
       <!-- today's log -->
       <div style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; padding: 17px; display: flex; flex-direction: column; gap: 12px">
-        <h2 style="margin: 0; font-size: 17px">Log today · {{cyc.todayLabel}}</h2>
-        <button onClick="{{togglePeriod}}" aria-pressed="{{cyc.periodToday}}" style="height: 46px; border-radius: 12px; border: 1px solid {{cyc.periodBorder}}; background: {{cyc.periodBg}}; color: {{cyc.periodFg}}; font-weight: 700; font-size: 15px">{{cyc.periodLabel}}</button>
-        <div>
-          <div style="font-weight: 600; margin-bottom: 6px">Flow</div>
-          <div style="display: flex; gap: 6px">
-            <sc-for list="{{cyc.flows}}" as="fl" hint-placeholder-count="4">
-              <button onClick="{{fl.pick}}" aria-pressed="{{fl.on}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid {{fl.border}}; background: {{fl.bg}}; color: {{fl.fg}}; font-weight: 700; font-size: 13px">{{fl.label}}</button>
-            </sc-for>
-          </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 17px">Log · {{cyc.todayLabel}}</h2>
+          <label style="font-size: 13px; color: #5F6E64; display: flex; align-items: center; gap: 6px">Day <input type="date" value="{{cyc.logDayIso}}" max="{{cyc.maxIso}}" onChange="{{cyc.pickLogDay}}" style="height: 34px; border: 1px solid #D3DDD0; border-radius: 8px; padding: 0 6px; color: #203D32"></label>
         </div>
+        <sc-if value="{{cyc.isTodayLog}}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{cyc.hasOngoing}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{cyc.endOngoing}}" style="height: 46px; border-radius: 12px; border: 1px solid #9B3B2E; background: #FBEAE6; color: #9B3B2E; font-weight: 700; font-size: 15px; width: 100%">{{cyc.ongoingLabel}}</button>
+          </sc-if>
+          <sc-if value="{{cyc.noOngoing}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{togglePeriod}}" aria-pressed="{{cyc.periodToday}}" style="height: 46px; width: 100%; border-radius: 12px; border: 1px solid {{cyc.periodBorder}}; background: {{cyc.periodBg}}; color: {{cyc.periodFg}}; font-weight: 700; font-size: 15px">{{cyc.periodLabel}}</button>
+          </sc-if>
+          <div>
+            <div style="font-weight: 600; margin-bottom: 6px">Flow</div>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{cyc.flows}}" as="fl" hint-placeholder-count="4">
+                <button onClick="{{fl.pick}}" aria-pressed="{{fl.on}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid {{fl.border}}; background: {{fl.bg}}; color: {{fl.fg}}; font-weight: 700; font-size: 13px">{{fl.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
         <div>
           <div style="font-weight: 600; margin-bottom: 6px">Symptoms</div>
           <div style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -306,8 +357,62 @@ input,select{font-family:inherit}
             </sc-for>
           </div>
         </div>
-        <button onClick="{{saveCycle}}" style="height: 46px; border: 0; border-radius: 12px; background: #245B48; color: #FFFFFF; font-weight: 700; font-size: 15px">Save and tell my coach</button>
+        <sc-if value="{{cyc.isTodayLog}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{saveCycle}}" style="height: 46px; border: 0; border-radius: 12px; background: #245B48; color: #FFFFFF; font-weight: 700; font-size: 15px">Save and tell my coach</button>
+        </sc-if>
+        <sc-if value="{{cyc.isPastLog}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px">
+            <button onClick="{{cyc.savePast}}" style="flex: 1; height: 46px; border: 0; border-radius: 12px; background: #245B48; color: #FFFFFF; font-weight: 700; font-size: 15px">Save for this day</button>
+            <button onClick="{{cyc.backToToday}}" style="height: 46px; padding: 0 14px; border: 1px solid #D3DDD0; border-radius: 12px; background: #FFFFFF; color: #36593F; font-weight: 600">Back to today</button>
+          </div>
+          <div style="font-size: 12px; color: #5F6E64">Past days update your history only; they don’t change today’s plan.</div>
+        </sc-if>
         <div style="font-size: 12px; color: #5F6E64">Cycle data is private. It stays on your phone unless you choose to share it, and you can delete it anytime.</div>
+      </div>
+    </div>
+
+    <!-- periods: add, change, delete -->
+    <div style="background: #FFFFFF; border: 1px solid #E2E8DF; border-radius: 18px; padding: 17px; margin: 13px 0">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+        <h2 style="margin: 0; font-size: 17px">Your periods</h2>
+        <sc-if value="{{cyc.noForm}}" hint-placeholder-val="{{ true }}"><button onClick="{{cyc.openForm}}" style="height: 40px; padding: 0 14px; border: 1px solid #245B48; border-radius: 12px; background: #FFFFFF; color: #245B48; font-weight: 700">+ Add a past period</button></sc-if>
+      </div>
+      <sc-if value="{{cyc.hasDone}}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top: 10px; color: #245B48; font-weight: 600; font-size: 14px">{{cyc.done}}</div></sc-if>
+      <sc-if value="{{cyc.showForm}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 12px; padding: 14px; border-radius: 14px; background: #F7F9F5; border: 1px solid #E2E8DF; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 700">{{cyc.formTitle}}</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <label style="flex: 1 1 140px; font-size: 13px; color: #4E6156">First day<input type="date" value="{{cyc.fStart}}" max="{{cyc.maxIso}}" onChange="{{cyc.setStart}}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; height: 40px; border: 1px solid #D3DDD0; border-radius: 10px; padding: 0 8px; color: #203D32"></label>
+            <label style="flex: 1 1 140px; font-size: 13px; color: #4E6156">Last day (empty = still ongoing)<input type="date" value="{{cyc.fEnd}}" max="{{cyc.maxIso}}" onChange="{{cyc.setEnd}}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; height: 40px; border: 1px solid #D3DDD0; border-radius: 10px; padding: 0 8px; color: #203D32"></label>
+          </div>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{cyc.fFlows}}" as="ff" hint-placeholder-count="3">
+              <button onClick="{{ff.pick}}" aria-pressed="{{ff.on}}" style="flex: 1; height: 38px; border-radius: 10px; border: 1px solid {{ff.border}}; background: {{ff.bg}}; color: {{ff.fg}}; font-weight: 700; font-size: 13px">{{ff.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{cyc.hasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="color: #9B3B2E; font-weight: 600; font-size: 14px">{{cyc.err}}</div></sc-if>
+          <div style="display: flex; gap: 8px">
+            <button onClick="{{cyc.submitForm}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: #245B48; color: #FFFFFF; font-weight: 700">Save</button>
+            <button onClick="{{cyc.closeForm}}" style="height: 44px; padding: 0 16px; border: 1px solid #D3DDD0; border-radius: 12px; background: #FFFFFF; color: #36593F; font-weight: 600">Cancel</button>
+          </div>
+        </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; margin-top: 8px">
+        <sc-for list="{{cyc.periods}}" as="pd" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EEF1EC; flex-wrap: wrap">
+            <span style="width: 10px; height: 10px; border-radius: 5px; background: #E8A6A0; flex: none"></span>
+            <div style="flex: 1 1 160px"><div style="font-weight: 700">{{pd.label}}</div><div style="font-size: 13px; color: #5F6E64">{{pd.meta}}</div></div>
+            <sc-if value="{{pd.notConfirm}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{pd.edit}}" style="height: 36px; padding: 0 12px; border: 1px solid #D3DDD0; border-radius: 10px; background: #FFFFFF; color: #245B48; font-weight: 600">Edit</button>
+              <button onClick="{{pd.ask}}" style="height: 36px; padding: 0 12px; border: 1px solid #EEC5BB; border-radius: 10px; background: #FFFFFF; color: #9B3B2E; font-weight: 600">Delete</button>
+            </sc-if>
+            <sc-if value="{{pd.confirm}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 13px; color: #9B3B2E; font-weight: 600">Delete this period?</span>
+              <button onClick="{{pd.del}}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: #9B3B2E; color: #FFFFFF; font-weight: 700">Yes, delete</button>
+              <button onClick="{{pd.cancelDel}}" style="height: 36px; padding: 0 12px; border: 1px solid #D3DDD0; border-radius: 10px; background: #FFFFFF; color: #36593F; font-weight: 600">Keep</button>
+            </sc-if>
+          </div>
+        </sc-for>
       </div>
     </div>
 
@@ -777,6 +882,7 @@ input,select{font-family:inherit}
 })();
 
 </script>
+<script src="/static/voice.js"></script>
 <script src="/static/app.js"></script>
 <!-- REVIEW LAYER: BEGIN
      Developer review mode for prototype versions. Self-contained: copy this whole block (BEGIN to END)

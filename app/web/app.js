@@ -13,6 +13,7 @@ var MOCKS = [
   { part: 'Guideline library (RAG)', mock: 'Only 7 open web pages are indexed', real: 'The full guideline corpus from SB-003', issue: 'SB-025', n: 26 },
   { part: 'Meal recommender', mock: 'Simple scoring (cuisine, protein, fibre, vegetables, time)', real: 'Recommender trained on Food.com ratings', issue: 'SB-024', n: 25 },
   { part: 'Thresholds', mock: 'Calorie floor and dish scan levels are provisional', real: 'Values from the safety rule spec and the nutrient mapping', issue: 'SB-011 · SB-020', n: 11 },
+  { part: 'Meal photos', mock: 'Open-licensed example photos from Wikimedia Commons, not the actual recipe (credits in app/web/img/meals/CREDITS.md)', real: 'Photos of the real recipes', issue: 'SB-020', n: 21 },
   { part: 'Test questions', mock: 'Invented questions for the model comparison (data/eval/MOCK_chat_questions.csv)', real: 'The team\u2019s test set', issue: 'SB-038', n: 55 }
 ];
 
@@ -41,8 +42,8 @@ class Component extends DCLogic {
     this.state = {
       persona: Number(localStorage.getItem('ahc-persona') || 1), s: null, error: '',
       screen: 'coach', openMeal: null, draft: '', typing: false, messages: [], whyLoading: {}, aiNote: '', aiBusy: false,
-      ci: { energy: null, cravings: null, meals: null }, cyc: { periodToday: false, flow: null, symptoms: {} },
-      act: { type: null, min: null, feel: null }, mocksOpen: false, phone: localStorage.getItem('ahc-phone') === '1',
+      ci: { energy: null, cravings: null, meals: null }, cyc: { periodToday: false, flow: null, symptoms: {}, mo: 0, day: null, form: null, err: '', done: '', confirmDel: null },
+      act: { type: null, min: null, feel: null }, mocksOpen: false, chatOpen: false, voiceTiming: null, phone: localStorage.getItem('ahc-phone') === '1',
       scan: { phase: 'idle', dish: '', ingredients: [], typed: '', note: '', result: null }
     };
     this.load(this.state.persona);
@@ -55,7 +56,7 @@ class Component extends DCLogic {
       localStorage.setItem('ahc-persona', String(pid));
       var c = s.cycle;
       self.setState({ persona: pid, s: s, error: '', messages: s.messages.map(toMsg), openMeal: null,
-        cyc: { periodToday: c.period_today, flow: null, symptoms: c.today_symptoms.reduce(function (a, k) { a[k.charAt(0).toUpperCase() + k.slice(1)] = true; return a; }, {}) } });
+        cyc: Object.assign({}, self.state.cyc, { periodToday: c.period_today, flow: null, day: null, form: null, err: '', confirmDel: null, symptoms: c.today_symptoms.reduce(function (a, k) { a[k.charAt(0).toUpperCase() + k.slice(1)] = true; return a; }, {}) }) });
     }).catch(function (e) { self.setState({ error: 'The backend is not reachable (' + e.message + '). Is scripts/dev.sh running?' }); });
   }
 
@@ -63,7 +64,7 @@ class Component extends DCLogic {
   turn(userText, request) {
     var self = this;
     if (this.state.typing) return;
-    this.setState({ screen: 'coach', openMeal: null, typing: true, messages: this.state.messages.concat([{ from: 'user', type: 'text', text: userText }]) });
+    this.setState({ screen: 'coach', chatOpen: true, openMeal: null, typing: true, messages: this.state.messages.concat([{ from: 'user', type: 'text', text: userText }]) });
     request.then(function (r) {
       self.setState({ typing: false, s: r.state, messages: self.state.messages.concat([toMsg(r.message)]) });
     }).catch(function () {
@@ -127,32 +128,96 @@ class Component extends DCLogic {
   }
 
   cycleVals() {
-    var self = this, c = this.state.cyc, sc = this.state.s.cycle;
+    var self = this, c = this.state.cyc, sc = this.state.s.cycle, st = this.state;
     var pick = function (isOn, rose) { return { bg: isOn ? (rose ? '#9B3B2E' : GREEN) : '#FFFFFF', fg: isOn ? '#FFFFFF' : '#203D32', border: isOn ? (rose ? '#9B3B2E' : GREEN) : '#D3DDD0' }; };
-    var cells = [];
-    for (var b = 0; b < sc.first_weekday; b++) cells.push({ label: '', bg: 'transparent', fg: '#203D32', border: 'transparent', dot: 'transparent' });
+    var setC = function (patch) { self.setState({ cyc: Object.assign({}, self.state.cyc, patch) }); };
+    var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    var nice = function (s, withYear) { return new Date(s + 'T12:00').toLocaleDateString('en-GB', withYear ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); };
+    var todayIso = sc.today_iso, logDay = c.day || todayIso, isTodayLog = logDay === todayIso;
+    var pset = {}; sc.period_dates.forEach(function (d) { pset[d] = 1; });
+    var sset = {}; sc.symptom_dates.forEach(function (d) { sset[d] = 1; });
     var anySym = Object.keys(c.symptoms).some(function (k) { return c.symptoms[k]; });
-    for (var d = 1; d <= sc.days_in_month; d++) {
-      var isToday = d === sc.today, future = d > sc.today;
-      var period = sc.period_days.indexOf(d) >= 0 || (isToday && c.periodToday);
-      var hasSym = sc.symptom_days.indexOf(d) >= 0 || (isToday && anySym);
-      cells.push({ label: String(d), bg: period ? '#F6D5D0' : (future ? '#FAFBF9' : '#F2F6F0'), fg: future ? '#7C8A80' : (period ? '#7A2E22' : '#203D32'), border: isToday ? GREEN : 'transparent', dot: hasSym ? '#D9A441' : 'transparent' });
+    // calendar for the shown month (c.mo months before/after today)
+    var base = new Date(todayIso + 'T12:00'); base.setDate(1); base.setMonth(base.getMonth() + c.mo);
+    var first = (base.getDay() + 6) % 7, dim = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate(), cells = [];
+    for (var b = 0; b < first; b++) cells.push({ label: '', bg: 'transparent', fg: '#203D32', border: 'transparent', dot: 'transparent', tap: function () {}, aria: '', cursor: 'default' });
+    for (var d = 1; d <= dim; d++) {
+      var di = iso(new Date(base.getFullYear(), base.getMonth(), d)), future = di > todayIso, isToday = di === todayIso;
+      var period = !!pset[di] || (isToday && c.periodToday), hasSym = !!sset[di] || (isToday && anySym), sel = di === logDay;
+      cells.push({ label: String(d), bg: period ? '#F6D5D0' : (future ? '#FAFBF9' : '#F2F6F0'), fg: future ? '#B3BDB5' : (period ? '#7A2E22' : '#203D32'),
+        border: sel ? GREEN : (isToday ? '#9DB8A8' : 'transparent'), dot: hasSym ? '#D9A441' : 'transparent', cursor: future ? 'default' : 'pointer',
+        aria: future ? '' : 'Log ' + nice(di, true),
+        tap: future ? function () {} : (function (x) { return function () { setC({ day: x === todayIso ? null : x, symptoms: x === todayIso ? self.todaySyms() : self.symsFor(x), done: '' }); }; })(di) });
     }
     var lens = sc.history.map(function (h) { return h.len; });
     var avg = lens.length ? Math.round(lens.reduce(function (a, x) { return a + x; }, 0) / lens.length) : null;
-    var symCount = sc.symptom_days.length + (anySym && sc.symptom_days.indexOf(sc.today) < 0 ? 1 : 0);
+    var ongoing = sc.periods.filter(function (p) { return p.id === sc.ongoing_id; })[0];
+    var f = c.form;
+    var savePeriod = function (body, okText) {
+      setC({ err: '', done: 'Saving…' });
+      api('/api/cycle/period', { json: Object.assign({ persona: st.persona }, body) }).then(function (r) {
+        self.setState({ s: r.state, messages: r.state.messages.map(toMsg), cyc: Object.assign({}, self.state.cyc, { form: null, err: '', confirmDel: null, periodToday: r.state.cycle.period_today,
+          done: r.message ? okText + ' Your coach adapted today’s plan: see the Coach tab.' : okText }) });
+      }).catch(function (e) { setC({ done: '', err: String(e.message).replace(/^\d+ /, '').replace(/^\{"detail":"?|"?\}$/g, '') }); });
+    };
     return {
-      day: c.periodToday ? 1 : (sc.day || '–'), since: c.periodToday ? 'new cycle started today' : (sc.last_start ? 'since ' + new Date(sc.last_start).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : 'no period logged yet'),
+      day: c.periodToday ? 1 : (sc.day || '–'), since: c.periodToday ? 'new cycle started today' : (sc.last_start ? 'since ' + nice(sc.last_start) + (ongoing ? ' · period ongoing' : '') : 'no period logged yet'),
       rangeLabel: lens.length ? Math.min.apply(null, lens) + '–' + Math.max.apply(null, lens) + ' days' : '–',
       avgLabel: avg ? 'average ' + avg + ' days' + (avg > 35 ? ' · irregular' : '') : 'log a few cycles to see patterns',
-      symCount: symCount, month: sc.month, todayLabel: sc.today + ' ' + sc.month.split(' ')[0],
+      symCount: sc.symptom_days.length + (anySym && sc.symptom_days.indexOf(sc.today) < 0 && isTodayLog ? 1 : 0),
+      month: base.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+      prevMonth: function () { setC({ mo: c.mo - 1 }); }, nextMonth: function () { if (c.mo < 0) setC({ mo: c.mo + 1 }); },
+      nextDisabled: c.mo >= 0, nextOpacity: c.mo >= 0 ? '.35' : '1',
+      todayLabel: nice(logDay), isTodayLog: isTodayLog, isPastLog: !isTodayLog, logDayIso: logDay, maxIso: todayIso,
+      pickLogDay: function (e) { var v = e.target.value; if (!v || v > todayIso) return; setC({ day: v === todayIso ? null : v, symptoms: v === todayIso ? self.todaySyms() : self.symsFor(v), done: '' }); },
+      backToToday: function () { setC({ day: null, mo: 0, symptoms: self.todaySyms(), done: '' }); },
       weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], cells: cells,
-      periodToday: c.periodToday, periodLabel: c.periodToday ? 'Period started today (tap to undo)' : 'My period started today',
+      periodToday: c.periodToday, hasOngoing: !!ongoing && !c.periodToday, noOngoing: !ongoing || c.periodToday,
+      ongoingLabel: ongoing ? 'Period since ' + nice(ongoing.start) + ': it ended today' : '',
+      endOngoing: function () { if (ongoing) savePeriod({ id: ongoing.id, start: ongoing.start, end: todayIso, flow: ongoing.flow }, 'Saved: your period ended today.'); },
+      periodLabel: c.periodToday ? 'Period started today (tap to undo)' : 'My period started today',
       periodBg: c.periodToday ? '#9B3B2E' : '#FFFFFF', periodFg: c.periodToday ? '#FFFFFF' : '#9B3B2E', periodBorder: '#9B3B2E',
-      flows: ['None', 'Light', 'Medium', 'Heavy'].map(function (f) { var on = c.flow === f; return Object.assign({ label: f, on: on, pick: function () { var n = Object.assign({}, self.state.cyc); n.flow = on ? null : f; self.setState({ cyc: n }); } }, pick(on, true)); }),
-      symptoms: ['Cramps', 'Bloating', 'Cravings', 'Fatigue', 'Low mood', 'Acne', 'Headache', 'Good day'].map(function (sy) { var on = !!c.symptoms[sy]; return Object.assign({ label: sy, on: on, pick: function () { var n = Object.assign({}, self.state.cyc); n.symptoms = Object.assign({}, n.symptoms); n.symptoms[sy] = !on; self.setState({ cyc: n }); } }, pick(on, false)); }),
-      history: sc.history.map(function (h) { return { month: h.month, len: h.len, h: (h.len * 1.8) + 'px', color: h.len <= 35 ? GREEN : '#D9A441' }; })
+      flows: ['None', 'Light', 'Medium', 'Heavy'].map(function (fl) { var on = c.flow === fl; return Object.assign({ label: fl, on: on, pick: function () { setC({ flow: on ? null : fl }); } }, pick(on, true)); }),
+      symptoms: ['Cramps', 'Bloating', 'Cravings', 'Fatigue', 'Low mood', 'Acne', 'Headache', 'Good day'].map(function (sy) { var on = !!c.symptoms[sy]; return Object.assign({ label: sy, on: on, pick: function () { var n = Object.assign({}, self.state.cyc.symptoms); n[sy] = !on; setC({ symptoms: n }); } }, pick(on, false)); }),
+      savePast: function () {
+        var syms = Object.keys(c.symptoms).filter(function (k) { return c.symptoms[k]; });
+        api('/api/cycle', { json: { persona: st.persona, day: logDay, symptoms: syms } }).then(function (r) {
+          self.setState({ s: r.state, cyc: Object.assign({}, self.state.cyc, { done: 'Saved for ' + nice(logDay) + '.', err: '' }) });
+        }).catch(function (e) { setC({ err: String(e.message) }); });
+      },
+      // periods list and the add / edit form
+      periods: sc.periods.map(function (p) {
+        var confirm = c.confirmDel === p.id;
+        return { label: nice(p.start) + ' – ' + (p.end ? nice(p.end, true) : 'ongoing'), meta: p.days + (p.days === 1 ? ' day' : ' days') + ' · ' + p.flow + ' flow',
+          edit: function () { setC({ form: { id: p.id, start: p.start, end: p.end || '', flow: p.flow }, err: '', done: '', confirmDel: null }); },
+          ask: function () { setC({ confirmDel: p.id, done: '', err: '' }); }, notConfirm: !confirm, confirm: confirm,
+          cancelDel: function () { setC({ confirmDel: null }); },
+          del: function () { api('/api/cycle/period/' + p.id + '?persona=' + st.persona, { method: 'DELETE' }).then(function (r) {
+            self.setState({ s: r.state, cyc: Object.assign({}, self.state.cyc, { confirmDel: null, done: 'Deleted.', periodToday: r.state.cycle.period_today }) }); }); } };
+      }),
+      hasPeriods: sc.periods.length > 0,
+      showForm: !!f, noForm: !f, formTitle: f && f.id ? 'Change period' : 'Add a past period',
+      fStart: f ? f.start : '', fEnd: f ? f.end : '',
+      setStart: function (e) { setC({ form: Object.assign({}, self.state.cyc.form, { start: e.target.value }) }); },
+      setEnd: function (e) { setC({ form: Object.assign({}, self.state.cyc.form, { end: e.target.value }) }); },
+      fFlows: ['light', 'medium', 'heavy'].map(function (fl) { var on = f && f.flow === fl; return Object.assign({ label: fl.charAt(0).toUpperCase() + fl.slice(1), on: on,
+        pick: function () { setC({ form: Object.assign({}, self.state.cyc.form, { flow: fl }) }); } }, pick(on, true)); }),
+      openForm: function () { setC({ form: { id: null, start: '', end: '', flow: 'medium' }, err: '', done: '', confirmDel: null }); },
+      closeForm: function () { setC({ form: null, err: '' }); },
+      submitForm: function () {
+        var g = self.state.cyc.form;
+        if (!g.start) { setC({ err: 'Please pick the first day.' }); return; }
+        savePeriod({ id: g.id, start: g.start, end: g.end || null, flow: g.flow }, g.id ? 'Saved your changes.' : 'Saved the period.');
+      },
+      err: c.err, hasErr: !!c.err, done: c.done, hasDone: !!c.done,
+      history: sc.history.map(function (h) { return { month: h.month, len: h.len, h: (h.len * 1.8) + 'px', color: h.len <= 35 ? GREEN : '#D9A441' }; }),
+      noPeriod90: sc.no_period_90
     };
+  }
+
+  todaySyms() { return this.symsFor(this.state.s.cycle.today_iso); }
+  symsFor(isoDay) { // which symptoms are stored for a day (from the state's symptom list)
+    var out = {}; (this.state.s.cycle.symptoms_by_day || {})[isoDay] && this.state.s.cycle.symptoms_by_day[isoDay].forEach(function (k) { out[k.charAt(0).toUpperCase() + k.slice(1)] = true; }); return out;
   }
 
   // demo-only frame: phone preview and the mockups table (also shown while loading)
@@ -175,8 +240,8 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, st = this.state, s = st.s;
     if (!s) {
-      return Object.assign(this.frameVals(), { tabs: [], personaBtns: [], aiBtns: [], aiNote: '', name: '…', initial: '', modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
-        chips: [], mb: {}, sel: { checks: [], alts: [] }, cyc: { weekdays: [], cells: [], flows: [], symptoms: [], history: [] }, workout: { steps: [] }, act: { types: [], mins: [], feels: [] },
+      return Object.assign(this.frameVals(), { tabs: [], personaBtns: [], aiBtns: [], aiNote: '', name: '…', initial: '', chatOpen: false, chatOpenAttr: 'false', chatToggleLabel: 'Show written chat', toggleChat: function () {}, openVoice: function () {}, modelLine: st.error || 'Loading…', isCoach: true, messages: [{ isCoachText: true, text: st.error || 'Loading your plan…' }],
+        chips: [], mb: {}, sel: { checks: [], alts: [] }, cyc: { weekdays: [], cells: [], flows: [], symptoms: [], history: [], periods: [], fFlows: [] }, workout: { steps: [] }, act: { types: [], mins: [], feels: [] },
         scan: { levels: [] }, coachKnows: '', chatRef: function (el) { self.chatEl = el; } });
     }
     var p = s.persona;
@@ -185,7 +250,8 @@ class Component extends DCLogic {
     var mb = {};
     var meals = ORDER.filter(function (id) { return s.meals[id]; }).map(function (id) {
       var m = s.meals[id];
-      var v = Object.assign({}, m, { id: id, hasTag: !!m.tag, tag: m.tag || '', open: function () { self.openMeal(id); } });
+      var v = Object.assign({}, m, { id: id, hasTag: !!m.tag, tag: m.tag || '', open: function () { self.openMeal(id); },
+        hasPhoto: !!m.photo, noPhoto: !m.photo, photoCss: m.photo ? 'url(' + m.photo + ')' : '', photoCredit: m.photo_credit || '', photoAlt: (m.photo ? 'Example photo: ' : 'No photo yet: ') + m.en });
       mb[id] = v;
       return v;
     });
@@ -263,7 +329,7 @@ class Component extends DCLogic {
     return Object.assign(this.frameVals(), {
       aiPicks: [aiPick('Answers', 'answers'), aiPick('Photos', 'photos'), aiPick('Routing', 'routing')],
       tabs: tabs, name: p.name, age: p.age, initial: p.name.charAt(0), budget: p.budget,
-      modelLine: aiLine + (s.index_ready ? '' : ' · guideline index missing'), aiNote: st.aiNote, hasAiNote: !!st.aiNote,
+      modelLine: aiLine + (s.index_ready ? '' : ' · guideline index missing') + (st.voiceTiming ? ' · last voice turn: speech to text ' + st.voiceTiming.stt + ' s, coach ' + st.voiceTiming.coach + ' s, first words ' + st.voiceTiming.first + ' s' : ''), aiNote: st.aiNote, hasAiNote: !!st.aiNote,
       aiBtns: s.ai.options.map(function (o) {
         var on = o.mode === s.ai.mode;
         return { label: (o.mode === 'local' ? '💻 ' : '☁ ') + o.where + ' · ' + short(o.answers) + ' (' + o.provider + ')', on: on ? 'true' : 'false', busy: aiLocked,
@@ -283,6 +349,15 @@ class Component extends DCLogic {
       onDraft: function (e) { self.setState({ draft: e.target.value }); },
       onKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.send(self.state.draft); } },
       sendDraft: function () { self.send(self.state.draft); },
+      openVoice: function () {
+        if (!window.OveliaVoice) return;
+        window.OveliaVoice.open({ persona: st.persona, name: st.s.persona.name,
+          onState: function (s) { self.setState({ s: s, messages: s.messages.map(toMsg) }); },
+          onTiming: function (tm) { self.setState({ voiceTiming: tm }); } });
+      },
+      chatOpen: st.chatOpen, chatOpenAttr: st.chatOpen ? 'true' : 'false',
+      chatToggleLabel: st.chatOpen ? 'Hide written chat' : 'Show written chat (' + st.messages.length + ')',
+      toggleChat: function () { self.setState({ chatOpen: !st.chatOpen }); },
       chips: chipDefs.map(function (c) { return { label: c.replace(/^Demo: /, 'Demo: ').replace(/\.$/, ''), go: function () { self.send(c.replace(/^Demo: /, '')); } }; }),
       showSheet: !!sel, sel: sel || { checks: [], alts: [] },
       closeMeal: function () { self.setState({ openMeal: null }); },

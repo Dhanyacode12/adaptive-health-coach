@@ -75,7 +75,8 @@ shopping_item = Table("shopping_item", md,
 
 cycle_log = Table("cycle_log", md,
     Column("id", Integer, primary_key=True), Column("persona_id", Integer, ForeignKey("persona.id", ondelete="CASCADE")),
-    Column("day", Date, nullable=False), Column("period_start", Boolean, default=False), Column("flow", String))
+    Column("day", Date, nullable=False), Column("period_start", Boolean, default=False), Column("flow", String),
+    Column("end_day", Date))  # a period: day = first day, end_day = last day (empty while it is ongoing)
 
 symptom_log = Table("symptom_log", md,
     Column("id", Integer, primary_key=True), Column("persona_id", Integer, ForeignKey("persona.id", ondelete="CASCADE")),
@@ -138,3 +139,13 @@ def create_all(reset: bool = False) -> None:
     if reset:
         md.drop_all(engine())
     md.create_all(engine())
+    _add_missing_columns()
+
+
+def _add_missing_columns() -> None:
+    """Tiny migration for demo databases made before a column existed (no Alembic in the prototype)."""
+    from sqlalchemy import inspect, text
+    have = {c["name"] for c in inspect(engine()).get_columns("cycle_log")}
+    if "end_day" not in have:
+        with engine().begin() as c:
+            c.execute(text("ALTER TABLE cycle_log ADD COLUMN end_day DATE"))
