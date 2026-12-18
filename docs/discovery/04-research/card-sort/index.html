@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PMOS feature card sort</title>
-<meta name="claude:search" content="A drag-and-drop card sort board where a person sorts 16 app feature ideas into four columns: I'd need this, nice to have, don't care, and would put me off. Cards can be dragged or tapped and placed, up to three can be marked as top 3, and blank cards let people add missing ideas. A copy button gives the final sort as text. Like an online sticky-note sorting board.">
+<meta name="claude:search" content="A drag-and-drop card sort board where a person sorts 16 app feature ideas into four columns: I'd need this, nice to have, don't care, and would put me off. Cards can be dragged or tapped and placed, up to five can be marked as top 5, and blank cards let people add missing ideas. A copy button gives the final sort as text. Like an online sticky-note sorting board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@ h2{font-size:18px;margin:0;font-weight:800}
 </div>
 <p id="msg" role="status"></p>
 <textarea id="out" readonly aria-label="Result as text"></textarea>
-<p class="note">Mark up to three cards as “Top 3”. Nothing you sort here is saved or sent anywhere.</p>
+<p class="note">Mark up to five cards as “Top 5”. Nothing you sort here is saved or sent anywhere.</p>
 </main>
 <script>
 {
@@ -106,7 +106,7 @@ const save=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
 const msg=t=>{$("msg").textContent=t};
 const cardHtml=id=>{const placed=!!S.place[id],own=id[0]==="N",top=S.top.includes(id);
 return `<div class="card${sel===id?" sel":""}${own?" own":""}" draggable="true" tabindex="0" role="button" aria-pressed="${sel===id}" data-id="${id}">${esc(text(id))}
-<div class="meta"><span>${own?"Your card":id}</span><span>${placed&&S.place[id]!=="off"?`<button type="button" class="pill${top?" on":""}" data-top="${id}">Top 3</button>`:""}${own?` <button type="button" class="pill" data-del="${id}" aria-label="Remove this card">Remove</button>`:""}</span></div></div>`};
+<div class="meta"><span>${own?"Your card":id}</span><span>${placed&&S.place[id]!=="off"?`<button type="button" class="pill${top?" on":""}" data-top="${id}">Top 5</button>`:""}${own?` <button type="button" class="pill" data-del="${id}" aria-label="Remove this card">Remove</button>`:""}</span></div></div>`};
 function render(){
 const pool=all().filter(id=>!S.place[id]);
 document.querySelector("#pool .list").innerHTML=pool.map(cardHtml).join("");
@@ -123,7 +123,7 @@ function snap(){window.claude?.hot?.snapshot(()=>S)}
 function start(d){S=d&&Array.isArray(d.order)?d:{order:shuffle(C.map(c=>c[0])),place:{},top:[],extra:[],n:0};render()}
 document.addEventListener("click",e=>{
 const t=e.target;
-if(t.dataset.top){const id=t.dataset.top;save();if(S.top.includes(id))S.top=S.top.filter(x=>x!==id);else if(S.top.length>=3){hist.pop();msg("You can mark three at most. Unmark one first.");return}else S.top.push(id);msg("");render();snap();return}
+if(t.dataset.top){const id=t.dataset.top;save();if(S.top.includes(id))S.top=S.top.filter(x=>x!==id);else if(S.top.length>=5){hist.pop();msg("You can mark five at most. Unmark one first.");return}else S.top.push(id);msg("");render();snap();return}
 if(t.dataset.del){const id=t.dataset.del;save();S.extra=S.extra.filter(x=>x.id!==id);delete S.place[id];S.top=S.top.filter(x=>x!==id);if(sel===id)sel=null;render();snap();return}
 if(t.dataset.here){move(sel,t.dataset.here);return}
 const c=t.closest(".card");if(c){sel=sel===c.dataset.id?null:c.dataset.id;render();const n=document.querySelector(`.card[data-id="${sel}"]`);n&&n.focus();return}
@@ -138,10 +138,10 @@ $("own").addEventListener("keydown",e=>{if(e.key==="Enter")$("add").click()});
 $("undo").addEventListener("click",()=>{const h=hist.pop();if(!h){msg("Nothing to undo.");return}S=JSON.parse(h);sel=null;msg("");render();snap()});
 $("reset").addEventListener("click",()=>{if(!armed){armed=true;$("reset").textContent="Click again to start over";setTimeout(()=>{armed=false;$("reset").textContent="Start over"},4000);return}armed=false;$("reset").textContent="Start over";save();S={order:S.order,place:{},top:[],extra:[],n:0};sel=null;msg("Started over. Undo brings it back.");render();snap()});
 $("copy").addEventListener("click",async()=>{
-const line=id=>`- ${id[0]==="N"?"Own card":id}: ${text(id)}${S.top.includes(id)?" (TOP 3)":""}`;
+const line=id=>`- ${id[0]==="N"?"Own card":id}: ${text(id)}${S.top.includes(id)?" (TOP 5)":""}`;
 const parts=COLS.map(([k,l])=>{const ids=all().filter(id=>S.place[id]===k);return `${l} (${ids.length})\n${ids.map(line).join("\n")||"- none"}`});
 const left=all().filter(id=>!S.place[id]);
-const out=`Card sort result\n\n${parts.join("\n\n")}\n\nTop 3: ${S.top.map(id=>id[0]==="N"?text(id):id).join(", ")||"none"}${left.length?`\n\nNot sorted: ${left.join(", ")}`:""}`;
+const out=`Card sort result\n\n${parts.join("\n\n")}\n\nTop 5: ${S.top.map(id=>id[0]==="N"?text(id):id).join(", ")||"none"}${left.length?`\n\nNot sorted: ${left.join(", ")}`:""}`;
 const o=$("out");o.value=out;o.style.display="block";
 try{await navigator.clipboard.writeText(out);msg("Copied. Paste it into the Meet chat.")}catch{o.select();msg("Select the text below and copy it.")}
 });
