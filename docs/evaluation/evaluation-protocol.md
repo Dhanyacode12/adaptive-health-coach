@@ -82,20 +82,22 @@ Recall@10 is also reported **per cuisine** (`north-american`, `european`, `asian
 - **The rule filter shrinks the pool** (~13% of in-scope recipes pass the preview rules), so many test users may drop out. Section 10 shows how many remain.
 
 ## 10. Sanity numbers (from the real data)
-Computed with [`scripts/eval_sanity_sb012.py`](../../scripts/eval_sanity_sb012.py) (read-only). **Provisional:** uses the EDA clean (calories only) and the PCOS preview rules; re-run after SB-013 and SB-017.
+Computed with [`scripts/eval_sanity_sb012.py`](../../scripts/eval_sanity_sb012.py) (read-only) on the **clean tables from SB-013** ([`src/data/prep_foodcom.py`](../../src/data/prep_foodcom.py), rules in the [data card](../data/data-card.md)): `uv run python scripts/eval_sanity_sb012.py data/processed/clean`. **Still provisional:** the pool uses the PCOS preview rules; re-run after SB-017.
 
-| Step | What remains |
-|---|---|
-| Recipes in scope (top 4 + Indian as Asian, EDA clean) | 82,304 (German 1,339 · Indian 2,695) |
-| **Candidate pool** (+ PCOS preview rules) | **11,064** recipes (German 132 · Indian 299) |
-| Star ratings in scope | 423,416 (323,427 liked) |
-| Users with ≥ 5 in-scope ratings | 10,937 |
-| Split: train / validation / test | 306,708 / 51,657 / 65,051 ratings |
-| Users with ≥ 1 liked test recipe | 10,178 |
-| **Test users** (liked test recipe in the pool) | **3,406** (6,703 liked test ratings) |
-| **Cold-start users** (≥ 5 liked in train + validation) | **2,718** |
+| Step | What remains | Before SB-013 (EDA clean) |
+|---|---|---|
+| Recipes after cleaning | 225,483 | 228,433 |
+| Recipes in scope (top 4 + Indian as Asian) | 81,068 (German 1,287 · Indian 2,650) | 82,304 |
+| **Candidate pool** (+ PCOS preview rules) | **10,934** recipes (German 125 · Indian 290) | 11,064 |
+| Star ratings in scope | 418,639 (319,730 liked) | 423,416 |
+| Users with ≥ 5 in-scope ratings | 10,820 | 10,937 |
+| Split: train / validation / test | 303,358 / 51,002 / 64,279 ratings | 306,708 / 51,657 / 65,051 |
+| Users with ≥ 1 liked test recipe | 10,072 | 10,178 |
+| **Test users** (liked test recipe in the pool) | **3,382** (6,638 liked test ratings) | 3,406 |
+| **Cold-start users** (≥ 5 liked in train + validation) | **2,690** | 2,718 |
 
+- **What SB-013 changed:** it also removes 2,950 recipes with impossible cooking times (0 min or over a day). All numbers drop by about 1%; no conclusion below changes.
 - **Recall@10 ≈ hit rate:** 69% of test users have exactly 1 liked test recipe (median 1, mean 2.0). Recall@10 then mostly asks "did her one liked recipe make the top 10?". Absolute values will be low; only the v1-vs-v2 difference matters.
-- **Slices (test users):** north-american 2,506 · european 1,363 · italian 683 · asian 563 · indian 131 · german 91. The four cuisine slices are large enough; German and Indian are small (see section 8).
-- **Cold-start preferences:** 2,627 of 2,718 users prefer `north-american`, 1,079 `european`, 271 `asian`, 101 `italian` (always together with `european`). 9.6% count as vegetarian. The EDA meat word list is short (no sausage, salmon, tuna …), so this share is probably a little too high; SB-018 uses a longer list.
+- **Slices (test users):** north-american 2,483 · european 1,352 · italian 680 · asian 559 · indian 127 · german 90. The four cuisine slices are large enough; German and Indian are small (see section 8).
+- **Cold-start preferences:** 2,602 of 2,690 users prefer `north-american`, 1,081 `european`, 266 `asian`, 104 `italian` (always together with `european`). 9.4% count as vegetarian. The EDA meat word list is short (no sausage, salmon, tuna …), so this share is probably a little too high; SB-018 uses a longer list.
 - **Test dates** run from 2001 to 2018 (median 2010): with a per-user split, "newest" means newest *for her*, not newest in the dataset.

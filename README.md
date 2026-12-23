@@ -71,7 +71,7 @@ Details: [MVP architecture overview](docs/architecture/README.md) *(draft for re
 | USDA FoodData Central, Open Food Facts | Verified nutrient values |
 | International PCOS Guideline 2023, WHO, DGE | Safety rules and the RAG corpus |
 
-Food.com data check results: [docs/data/data-check-foodcom.md](docs/data/data-check-foodcom.md). Raw data is **not** committed. See [data/README.md](data/README.md). No public long-term data on PCOS/PMOS + diet + cycles exists, so adaptation is tested with **simulated users**.
+Food.com data check results: [docs/data/data-check-foodcom.md](docs/data/data-check-foodcom.md). Clean recipe and rating tables and their rules: [data card](docs/data/data-card.md) (SB-013). Raw data is **not** committed. See [data/README.md](data/README.md). No public long-term data on PCOS/PMOS + diet + cycles exists, so adaptation is tested with **simulated users**.
 
 ## Project management
 We work in **weekly sprints** with a rotating product manager.
